@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KaziShop Kenya - Find Trusted Help in Minutes</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#FFF7ED;color:#111827;font-weight:700}
+h1,h2,h3,b,strong{font-weight:900}
+p,span,div,li,small,label,a{font-weight:700}
+.small{font-weight:700!important;font-size:14px;color:#6B7280}
+header{background:linear-gradient(135deg,#4A0E0E,#BE185D,#F59E0B);color:#fff;padding:22px 16px 20px;text-align:center}
+.brand{font-family:Georgia,'Times New Roman',serif;font-weight:900;font-size:clamp(30px,9vw,52px);letter-spacing:2px;line-height:1.05;text-shadow:0 3px 0 #4A0E0E,0 8px 18px rgba(0,0,0,.35)}
+.brand span{color:#FDE68A;font-style:italic}
+header h1{font-family:Georgia,serif;font-size:18px;font-weight:600;margin:10px 0 0;line-height:1.25}
+header h1 br{display:none}
+header h1 i{color:#FDE68A;font-style:italic;margin-left:.3em}
+header p{font-size:12.5px;margin:6px 0 0;opacity:.95}
+header{position:sticky;top:0;z-index:70;padding:8px 12px!important;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+header .brand{font-size:clamp(24px,7.5vw,40px)}
+header h1{font-size:14px!important;margin:4px 0 0!important}
+header p{font-size:11px!important;margin:3px 0 0!important}
+.search{margin:0 auto;max-width:560px;background:#fff;border-radius:999px;padding:6px;display:flex;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.search input{flex:1;border:0;outline:0;padding:12px 14px;font-size:16px;font-weight:700;margin:0;border-radius:999px}
+.search button{background:#F59E0B;border:0;border-radius:999px;padding:12px 18px;font-weight:900;font-size:16px;cursor:pointer}
+.float-bar{position:sticky;top:0;z-index:60;background:#FFF7ED;padding:10px 14px 12px;box-shadow:0 8px 20px rgba(0,0,0,.12);max-width:720px;margin:0 auto}
+.wrap{padding:14px;max-width:720px;margin:0 auto;padding-bottom:84px}
+.card{background:#fff;border-radius:20px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,.07);margin-bottom:14px}
+.badge{display:inline-block;padding:6px 11px;border-radius:999px;font-size:13px;font-weight:800}
+.green{background:#DCFCE7;color:#166534}
+.yellow{background:#FEF9C3;color:#854D0E}
+.blue{background:#DBEAFE;color:#1E40AF}
+.tabs{display:flex;gap:8px;margin-top:10px}
+.tabs button{flex:1;padding:16px 8px;min-height:72px;border-radius:999px;border:0;font-weight:900;font-size:16px;line-height:1.15;background:#BE185D;color:#fff;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.06)}
+.tabs button.active,.tabs button:active{background:#4A0E0E!important;color:#fff!important}
+.prof-row{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 12px;white-space:nowrap;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+#profSection{position:static!important;z-index:1;background:#FFF7ED;box-shadow:none}
+.float-bar{padding:6px 12px 8px!important}
+.float-bar .search{padding:3px!important}
+.float-bar .search input{padding:8px 12px!important;font-size:14px!important}
+.float-bar .search button{padding:8px 14px!important;font-size:14px!important}
+.float-bar .tabs{margin-top:6px!important;gap:6px!important}
+.float-bar .tabs button{min-height:40px!important;padding:8px 6px!important;font-size:13px!important;box-shadow:none!important}
+.prof-chip{flex:0 0 auto;background:#1B4332;color:#FFFFFF;border:2px solid #1B4332;padding:6px;border-radius:50%;font-weight:900;font-size:15px;cursor:pointer;width:96px;height:96px;min-width:96px;min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;overflow:hidden}
+.prof-chip.active,.prof-chip:active{background:#4A0E0E!important;color:#fff!important;border-color:#4A0E0E}
+.prof-chip .ic{font-size:28px;line-height:1}
+.prof-chip .lb{font-size:11.5px;line-height:1.1;max-width:80px;overflow-wrap:anywhere;white-space:normal}
+.worker-card{display:flex;overflow:hidden;padding:0!important;cursor:pointer;min-height:185px;border:2px solid transparent;transition:border-color .15s}
+.worker-card:hover{border-color:#F59E0B}
+.worker-left{width:42%;min-height:185px;flex-shrink:0;position:relative;background:#1B4332;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.worker-left img{width:100%;height:100%;object-fit:contain;background:#F3F4F6;position:absolute;inset:0}
+.gallery-thumb{object-fit:contain!important;background:#F3F4F6!important}
+img[style*="object-fit:cover"]{object-fit:contain!important;background:#F3F4F6}
+.worker-left .big-initial{font-size:52px;font-weight:900;color:#fff;position:relative;z-index:2}
+.worker-right{flex:1;padding:14px;display:flex;flex-direction:column;justify-content:center;gap:5px}
+.worker-right .tap-hint{color:#9CA3AF;font-size:13px;margin-top:4px}
+.btn{width:100%;border:0;border-radius:999px;padding:14px 16px;font-size:16px;font-weight:900;cursor:pointer;text-align:center;text-decoration:none;display:inline-block}
+.btn-pink{background:linear-gradient(135deg,#BE185D,#F59E0B);color:#fff}
+.btn-blue{background:#2563EB;color:#fff}
+.btn-grey{background:#E5E7EB;color:#374151}
+.btn-green{background:#059669;color:#fff}
+.btn-yellow{background:#FACC15;color:#111}
+.btn-red{background:#DC2626;color:#fff}
+.btn-orange{background:#F97316;color:#fff}
+.btn-uploading{background:#14532D!important;color:#fff!important;opacity:1!important;cursor:wait!important;pointer-events:none}
+.btn-red:disabled{background:#E5E7EB;color:#9CA3AF;cursor:not-allowed}
+.btn:active{opacity:.9}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input,select,textarea{width:100%;padding:13px;border:2px solid #E5E7EB;border-radius:14px;font-size:16px;font-weight:700;margin:6px 0 12px;background:#fff;font-family:inherit}
+label{font-size:15px;font-weight:800;display:block}
+#view-apply label{font-size:21px;font-weight:900;color:#111827;line-height:1.25;margin-top:4px}
+#view-apply input:not([type=checkbox]):not([type=file]),#view-apply select,#view-apply textarea{font-size:20px;font-weight:800;color:#111827;padding:15px}
+#view-apply ::placeholder{font-size:17px;font-weight:700}
+/* Job seeker form alignment */
+#view-apply .card{padding:18px 16px}
+#view-apply input:not([type=checkbox]):not([type=file]),#view-apply select,#view-apply textarea{display:block;width:100%;height:60px;margin:6px 0 16px;line-height:1.2}
+#view-apply textarea{height:auto}
+#view-apply [hidden]{display:none!important}
+#view-apply select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23111827' stroke-width='2.5'/%3E%3C/svg%3E") no-repeat right 16px center;padding-right:40px}
+#view-apply label{margin-top:0}
+#view-apply .row-2{align-items:end;gap:12px}
+#view-apply .row-2>div{display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
+#view-apply .row-2 label{min-height:2.5em;display:flex;align-items:flex-end}
+#view-apply .frames{align-items:center}
+#view-apply .frame{max-width:100%}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:100;overflow:auto;padding:48px 0 0}
+.modal.open{display:flex;flex-direction:column;animation:ksFade .22s ease-out}
+.modal{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.sheet{background:#fff;border-radius:24px 24px 0 0;padding:18px 18px 90px;width:100%;max-width:620px;margin:auto 0 0;align-self:center;flex-shrink:0;position:relative;box-shadow:0 -8px 30px rgba(0,0,0,.25)}
+.modal.open .sheet{animation:ksUp .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes ksUp{from{transform:translate3d(0,100%,0)}to{transform:translate3d(0,0,0)}}
+@keyframes ksFade{from{opacity:0}to{opacity:1}}
+body{overflow-x:clip}
+.slide-in-right{animation:ksInRight .3s cubic-bezier(.2,.8,.2,1)}
+.slide-in-left{animation:ksInLeft .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes ksInRight{from{transform:translate3d(100%,0,0);opacity:.4}to{transform:translate3d(0,0,0);opacity:1}}
+@keyframes ksInLeft{from{transform:translate3d(-100%,0,0);opacity:.4}to{transform:translate3d(0,0,0);opacity:1}}
+@media(prefers-reduced-motion:reduce){.modal.open,.modal.open .sheet,.slide-in-right,.slide-in-left{animation:none}}
+.xclose{position:sticky;top:0;float:right;z-index:5;background:#111827;color:#fff;border:0;border-radius:999px;min-width:88px;height:38px;padding:0 14px;font-size:15px;font-weight:900;cursor:pointer}
+.keep{background:#FFFBEB;border:3px solid #4A0E0E;border-radius:18px;padding:16px;margin:14px 0}
+.keep h3{margin:0 0 8px;text-decoration:underline;color:#7F1D1D}
+.comment-box{background:#FFF7ED;border:3px solid #FF6B00;border-radius:18px;padding:16px;margin-bottom:14px}
+.comment-box textarea{min-height:86px}
+.frames{display:flex;flex-direction:column;gap:14px;margin:10px 0}
+.frame{width:100%;height:260px;border:3px dashed #D1D5DB;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;background:#F9FAFB;overflow:hidden;position:relative;text-align:center;padding:8px}
+.frame.filled{border-style:solid;border-color:#059669;background:#ECFDF5}
+.frame.main{border-color:#BE185D;border-width:4px}
+.frame img{width:100%;height:100%;object-fit:contain;background:#fff;position:absolute;inset:0}
+.frame .lbl{position:relative;z-index:2;background:#fff;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:900;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.frame .rm{position:absolute;top:8px;right:8px;z-index:3;background:#EF4444;color:#fff;border:0;border-radius:50%;width:30px;height:30px;font-weight:900;cursor:pointer}
+.frame .change{position:absolute;bottom:8px;left:8px;right:8px;z-index:3;background:rgba(0,0,0,.68);color:#fff;font-size:12px;padding:6px;border-radius:999px}
+.gallery-main{width:100%;min-height:260px;max-height:420px;object-fit:contain;border-radius:18px;display:block;background:#F3F4F6}
+.gallery-thumbs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:10px 0}
+.gallery-thumb{width:100%;aspect-ratio:3/4;object-fit:cover;background:#fff;border-radius:14px;cursor:pointer;border:3px solid #E5E7EB}
+.gallery-thumb.sel{border-color:#BE185D;border-width:4px}
+.gallery-empty{width:100%;min-height:200px;border-radius:18px;background:#1B4332;color:#fff;display:flex;align-items:center;justify-content:center;font-size:60px;font-weight:900}
+.myfab{display:flex;position:fixed;right:14px;bottom:88px;width:64px;height:64px;border-radius:50%;background:#FEF08A;color:#4A0E0E;border:4px solid #F59E0B;box-shadow:0 10px 24px rgba(0,0,0,.3);cursor:pointer;z-index:301;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0;line-height:1;font-weight:900}
+.myfab .mi{font-size:22px}
+.myfab .ml{font-size:10px;letter-spacing:.02em;margin-top:1px}
+.btn-loading{background:#4C1D95!important;color:#fff!important;opacity:1!important;cursor:wait!important;pointer-events:none}
+.ks-spin{display:inline-block;width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;vertical-align:-3px;margin-right:8px;animation:ks-spin .8s linear infinite!important}
+@keyframes ks-spin{to{transform:rotate(360deg)}}
+.ks-spin.dark{border-color:rgba(74,14,14,.25);border-top-color:#4A0E0E}
+.pulse{display:inline-block;width:12px;height:12px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 0 rgba(34,197,94,.7);animation:ks-pulse 1.6s infinite!important}
+@keyframes ks-pulse{70%{box-shadow:0 0 0 10px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.fab{position:fixed;right:16px;bottom:18px;width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#BE185D,#F59E0B);color:#fff;font-size:32px;font-weight:900;border:0;box-shadow:0 10px 24px rgba(0,0,0,.3);cursor:pointer;z-index:300}
+.hidden{display:none}
+.banner-ok{background:#DCFCE7;border:2px solid #059669;color:#166534;border-radius:16px;padding:12px 14px;margin-bottom:12px;display:none}
+.stars{display:flex;gap:6px;margin:8px 0}
+.star-btn{background:#F3F4F6;border:2px solid #D1D5DB;border-radius:12px;padding:8px 12px;font-size:16px;cursor:pointer;font-weight:900}
+.star-btn.on{background:#FEF08A;border-color:#CA8A04}
+.terms-hero{background:linear-gradient(135deg,#4A0E0E,#BE185D,#F59E0B);color:#fff;border-radius:18px;padding:18px;text-align:center;margin-bottom:14px}
+.terms-hero h2{margin:0;font-size:24px;line-height:1.15}
+.terms-hero p{margin:8px 0 0;font-size:14px;opacity:.95}
+.terms-chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.terms-chips span{background:rgba(255,255,255,.22);padding:6px 10px;border-radius:999px;font-size:13px}
+.terms-nav{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;white-space:nowrap}
+.terms-nav button{background:#FFF7ED;border:2px solid #F59E0B;color:#7F1D1D;padding:8px 12px;border-radius:999px;font-size:13px;font-weight:800;cursor:pointer}
+.terms-sec{border-radius:18px;padding:14px;margin:0 0 14px;border:2px solid #E5E7EB;background:#fff}
+.terms-sec h3{margin:0 0 10px;font-size:18px;display:flex;gap:8px;align-items:center}
+.terms-sec.sec-a{border-color:#BE185D;background:#FDF2F8}
+.terms-sec.sec-b{border-color:#DC2626;background:#FEF2F2}
+.terms-sec.sec-c{border-color:#059669;background:#ECFDF5}
+.terms-sec.sec-d{border-color:#2563EB;background:#EFF6FF}
+.terms-sec.sec-e{border-color:#F59E0B;background:#FFFBEB}
+.terms-sec.sec-f{border-color:#7C3AED;background:#F5F3FF}
+.terms-item{display:flex;gap:12px;padding:11px 0;border-top:1px dashed #E5E7EB;align-items:flex-start}
+.terms-item:first-of-type{border-top:0;padding-top:2px}
+.terms-num{flex:0 0 36px;width:36px;height:36px;border-radius:50%;background:#4A0E0E;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.terms-item b{display:block;font-size:15px;margin-bottom:2px}
+.terms-item span{font-size:14px;color:#4B5563;line-height:1.45;display:block}
+.terms-note{background:#FFFBEB;border:2px solid #F59E0B;border-radius:16px;padding:14px;font-size:14px;line-height:1.5;margin-top:4px}
+
+#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:720px){#list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#list>.card:not(.worker-card){grid-column:1/-1}
+#list .worker-card{flex-direction:column;height:auto;min-height:0;margin-bottom:0;border-radius:22px;background:#fff}
+#list .worker-left{width:100%;min-height:0;height:190px;flex:0 0 190px;border-radius:0}
+#list .worker-right{flex:1 1 auto;min-height:0;background:#fff;padding:10px 12px 12px;gap:2px;justify-content:center;overflow:visible}
+.wrow{display:flex;align-items:baseline;gap:6px;font-size:15px;line-height:1.35;min-width:0}
+.wl{flex:0 0 auto;color:#6B7280;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:.03em;min-width:84px}
+.wrow::before{content:"★";color:#2563EB;font-size:15px;flex:0 0 auto}
+.wl::after{content:" ★";color:#4A0E0E;font-size:13px;font-weight:900}
+.wv{flex:1;min-width:0;color:#111827;font-weight:800;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+#list .worker-right{padding:6px 8px 8px}
+#list .winfo{gap:0}
+#list .wrow{gap:3px;font-size:12px;line-height:1.25;letter-spacing:-.01em}
+#list .wrow::before{font-size:10px}
+#list .wl{font-size:8px;letter-spacing:0;min-width:0}
+#list .wl::after{font-size:10px}
+#list .wv{font-size:12px;letter-spacing:-.01em}
+.wbadges{position:absolute;top:6px;right:6px;z-index:3;display:flex;gap:4px}
+.feat-tag{position:absolute;top:10px;left:10px;z-index:4;display:inline-flex;align-items:center;gap:5px;padding:5px 12px 5px 8px;border-radius:999px;background:linear-gradient(135deg,#FDE047,#F59E0B);color:#4A0E0E;font-weight:900;font-size:13px;letter-spacing:.3px;border:2px solid #fff;box-shadow:0 0 0 2px #4A0E0E,0 4px 10px rgba(0,0,0,.45);pointer-events:none}
+.worker-left .feat-tag{top:6px;left:6px;font-size:11px;padding:3px 9px 3px 6px;gap:4px}
+.worker-left .feat-tag svg{width:13px;height:13px}
+.gal-wrap{position:relative}
+.wbadge{background:#fff;border-radius:999px;padding:2px 6px;font-size:12px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+#list .worker-left img{width:100%;height:100%;object-fit:cover!important;object-position:center top;background:#E5E7EB}
+#list .worker-right{flex-direction:row;align-items:center;justify-content:space-between;gap:6px}
+.winfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.wdetails{position:absolute;right:10px;bottom:10px;z-index:3;background:linear-gradient(135deg,#047857,#22C55E);color:#fff;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:900;font-size:13px;letter-spacing:.04em;padding:7px 13px;border-radius:999px;box-shadow:0 4px 10px -3px rgba(4,120,87,.7);line-height:1}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">KAZISHOP <span>KENYA</span></div>
+  <h1>Find Trusted<br><i>Help in Minutes</i></h1>
+  <p>Connect with workers locally and countrywide</p>
+</header>
+
+<div class="float-bar">
+  <div class="search">
+    <input id="q" placeholder="Search name, skill, profession or area..." oninput="renderList()">
+    <button onclick="renderList()">Search</button>
+  </div>
+  <div class="tabs">
+    <button id="t1" class="active" onclick="showView('find')">Find a Worker</button>
+    <button id="t2" onclick="showView('apply')">Looking for Job</button>
+    <button id="t3" onclick="showView('unlocked')">My Unlocked (<span id="unlockBadge">0</span>)</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div id="globalOk" class="banner-ok"></div>
+
+  <div id="profSection">
+    <div role="alert" style="background:#FEF3C7;border:3px solid #F59E0B;border-radius:16px;padding:10px 12px;margin:6px 0 4px;color:#78350F"><div style="font-weight:900;font-size:15px">&#9888;&#65039; STAY SAFE</div><div style="font-weight:700;font-size:12.5px;line-height:1.4;margin-top:3px">Never send money before the worker arrives and you have seen the work. Never pay a fee for a job. Meet in a safe, public place and report anyone who asks for money.</div></div>
+    <div class="prof-row" id="profRow"></div>
+  </div>
+
+  <!-- VIEW 1: FIND A WORKER -->
+  <div id="view-find">
+    <h2 id="listHeading">Available Workers</h2>
+    <div id="list"></div>
+  </div>
+
+  <!-- VIEW 2: APPLY / MANAGE PROFILE -->
+  <div id="view-apply" class="hidden">
+    <div class="card">
+      <h2 id="applyTitle">Apply for Job - Join KaziShop</h2>
+      <p id="editingBanner" style="display:none;background:#FEF3C7;border-radius:12px;padding:10px">
+        ✏️ Editing: <b id="editingName"></b> &mdash; change anything below, then tap <b>Save Changes</b>.
+      </p>
+      <p>Fill this form. <b>Photo REQUIRED - Upload at least 1 photo.</b> First photo = your Profile Picture.</p>
+
+      <label for="name">Full Name *</label>
+      <input id="name" placeholder="e.g. Mary Wanjiru" maxlength="60">
+
+      <label for="phone">Phone Number * (Shown only after employer unlocks)</label>
+      <input id="phone" type="tel" placeholder="e.g. 0712 345 678" maxlength="16">
+
+      <label for="area">Area / Estate / Town *</label>
+      <input id="area" placeholder="e.g. Roysambu, Nairobi" maxlength="60">
+
+      <label for="cat">Profession *</label>
+      <input id="cat" list="profList" placeholder="Choose or type your profession..." maxlength="50">
+      <datalist id="profList"></datalist>
+      <p class="small" style="margin:-8px 0 12px">Pick from suggestions or type your own profession.</p>
+
+      <label for="exp">Experience *</label>
+      <input id="exp" placeholder="e.g. 3 years" maxlength="40">
+
+      <textarea id="about" hidden></textarea>
+
+      <div class="row-2">
+        <div>
+          <label for="rate">Expected Rate (KSh) *</label>
+          <input id="rate" type="number" min="50" placeholder="e.g. 800">
+        </div>
+        <div>
+          <label for="rateUnit">Per *</label>
+          <select id="rateUnit">
+            <option value="/day">Per Day</option>
+            <option value="/session">Per Session</option>
+            <option value="/job">Per Job</option>
+            <option value="/hour">Per Hour</option>
+            <option value="/month">Per Month</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="profilePin">4-Digit Profile PIN * (Used to edit or delete your listing later)</label>
+      <input id="profilePin" type="password" inputmode="numeric" maxlength="4" placeholder="e.g. 1234">
+
+      <label>Your Profile Picture * &mdash; Tap the frame to choose from Gallery</label>
+      <div style="background:#FFFBEB;border:2px solid #F59E0B;border-radius:14px;padding:10px 12px;margin:8px 0;font-size:16px;font-weight:800;color:#92400E;line-height:1.4">📸 Your photos matter a lot. Upload clear photos, be neat.</div>
+      <div class="frames" id="frames"></div>
+      <p id="photoCount" class="small">0 / 1 photo - Add at least 1 to apply</p>
+      <input type="file" id="galleryInput" accept="image/*" style="display:none">
+
+      <label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0 14px">
+        <input type="checkbox" id="applyAgreeChk" style="width:20px;height:20px;margin:2px 0 0">
+        <span class="small" style="color:#111827">I confirm my details are honest and I agree to the <a href="#" onclick="openTerms();return false">KaziShop Terms &amp; Conditions</a>.</span>
+      </label>
+
+      <button class="btn btn-green" id="submitBtn" onclick="submitApp(false)">Upload for Free</button>
+      <button class="btn btn-orange" id="featuredBtn" style="margin-top:10px" onclick="submitApp(true)">⭐ Upload as Featured — KSh 250</button>
+      <div style="margin:8px 0 0;background:#FFFBEB;border:2px solid #F59E0B;border-radius:14px;padding:10px 12px;color:#78350F;font-size:13px;line-height:1.45">
+        <b>⭐ What is Featured?</b><br>
+        Your profile shows at the <b>top of the list</b> with a ⭐ Featured badge, so more potential employers see you first. It goes live right away. This is optional: the normal upload is free and still lists you.
+      </div>
+      <button class="btn btn-grey" id="cancelEditBtn" style="display:none;margin-top:8px" onclick="cancelEdit()">Cancel Editing</button>
+    </div>
+
+  </div>
+
+  <!-- VIEW 3: MY UNLOCKED CONTACTS -->
+  <div id="view-unlocked" class="hidden">
+    <div class="card">
+      <h2>My Unlocked Contacts</h2>
+      <div id="unlockList"><p class="small">No unlocked workers yet.</p></div>
+    </div>
+  </div>
+
+  <!-- SHARED COMMENTS, KEEP SAFE & FOOTER -->
+  <div class="comment-box">
+    <h3>💬 Share Your Feedback</h3>
+    <input id="cName" placeholder="Your name (optional)">
+    <textarea id="cText" placeholder="Tell us what you think, or how we can make KaziShop better..."></textarea>
+    <button class="btn btn-pink" onclick="sendComment()">Send Feedback</button>
+    <div id="commentList"></div>
+  </div>
+
+  <div class="keep">
+    <h3>KEEP SAFE - READ BEFORE YOU PAY / HIRE</h3>
+    <p>
+      KaziShop is a notice board / directory only. We do not employ workers and we do not guarantee any worker.<br><br>
+      DO NOT send money before the worker arrives and you have seen the work / met the worker.<br><br>
+      DO NOT send money for employment favours, registration fees, or to secure a job.<br><br>
+      Always meet in a safe / public place, tell someone where you are going, and stay guided by KaziShop.<br><br>
+      Anyone asking for money before arrival, or offering a job for a fee, is breaking KaziShop rules &mdash; report them at once. Offenders will be blocked and reported to the law.
+    </p>
+  </div>
+
+  <button class="btn btn-grey" onclick="openTerms()">Terms &amp; Conditions</button>
+  <p style="text-align:center" class="small">
+    KaziShop Kenya &bull; Browse FREE &bull; No Booking Fee &bull;
+    <a href="#" onclick="openOwner();return false">Owner Dashboard</a>
+  </p>
+</div>
+
+<button class="myfab" title="My profile" onclick="openMyProfileFab()"><span class="mi">👤</span><span class="ml">My profile</span></button>
+<button class="fab" title="Apply for Job" onclick="openApplyFab()">+</button>
+
+<!-- PROFILE MODAL -->
+<div id="profileModal" class="modal" onclick="backdropClose(event,'profileModal')">
+  <div class="sheet">
+    <div id="profileContent"></div>
+    <div class="keep">
+      <h3>KEEP SAFE - READ BEFORE YOU PAY / HIRE</h3>
+      <p>KaziShop is a notice board / directory only. DO NOT send money before the worker arrives. DO NOT send money for employment favours, registration fees, or to secure a job.</p>
+    </div>
+    <button class="btn btn-grey" onclick="openTerms()">Terms &amp; Conditions</button>
+  </div>
+</div>
+
+<!-- REPORT MODAL -->
+<div id="reportModal" class="modal" onclick="backdropClose(event,'reportModal')">
+  <div class="sheet">
+    <button class="xclose" onclick="closeModalUI('reportModal')">✕ Close</button>
+    <h2>Report Fraud / Fake Worker</h2>
+    <input type="hidden" id="repWorkerId">
+    <label for="repName">Worker Name *</label>
+    <input id="repName" placeholder="Worker name">
+    <label for="repReason">What happened? *</label>
+    <textarea id="repReason" placeholder="Describe what happened..."></textarea>
+    <button class="btn btn-pink" onclick="submitReport()">Submit Report</button>
+    <div id="myReports" style="margin-top:12px"></div>
+  </div>
+</div>
+
+<!-- OWNER DASHBOARD MODAL -->
+<div id="ownerModal" class="modal" onclick="backdropClose(event,'ownerModal')">
+  <div class="sheet">
+    <button class="xclose" onclick="closeModalUI('ownerModal')">✕ Close</button>
+    <h2>Owner Dashboard</h2>
+    <div id="ownerLoginBox">
+      <input id="pinInput" type="password" placeholder="Enter Owner PIN">
+      <button class="btn btn-pink" onclick="checkPin()">Open Dashboard</button>
+    </div>
+    <div id="dashContent"></div>
+  </div>
+</div>
+
+<!-- TERMS MODAL -->
+<div id="termsModal" class="modal" style="z-index:200" onclick="backdropClose(event,'termsModal')">
+  <div class="sheet">
+    <button class="xclose" onclick="closeModalUI('termsModal')">✕ Close</button>
+    <p class="small" style="margin:0 0 10px">📜 KAZISHOP KENYA &bull; PLEASE READ &bull; 44 RULES IN 7 SECTIONS</p>
+    <div id="termsBody"></div>
+    <label style="display:flex;gap:8px;align-items:center;margin:12px 0">
+      <input type="checkbox" id="agreeChk" style="width:20px;height:20px;margin:0">
+      <span>I agree to the Terms &amp; Conditions</span>
+    </label>
+    <button class="btn btn-pink" onclick="agreeTerms()">I Agree - Continue</button>
+  </div>
+</div>
+
+<script>
+// === CONFIGURATION ===
+// Replace with your real M-Pesa Till / Paybill / Pochi details before going live:
+const MPESA_PAY_INFO = 'M-Pesa Till / Paybill: 000000 (Replace with your business number)';
+const SB_URL = 'https://xngqkzksesrubreamrej.supabase.co';
+const SB_KEY = 'sb_publishable_SuIdENpeircIycckrevgcw_e7Q_RxPo';
+
+async function sbFetch(path, opts){
+  opts = opts || {};
+  let headers = {'apikey': SB_KEY, 'Content-Type': 'application/json'};
+  if(opts.prefer) headers['Prefer'] = opts.prefer;
+  let res = await fetch(SB_URL + '/rest/v1/' + path, {method: opts.method || 'GET', headers: headers, body: opts.body});
+  let txt = await res.text();
+  let data = null;
+  try{ data = txt ? JSON.parse(txt) : null; }catch(e){ data = txt; }
+  if(!res.ok){
+    let m = (data && (data.message || data.hint)) || ('HTTP ' + res.status);
+    throw new Error(m);
+  }
+  return data;
+}
+function rpc(name, args){
+  return sbFetch('rpc/' + name, {method:'POST', body: JSON.stringify(args || {})});
+}
+function friendlyErr(e){
+  let m = String((e && e.message) || e);
+  if(m.indexOf('blocked') >= 0) return 'This phone number is currently blocked on KaziShop.';
+  if(m.indexOf('bad_pin') >= 0) return 'Wrong or invalid PIN. Use exactly 4 numbers.';
+  if(m.indexOf('bad_code') >= 0) return 'Please enter a valid M-Pesa confirmation code (8-12 letters/numbers).';
+  if(m.indexOf('already_unlocked') >= 0) return 'Someone has already unlocked this contact, so it is no longer available.';
+  if(m.indexOf('code_used') >= 0) return 'This M-Pesa code was already used for another worker.';
+  return 'Could not reach the server. Check your internet and try again.';
+}
+
+function esc(s){
+  return String(s == null ? '' : s)
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;')
+    .replace(/'/g,'&#39;');
+}
+
+function makeId(prefix){
+  return (prefix || 'w') + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2,6);
+}
+
+function normalizePhone(raw){
+  let d = String(raw || '').replace(/[\s\-()]/g,'');
+  if(d.startsWith('+')) d = d.slice(1);
+  if(d.startsWith('0') && d.length === 10) return '254' + d.slice(1);
+  if(d.startsWith('254') && d.length === 12) return d;
+  return d;
+}
+
+function isValidKenyanPhone(raw){
+  let d = String(raw || '').replace(/[\s\-()]/g,'');
+  return /^(?:\+?254|0)[17]\d{8}$/.test(d);
+}
+
+function formatDisplayPhone(raw){
+  let d = String(raw || '').replace(/[\s\-()]/g,'');
+  if(d.startsWith('+254') && d.length === 13) d = '0' + d.slice(4);
+  if(d.startsWith('254') && d.length === 12) d = '0' + d.slice(3);
+  if(d.length === 10) return d.slice(0,4) + ' ' + d.slice(4,7) + ' ' + d.slice(7);
+  return raw || 'Not provided';
+}
+
+function workerPhotos(w){
+  if(w.photos && w.photos.length) return w.photos.filter(Boolean);
+  if(w.photo) return [w.photo];
+  return [];
+}
+
+function workerRatingText(w){
+  if(w.reviews && w.reviews.length){
+    let avg = w.reviews.reduce((sum,r)=>sum + Number(r.stars || 0), 0) / w.reviews.length;
+    return '⭐ ' + avg.toFixed(1) + ' (' + w.reviews.length + ')';
+  }
+  return w.rating === 'New' ? '🆕 New' : ('⭐ ' + (w.rating || 'New'));
+}
+
+// 50 professions + All
+let profs = [
+  ['All','🌍 All'],
+  ['Mama Fua','🧹 Mama Fua'],['Plumber','🔧 Plumber'],['Electrician','⚡ Electrician'],
+  ['Nanny','👶 Nanny'],['Trainer','💪 Trainer'],['Salonist','💇‍♀️ Salonist'],
+  ['Painter','🎨 Painter'],['House Help','🏠 House Help'],['Gardener','🌿 Gardener'],
+  ['Cook','👩‍🍳 Cook'],['Driver','🚗 Driver'],['Mechanic','🛠️ Mechanic'],
+  ['Carpenter','🪚 Carpenter'],['Mason','🧱 Mason'],['Welder','🔥 Welder'],
+  ['Tailor','✂️ Tailor'],['Barber','💈 Barber'],['Photographer','📷 Photographer'],
+  ['Videographer','🎥 Videographer'],['DJ','🎧 DJ'],['MC','🎤 MC'],
+  ['Tutor','📚 Tutor'],['Babysitter','🍼 Babysitter'],['Elder Care','👵 Elder Care'],
+  ['Pet Sitter','🐶 Pet Sitter'],['Cleaner','✨ Cleaner'],['Laundry','👕 Laundry'],
+  ['Housekeeper','🧽 Housekeeper'],['Security Guard','🛡️ Security Guard'],['Watchman','👀 Watchman'],
+  ['Messenger','📦 Messenger'],['Delivery Rider','🛵 Delivery Rider'],['Mover','🚚 Mover'],
+  ['Handyman','🔨 Handyman'],['Roofer','🏠 Roofer'],['Tiler','🧱 Tiler'],
+  ['Glazier','🪟 Glazier'],['AC Technician','❄️ AC Technician'],['Fridge Repair','🧊 Fridge Repair'],
+  ['Phone Repair','📱 Phone Repair'],['Computer Repair','💻 Computer Repair'],['Graphic Designer','🎨 Graphic Designer'],
+  ['Web Designer','🌐 Web Designer'],['Accountant','🧮 Accountant'],['Makeup Artist','💄 Makeup Artist'],
+  ['Nail Technician','💅 Nail Technician'],['Masseuse','💆 Masseuse'],['Chef','👨‍🍳 Chef'],
+  ['Event Planner','🎉 Event Planner'],['Pest Control','🪲 Pest Control']
+];
+
+
+let workers = [];
+let workersLoading = true;
+let comments = [];
+let reports = [];
+let blocked = [];
+let unlocked = [];
+let unlockCount = 0;
+let money = 0;
+let visitors = 0;
+let currentCat = 'All';
+let currentProfileId = null;
+let photos = [''];
+let editingId = null;
+let myProfileId = null;
+let activeFrame = 0;
+let selectedStars = 5;
+let termsAgreed = false;
+
+let unlockedPhones = {};
+let myPrivate = null;
+let ownerPin = '';
+let ownerData = {workers:[],comments:[],reports:[],blocked:[],unlocks:0};
+
+function saveAll(){
+  try{
+    localStorage.setItem('kazishop_unlocked', JSON.stringify(unlocked));
+    localStorage.setItem('kazishop_unlocked_phones', JSON.stringify(unlockedPhones));
+    localStorage.setItem('kazishop_terms_agreed', termsAgreed ? '1' : '0');
+    localStorage.setItem('kazishop_stats', JSON.stringify({visitors}));
+  }catch(e){}
+  return true;
+}
+
+function loadAll(){
+  try{
+    let u = JSON.parse(localStorage.getItem('kazishop_unlocked') || 'null');
+    if(Array.isArray(u)) unlocked = u;
+    let up = JSON.parse(localStorage.getItem('kazishop_unlocked_phones') || 'null');
+    if(up && typeof up === 'object') unlockedPhones = up;
+    termsAgreed = localStorage.getItem('kazishop_terms_agreed') === '1';
+    let st = JSON.parse(localStorage.getItem('kazishop_stats') || 'null');
+    visitors = ((st && st.visitors) || 0) + 1;
+  }catch(e){ visitors = 1; }
+}
+
+function cleanWorker(item){
+  let photos = Array.isArray(item.photos) ? item.photos : [];
+  if(!photos.length && item.photo) photos = [item.photo];
+  return {
+    id: item.id, name: item.name || 'Worker', prof: item.prof || 'Other',
+    area: item.area || 'Nairobi', exp: item.exp || '', price: item.price || 'Negotiable',
+    rating: item.rating || 'New', verified: Boolean(item.verified), featured: Boolean(item.featured), featuredAt: item.featured_at || '',
+    photo: item.photo || '', photos: photos,
+    reviews: Array.isArray(item.reviews) ? item.reviews : [],
+    about: item.about || '', phone: unlockedPhones[item.id] || '', unlockedAt: item.unlocked_at || ''
+  };
+}
+
+async function loadRemote(){
+  try{
+    try{ await rpc('purge_unlocked'); }catch(e){}
+    let w;
+    try{
+      let base = 'id,name,prof,area,exp,price,rating,verified,reviews,about,created_at,unlocked_at';
+      try{ w = await sbFetch('workers?select=' + base + ',featured,featured_at&order=created_at.desc&limit=1000'); }
+      catch(e0){ w = await sbFetch('workers?select=' + base + '&order=created_at.desc&limit=1000'); }
+      workers = (w || []).map(cleanWorker);
+      try{ localStorage.removeItem('kazishop_thumbs'); }catch(_){}
+      workers.forEach(function(x){ x.photosLoaded = false; });
+    }catch(e1){
+      w = await sbFetch('workers?select=*&order=created_at.desc&limit=1000');
+      workers = (w || []).map(cleanWorker);
+      workers.forEach(function(x){ x.photosLoaded = true; });
+    }
+    let c = await sbFetch('comments?select=id,data,created_at&order=created_at.desc&limit=200');
+    comments = (c || []).map(r => ({id:r.id, name:(r.data||{}).name||'Guest', text:(r.data||{}).text||'', time:(r.data||{}).time||''}))
+      .filter(r => String(r.name).indexOf('FEATURED REQUEST') === -1);
+  }catch(e){
+    alert('Could not load data from the server. Check your internet and refresh.');
+  }
+  workersLoading = false;
+  populateDatalist();
+  renderList();
+  renderComments();
+  renderUnlocked();
+}
+
+function getWorkerById(id){
+  return workers.find(w => w.id === id) || null;
+}
+
+function showBanner(msg){
+  let b = document.getElementById('globalOk');
+  b.textContent = msg;
+  b.style.display = 'block';
+  setTimeout(()=>{ b.style.display = 'none'; }, 6000);
+}
+
+function populateDatalist(){
+  let dl = document.getElementById('profList');
+  dl.innerHTML = profs.slice(1).map(p => '<option value="'+esc(p[0])+'">').join('') + '<option value="Other / Type your own">';
+}
+
+function showView(v){
+  var prevView = currentViewName();
+  pushNav(v === 'find' ? '' : v);
+  document.body.classList.toggle('not-home', v !== 'find');
+  ['find','apply','unlocked'].forEach(x => document.getElementById('view-'+x).classList.toggle('hidden', x !== v));
+  ['t1','t2','t3'].forEach((t,i) => document.getElementById(t).classList.toggle('active', ['find','apply','unlocked'][i] === v));
+  document.getElementById('profSection').classList.toggle('hidden', v !== 'find');
+  if(prevView !== v){
+    var order = ['find','apply','unlocked'];
+    var pg = document.getElementById('view-'+v);
+    var cls = order.indexOf(v) > order.indexOf(prevView) ? 'slide-in-right' : 'slide-in-left';
+    pg.classList.remove('slide-in-right','slide-in-left');
+    void pg.offsetWidth;
+    pg.classList.add(cls);
+    setTimeout(function(){ pg.classList.remove(cls); }, 350);
+  }
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function renderProfs(){
+  document.getElementById('profRow').innerHTML = profs.map(p => {
+    let parts = p[1].split(' ');
+    let ic = parts[0];
+    let lb = p[1].slice(ic.length).trim() || p[0];
+    return '<button class="prof-chip '+(p[0] === currentCat ? 'active' : '')+'" data-cat="'+esc(p[0])+'" onclick="setCat(this.dataset.cat)">' +
+      '<span class="ic">'+ic+'</span><span class="lb">'+esc(lb)+'</span></button>';
+  }).join('');
+}
+
+function setCat(c){
+  currentCat = c;
+  renderProfs();
+  renderList();
+}
+
+function renderList(){
+  if(workersLoading){
+    document.getElementById('listHeading').innerHTML = '<span class="ks-spin dark"></span>Workers loading....';
+    document.getElementById('list').innerHTML = '<div class="card" style="text-align:center;font-weight:800;color:#4A0E0E;padding:26px 12px"><span class="ks-spin dark" style="display:block;width:30px;height:30px;border-width:4px;margin:0 auto 10px"></span>Workers loading....</div>';
+    return;
+  }
+  let q = (document.getElementById('q').value || '').trim().toLowerCase();
+  let catLower = currentCat.toLowerCase();
+  let list = workers.filter(w => {
+    let wProf = (w.prof || '').trim().toLowerCase();
+    let catMatch = catLower === 'all' || wProf === catLower || wProf.replace(/\s+/g,'') === catLower.replace(/\s+/g,'');
+    let text = [w.name, w.prof, w.area, w.about, w.exp, w.price].join(' ').toLowerCase();
+    return catMatch && (!q || text.includes(q));
+  });
+  list.sort(function(a,b){ return (b.featured ? 1 : 0) - (a.featured ? 1 : 0); });
+
+  document.getElementById('listHeading').textContent =
+    (currentCat === 'All' ? 'Available Workers' : currentCat) + ' (' + list.length + ')';
+
+  document.getElementById('list').innerHTML = list.map(w => {
+    let ph = workerPhotos(w);
+    let badges = (w.verified ? '<span class="wbadge">✅</span>' : '') + (w.unlockedAt && !unlocked.includes(w.id) ? '<span class="wbadge">🔒</span>' : '');
+    return '<div class="card worker-card" tabindex="0" onclick="openProfile(\''+w.id+'\')" onkeydown="if(event.key===\'Enter\')openProfile(\''+w.id+'\')">' +
+      '<div class="worker-left"'+((!w.photosLoaded && !w.thumb && !ph[0]) ? ' data-wid="'+esc(w.id)+'"' : '')+'>' +
+        ((w.thumb || ph[0]) ? '<img src="'+(w.thumb || ph[0])+'" alt="'+esc(w.name)+'">' : '<span class="big-initial">'+esc((w.name || '?')[0])+'</span>') +
+        (w.featured ? '<span class="feat-tag"><svg viewBox="0 0 24 24" width="17" height="17" style="flex:none"><polygon points="12,2 15.1,8.6 22,9.3 16.8,14 18.2,21 12,17.5 5.8,21 7.2,14 2,9.3 8.9,8.6" fill="#fff" stroke="#4A0E0E" stroke-width="1.6" stroke-linejoin="round"/></svg>Featured</span>' : '') +
+        (badges ? '<div class="wbadges">'+badges+'</div>' : '') +
+        '<span class="wdetails" role="button">Details</span>' +
+      '</div>' +
+      '<div class="worker-right">' +
+        '<div class="winfo">' +
+          '<div class="wrow"><span class="wl">Name</span><span class="wv">'+esc(w.name)+'</span></div>' +
+          '<div class="wrow"><span class="wl">Career</span><span class="wv">'+esc(w.prof)+'</span></div>' +
+          '<div class="wrow"><span class="wl">Location</span><span class="wv">'+esc(w.area)+'</span></div>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }).join('') || '<div class="card">No worker found. Try clearing your search or choosing "All".</div>';
+  ksObservePhotos();
+}
+
+// === LAZY PHOTO LOADING (saves bandwidth: photos load only for cards you see) ===
+function ksThumbGet(id){
+  try{ var m = JSON.parse(localStorage.getItem('kazishop_thumbs') || '{}'); return m[id] || ''; }catch(_){ return ''; }
+}
+function ksThumbSet(id, data){
+  try{
+    var m = JSON.parse(localStorage.getItem('kazishop_thumbs') || '{}');
+    m[id] = data;
+    var keys = Object.keys(m);
+    while(keys.length > 120){ delete m[keys.shift()]; }
+    localStorage.setItem('kazishop_thumbs', JSON.stringify(m));
+  }catch(_){}
+}
+function ksThumbDel(id){
+  try{ var m = JSON.parse(localStorage.getItem('kazishop_thumbs') || '{}'); delete m[id]; localStorage.setItem('kazishop_thumbs', JSON.stringify(m)); }catch(_){}
+}
+function ksMakeThumb(src, cb){
+  var img = new Image();
+  img.onload = function(){
+    try{
+      var m = 220, w = img.width, h = img.height;
+      if(w > h){ h = Math.round(h*m/w); w = m; } else { w = Math.round(w*m/h); h = m; }
+      var c = document.createElement('canvas'); c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      cb(c.toDataURL('image/jpeg', 0.6));
+    }catch(_){ cb(src); }
+  };
+  img.onerror = function(){ cb(''); };
+  img.src = src;
+}
+var ksFetching = {};
+async function ensureFullPhotos(id){
+  var w = getWorkerById(id);
+  if(!w || w.photosLoaded) return w;
+  if(ksFetching[id]) return ksFetching[id];
+  ksFetching[id] = (async function(){
+    try{
+      var r = await sbFetch('workers?select=photo,photos&id=eq.' + encodeURIComponent(id) + '&limit=1');
+      var row = (r && r[0]) || {};
+      var ph = Array.isArray(row.photos) ? row.photos.filter(Boolean) : [];
+      if(!ph.length && row.photo) ph = [row.photo];
+      w.photos = ph; w.photo = ph[0] || ''; w.photosLoaded = true;
+    }catch(_){}
+    delete ksFetching[id];
+    return w;
+  })();
+  return ksFetching[id];
+}
+var ksObserver = null;
+function ksObservePhotos(){
+  var els = document.querySelectorAll('#list .worker-left[data-wid]');
+  if(!els.length) return;
+  if(!('IntersectionObserver' in window)){ els.forEach(ksLoadCardPhoto); return; }
+  if(!ksObserver){
+    ksObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ ksObserver.unobserve(en.target); ksLoadCardPhoto(en.target); }
+      });
+    }, {rootMargin:'200px'});
+  }
+  els.forEach(function(el){ ksObserver.observe(el); });
+}
+async function ksLoadCardPhoto(el){
+  var id = el.getAttribute('data-wid');
+  var w = await ensureFullPhotos(id);
+  if(!w || !w.photo) return;
+  var ini = el.querySelector('.big-initial');
+  if(ini) ini.remove();
+  var im = document.createElement('img'); im.src = w.photo; im.alt = w.name || '';
+  el.insertBefore(im, el.firstChild);
+  el.removeAttribute('data-wid');
+}
+
+function renderComments(){
+  let html = comments.map(c =>
+    '<div style="background:#FFF1E0;border-left:4px solid #FF6B00;border-radius:12px;padding:10px;margin-top:8px">' +
+      '<b>'+esc(c.name)+'</b><br>'+esc(c.text)+'<br><span class="small">'+esc(c.time)+'</span>' +
+    '</div>'
+  ).join('');
+  document.getElementById('commentList').innerHTML = html;
+}
+
+async function sendComment(){
+  let n = document.getElementById('cName').value.trim() || 'Guest';
+  let t = document.getElementById('cText').value.trim();
+  if(!t){ alert('Please write your feedback before sending.'); return; }
+  let rec = {name:n, text:t, time:new Date().toLocaleString()};
+  try{ await sbFetch('comments', {method:'POST', prefer:'return=minimal', body: JSON.stringify({data: rec})}); }
+  catch(e){ alert(friendlyErr(e)); return; }
+  comments.unshift(rec);
+  document.getElementById('cText').value = '';
+  renderComments();
+  alert('Thank you! Your feedback has been sent.');
+}
+
+function renderUnlocked(){
+  let validUnlocked = unlocked.map(getWorkerById).filter(Boolean);
+  document.getElementById('unlockBadge').textContent = validUnlocked.length;
+  document.getElementById('unlockList').innerHTML = validUnlocked.length
+    ? validUnlocked.map(w => {
+        let dispPhone = formatDisplayPhone(w.phone);
+        let waPhone = normalizePhone(w.phone);
+        return '<div class="card" style="background:#ECFDF5;border:2px solid #059669">' +
+          '<b style="font-size:18px">'+esc(w.name)+'</b> <span class="badge green">'+esc(w.prof)+'</span><br>' +
+          '<span class="small">'+esc(w.area)+' &bull; '+esc(w.price)+'</span><br>' +
+          '<p style="margin:8px 0">📞 <b>'+esc(dispPhone)+'</b></p>' +
+          '<div style="background:#FEF3C7;border:1px solid #F59E0B;border-radius:12px;padding:8px 10px;margin:0 0 8px;font-weight:800;font-size:13px">⚠️ Save this contact after unlocking. This profile will be deleted in 2 hours so no one else can unlock it.</div>' +
+          '<div class="row-2">' +
+            '<a class="btn btn-green" href="tel:'+esc(dispPhone.replace(/\s+/g,''))+'">Call Now</a>' +
+            '<a class="btn btn-blue" target="_blank" rel="noopener" href="https://wa.me/'+esc(waPhone)+'?text='+encodeURIComponent('Hello '+w.name+', I saw your profile on KaziShop Kenya. Are you available?')+'">WhatsApp</a>' +
+          '</div>' +
+          '<button class="btn btn-grey" style="margin-top:8px" onclick="openProfile(\''+w.id+'\')">View Full Profile &amp; Rate</button>' +
+        '</div>';
+      }).join('')
+    : '<p class="small">No unlocked workers yet. Browse workers and unlock contacts to view them here.</p>';
+}
+
+function setProfilePhoto(idx){
+  let w = getWorkerById(currentProfileId);
+  if(!w) return;
+  let ph = workerPhotos(w);
+  let main = document.getElementById('profileMainPhoto');
+  if(main && ph[idx]) main.src = ph[idx];
+  document.querySelectorAll('.gallery-thumb').forEach((el,i) => el.classList.toggle('sel', i === idx));
+}
+
+function selectStar(n){
+  selectedStars = n;
+  document.querySelectorAll('.star-btn').forEach((b,idx) => b.classList.toggle('on', idx < n));
+}
+
+async function submitReview(id){
+  let w = getWorkerById(id);
+  if(!w) return;
+  let txt = (document.getElementById('revText') || {}).value || '';
+  let by = (document.getElementById('revBy') || {}).value || 'Customer';
+  if(!txt.trim()){ alert('Please write a short review.'); return; }
+  let rev = {by: by.trim() || 'Customer', stars: selectedStars, text: txt.trim(), time: new Date().toLocaleDateString()};
+  try{ await rpc('add_review', {p_id: id, r: rev}); }
+  catch(e){ alert(friendlyErr(e)); return; }
+  w.reviews = w.reviews || [];
+  w.reviews.unshift(rev);
+  renderList();
+  openProfile(id);
+  alert('Thank you for rating ' + w.name + '!');
+}
+
+function openProfile(id){
+  let w = getWorkerById(id);
+  if(!w) return;
+  if(!w.photosLoaded){
+    ensureFullPhotos(id).then(function(){
+      if(currentProfileId === id && getWorkerById(id) && getWorkerById(id).photosLoaded) openProfile(id);
+    });
+  }
+  currentProfileId = id;
+  let isU = unlocked.includes(w.id);
+  let ph = workerPhotos(w);
+
+  let gallery = ph.length
+    ? '<h3 style="margin:14px 0 6px">Photos ('+ph.length+')</h3>' +
+      '<div class="gal-wrap">' + (w.featured ? '<span class="feat-tag"><svg viewBox="0 0 24 24" width="17" height="17" style="flex:none"><polygon points="12,2 15.1,8.6 22,9.3 16.8,14 18.2,21 12,17.5 5.8,21 7.2,14 2,9.3 8.9,8.6" fill="#fff" stroke="#4A0E0E" stroke-width="1.6" stroke-linejoin="round"/></svg>Featured</span>' : '') + '<img id="profileMainPhoto" class="gallery-main" src="'+ph[0]+'" alt="'+esc(w.name)+'"></div>' +
+      (ph.length > 1
+        ? '<div class="gallery-thumbs">'+ph.map((p,idx)=>'<img class="gallery-thumb '+(idx===0?'sel':'')+'" src="'+p+'" onclick="setProfilePhoto('+idx+')">').join('')+'</div>'
+        : '')
+    : '<div class="gallery-empty">'+esc((w.name || '?')[0])+'</div><p class="small" style="text-align:center">No photos uploaded</p>';
+
+  let dispPhone = formatDisplayPhone(w.phone);
+  let waPhone = normalizePhone(w.phone);
+
+  let contactHTML = isU
+    ? '<div class="card" style="background:#DCFCE7;border:2px solid #059669;margin-top:14px">' +
+        '<b>🔓 Contact Unlocked</b><br>' +
+        '<div style="background:#FEF3C7;border:1px solid #F59E0B;border-radius:12px;padding:8px 10px;margin:8px 0;font-weight:800;font-size:13px">⚠️ Save this contact after unlocking. This profile will be deleted in 2 hours so no one else can unlock it.</div>' +
+        '<p style="font-size:19px;margin:8px 0">📞 <b>'+esc(dispPhone)+'</b></p>' +
+        '<div class="row-2">' +
+          '<a class="btn btn-green" href="tel:'+esc(dispPhone.replace(/\s+/g,''))+'">Call Worker</a>' +
+          '<a class="btn btn-blue" target="_blank" rel="noopener" href="https://wa.me/'+esc(waPhone)+'?text='+encodeURIComponent('Hello '+w.name+', I found you on KaziShop Kenya. Are you available?')+'">WhatsApp</a>' +
+        '</div>' +
+        '<hr style="border:0;border-top:1px dashed #059669;margin:14px 0">' +
+        '<b>Rate This Worker</b>' +
+        '<div class="stars">'+[1,2,3,4,5].map(n=>'<button type="button" class="star-btn '+(n<=selectedStars?'on':'')+'" onclick="selectStar('+n+')">'+n+'★</button>').join('')+'</div>' +
+        '<input id="revBy" placeholder="Your name (optional)">' +
+        '<textarea id="revText" rows="2" placeholder="How was their work?"></textarea>' +
+        '<button class="btn btn-yellow" onclick="submitReview(\''+w.id+'\')">Submit Rating</button>' +
+      '</div>'
+    : (w.unlockedAt ? '<div class="card" style="background:#FEE2E2;border:2px solid #DC2626;margin-top:14px"><b>🔒 Already unlocked</b><br><span class="small">Someone has already unlocked this contact, so it is no longer available. This profile will be removed soon.</span></div>' : '<div class="card" style="background:#FFFBEB;border:2px solid #F59E0B;margin-top:14px">' +
+        '<b>🔓 Unlock Contact &mdash; Only KSh 100</b><br>' +
+        '<p style="margin:6px 0">Thank you for trusting KaziShop. Pay <b>KSh 100</b> using:<br><b>'+esc(MPESA_PAY_INFO)+'</b></p>' +
+        '<span class="small">Enter your M-Pesa confirmation code below to reveal '+esc(w.name)+'\'s phone number.</span>' +
+        '<label for="mpesaCode" style="margin-top:8px">M-Pesa Confirmation Code *</label>' +
+        '<input id="mpesaCode" placeholder="e.g. QK12ABCDEF" maxlength="14" style="text-transform:uppercase">' +
+        '<button class="btn btn-pink" onclick="payWorker()">Unlock Contact &mdash; KSh 100</button>' +
+      '</div>');
+
+  let myId = null; try{ myId = localStorage.getItem('kazishop_my_profile_id'); }catch(_){}
+  let editHTML = (myId && myId === w.id)
+    ? "<div style='margin:12px 0;text-align:center'><button class='btn btn-blue' onclick='toggleEditPin()'>✏️ Edit My Profile</button><div id='editPinBox' style='display:none;margin-top:10px;text-align:left'><label for='editPinInput'>Enter your 4-digit Profile PIN</label><input id='editPinInput' type='password' inputmode='numeric' maxlength='4' placeholder='••••'><button class='btn btn-green' onclick='verifyPinAndEdit()'>Continue</button><div id='editPinMsg' class='small' style='color:#B91C1C;margin-top:6px'></div></div></div>"
+    : '';
+
+  let delHTML = "<div class='card' style='background:#FEF2F2;border:2px solid #DC2626;margin-top:14px;text-align:center'><button class='btn btn-red' onclick='toggleDelPin()'>🗑️ Delete Profile</button><div id='delPinBox' style='display:none;margin-top:10px;text-align:left'><label for='delPinInput'>Enter your 4-digit Profile PIN to confirm</label><input id='delPinInput' type='password' inputmode='numeric' maxlength='4' placeholder='••••'><button class='btn btn-red' onclick='deleteMyOwnProfile()'>Confirm Delete</button><div id='delPinMsg' class='small' style='color:#B91C1C;margin-top:6px'></div></div></div>";
+
+  let reviewsHTML = (w.reviews && w.reviews.length)
+    ? '<div class="card" style="margin-top:10px"><b>Employer Reviews ('+w.reviews.length+')</b>' +
+      w.reviews.map(r => '<div style="border-top:1px solid #E5E7EB;padding-top:8px;margin-top:8px"><b>'+esc(r.by)+'</b> &bull; '+r.stars+'★<br>'+esc(r.text)+'<br><span class="small">'+esc(r.time)+'</span></div>').join('') +
+      '</div>'
+    : '';
+
+  document.getElementById('profileContent').innerHTML =
+    '<div style="text-align:center">' +
+      '<h2>'+esc(w.name)+'</h2>' +
+      '<span class="badge green">'+esc(w.prof)+'</span> ' +
+      (w.verified ? '<span class="badge blue">✅ Verified</span>' : '') +
+      '<p>'+esc(w.area)+(w.exp ? ' &bull; '+esc(w.exp) : '')+' &bull; '+esc(workerRatingText(w))+'</p>' +
+      '<p><b>'+esc(w.price)+'</b></p>' +
+      '<p>'+esc(w.about || '')+'</p>' +
+    '</div>' +
+    editHTML +
+    gallery +
+    ((myId && myId === w.id) ? delHTML : contactHTML) +
+    reviewsHTML +
+    ((myId && myId === w.id) ? '' : '<button class="btn btn-red" style="margin-top:10px" onclick="openReport(\''+w.id+'\')">🚩 Report This Worker</button>');
+
+  var pm = document.getElementById('profileModal');
+  var wasOpen = pm.classList.contains('open');
+  pm.classList.add('open');
+  if(!wasOpen){
+    try{ if(document.activeElement && document.activeElement.blur) document.activeElement.blur(); }catch(_){}
+    pm.scrollTop = 0;
+    requestAnimationFrame(function(){ pm.scrollTop = 0; });
+    setTimeout(function(){ pm.scrollTop = 0; }, 60);
+  }
+}
+
+async function payWorker(){
+  let code = ((document.getElementById('mpesaCode') || {}).value || '').trim().toUpperCase();
+  if(!/^[A-Z0-9]{8,12}$/.test(code)){
+    alert('Please enter a valid M-Pesa confirmation code (8-12 letters/numbers, e.g. QK12ABCDEF).');
+    return;
+  }
+  let w = getWorkerById(currentProfileId);
+  if(!w) return;
+  let phone;
+  try{ phone = await rpc('get_phone', {p_id: w.id, p_code: code}); }
+  catch(e){ alert(friendlyErr(e)); return; }
+  w.phone = phone || '';
+  w.unlockedAt = new Date().toISOString();
+  unlockedPhones[w.id] = w.phone;
+  if(!unlocked.includes(w.id)) unlocked.push(w.id);
+  saveAll();
+  alert('Thank you! Contact unlocked for ' + w.name + '.\n\nSave this contact after unlocking. This profile will be deleted in 2 hours so no one else can unlock it.');
+  renderUnlocked();
+  openProfile(w.id);
+}
+
+function openReport(workerId){
+  let w = workerId ? getWorkerById(workerId) : null;
+  document.getElementById('repWorkerId').value = w ? w.id : '';
+  document.getElementById('repName').value = w ? w.name : '';
+  document.getElementById('repReason').value = '';
+  renderReportsList();
+  document.getElementById('reportModal').classList.add('open');
+}
+
+function renderReportsList(){
+  document.getElementById('myReports').innerHTML = reports.map(x =>
+    '<div style="background:#FEF2F2;border-radius:12px;padding:10px;margin-top:8px">' +
+      '<b>'+esc(x.name)+'</b> - '+esc(x.reason)+'<br><span class="small">'+esc(x.time)+'</span>' +
+    '</div>'
+  ).join('');
+}
+
+async function submitReport(){
+  let n = document.getElementById('repName').value.trim();
+  let r = document.getElementById('repReason').value.trim();
+  let wid = document.getElementById('repWorkerId').value.trim();
+  if(!n || !r){ alert('Please fill worker name and reason.'); return; }
+  try{ await sbFetch('reports', {method:'POST', prefer:'return=minimal', body: JSON.stringify({worker_id: wid, name: n, reason: r})}); }
+  catch(e){ alert(friendlyErr(e)); return; }
+  document.getElementById('repName').value = '';
+  document.getElementById('repReason').value = '';
+  document.getElementById('repWorkerId').value = '';
+  closeModal('reportModal');
+  alert('Report received. Thank you for keeping KaziShop safe.');
+}
+
+function closeModal(id){
+  document.getElementById(id).classList.remove('open');
+  if(MODAL_HASH[id] && curHash() === MODAL_HASH[id]){ try{ location.replace('#'+viewHash()); }catch(_){} }
+}
+
+function closeAllModals(){
+  ['profileModal','reportModal','ownerModal','termsModal'].forEach(closeModal);
+}
+
+function openApplyFab(){
+  closeAllModals();
+  showView('apply');
+}
+
+// === PHONE BACK BUTTON SUPPORT (history via #hash) ===
+var MODAL_HASH = {profileModal:'profile', reportModal:'report', ownerModal:'owner', termsModal:'terms'};
+function curHash(){ return (location.hash || '').replace(/^#/, ''); }
+function currentViewName(){
+  var vs = ['apply','unlocked'];
+  for(var i=0;i<vs.length;i++){ var el = document.getElementById('view-'+vs[i]); if(el && !el.classList.contains('hidden')) return vs[i]; }
+  return 'find';
+}
+function viewHash(){ var v = currentViewName(); return v === 'find' ? '' : v; }
+function pushNav(h){ if(curHash() !== h){ try{ location.hash = h; }catch(_){} } }
+function closeModalUI(id){
+  if(MODAL_HASH[id] && curHash() === MODAL_HASH[id]){ try{ history.back(); return; }catch(_){} }
+  closeModal(id);
+}
+function routeFromHash(){
+  var h = curHash(), openId = null;
+  for(var k in MODAL_HASH){ if(MODAL_HASH[k] === h) openId = k; }
+  document.querySelectorAll('.modal.open').forEach(function(m){ if(m.id !== openId) m.classList.remove('open'); });
+  if(openId){ if(!document.getElementById(openId).classList.contains('open')){ try{ location.replace('#'+viewHash()); }catch(_){} } return; }
+  var v = (h === 'apply' || h === 'unlocked') ? h : 'find';
+  if(v !== currentViewName()) showView(v);
+}
+window.addEventListener('hashchange', routeFromHash);
+window.addEventListener('load', routeFromHash);
+try{
+  new MutationObserver(function(muts){
+    muts.forEach(function(m){
+      var el = m.target;
+      if(el.classList && el.classList.contains('open') && MODAL_HASH[el.id] && curHash() !== MODAL_HASH[el.id]){
+        try{ location.hash = MODAL_HASH[el.id]; }catch(_){}
+      }
+    });
+  }).observe(document.documentElement, {subtree:true, attributes:true, attributeFilter:['class']});
+}catch(_){}
+
+function openMyProfileFab(){
+  let id = null;
+  try{ id = localStorage.getItem('kazishop_my_profile_id'); }catch(_){}
+  let w = id ? getWorkerById(id) : null;
+  if(w){ openProfile(w.id); return; }
+  if(id){ try{ localStorage.removeItem('kazishop_my_profile_id'); }catch(_){} }
+  showBanner("You didn't apply for any job. Kindly apply.");
+  showView('apply');
+}
+
+function backdropClose(e, id){
+  if(e.target && e.target.id === id) closeModalUI(id);
+}
+
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape') closeAllModals();
+});
+
+// === SWIPE UP AT THE BOTTOM TO GO BACK (windows and pages) ===
+(function(){
+  var sy = 0, sx = 0, st = 0, dy = 0, target = null, modal = null, atEnd = false, raf = 0, shown = 0;
+  var hint = document.createElement('div');
+  hint.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(17,24,39,.92);color:#fff;padding:8px 16px;border-radius:999px;font-weight:800;font-size:13px;z-index:500;display:none;pointer-events:none;white-space:nowrap';
+  document.body.appendChild(hint);
+  function pageAtBottom(){
+    var d = document.documentElement;
+    return (window.scrollY || d.scrollTop || 0) + window.innerHeight >= d.scrollHeight - 3;
+  }
+  function boxAtBottom(el){ return el.scrollTop + el.clientHeight >= el.scrollHeight - 3; }
+  function paint(){
+    raf = 0;
+    if(!target) return;
+    target.style.transform = 'translate3d(0,' + (-dy * 0.85) + 'px,0)';
+    var want = dy > 90 ? 2 : (dy > 25 ? 1 : 0);
+    if(want !== shown){
+      shown = want;
+      hint.style.display = want ? 'block' : 'none';
+      hint.textContent = want === 2 ? 'Release to go back' : '⬆ Keep swiping up to go back';
+    }
+  }
+  function release(t){
+    if(!t) return;
+    t.style.transition = '';
+    t.style.transform = '';
+    t.style.willChange = '';
+  }
+  document.addEventListener('touchstart', function(e){
+    target = null; modal = null; dy = 0; shown = 0;
+    if(e.touches.length !== 1) return;
+    var t = e.target;
+    if(t.closest && t.closest('input,textarea,select')) return;
+    var m = document.querySelector('.modal.open');
+    if(m){
+      if(!m.contains(t)) return;
+      modal = m;
+      target = m.querySelector('.sheet') || m.firstElementChild;
+      atEnd = boxAtBottom(m);
+    }else{
+      var v = currentViewName();
+      if(v === 'find') return;
+      target = document.getElementById('view-' + v);
+      atEnd = pageAtBottom();
+    }
+    if(!target) return;
+    sy = e.touches[0].clientY; sx = e.touches[0].clientX; st = Date.now();
+    target.style.transition = 'none';
+    target.style.willChange = 'transform';
+  }, {passive:true});
+  document.addEventListener('touchmove', function(e){
+    if(!target || !atEnd) return;
+    var d = e.touches[0].clientY - sy;
+    var h = Math.abs(e.touches[0].clientX - sx);
+    if(d < 0 && -d > h){
+      dy = -d;
+      if(!raf) raf = requestAnimationFrame(paint);
+    }else if(d >= 0 && dy === 0){
+      atEnd = false;
+    }
+  }, {passive:true});
+  function finish(cancelled){
+    hint.style.display = 'none'; shown = 0;
+    if(raf){ cancelAnimationFrame(raf); raf = 0; }
+    if(!target) return;
+    var t = target, m = modal;
+    var fast = (Date.now() - st) < 280 && dy > 45;
+    target = null; modal = null;
+    if(!cancelled && (dy > 90 || fast)){
+      t.style.transition = 'transform .2s ease-out';
+      t.style.transform = 'translate3d(0,' + (m ? '110%' : '-110%') + ',0)';
+      setTimeout(function(){
+        release(t);
+        if(m) closeModalUI(m.id); else showView('find');
+      }, 200);
+    }else if(dy > 0){
+      t.style.transition = 'transform .18s ease-out';
+      t.style.transform = 'translate3d(0,0,0)';
+      setTimeout(function(){ release(t); }, 190);
+    }else{
+      release(t);
+    }
+    dy = 0;
+  }
+  document.addEventListener('touchend', function(){ finish(false); }, {passive:true});
+  document.addEventListener('touchcancel', function(){ finish(true); }, {passive:true});
+})();
+
+// === TERMS ===
+function scrollTermSec(secId){
+  let el = document.getElementById(secId);
+  if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function openTerms(){
+  let s = (n,icon,title,text) => '<div class="terms-item"><div class="terms-num">'+n+'</div><div><b>'+icon+' '+title+'</b><span>'+text+'</span></div></div>';
+  let sec = (cls,emoji,title,inner) => '<div class="terms-sec '+cls+'"><h3>'+emoji+' '+title+'</h3>'+inner+'</div>';
+  let html =
+    '<div class="terms-hero"><h2>📜 Terms &amp; Conditions</h2><p>KaziShop Kenya &mdash; Fair, Safe &amp; Honest for Everyone</p>' +
+    '<div class="terms-chips"><span>✅ Browse FREE</span><span>🛡️ Safety First</span><span>🚫 No Upfront Payment</span><span>📜 44 Rules</span></div></div>' +
+    '<div class="terms-nav">' +
+      '<button type="button" onclick="scrollTermSec(\'t-sec1\')">1 &bull; About</button>' +
+      '<button type="button" onclick="scrollTermSec(\'t-sec2\')">2 &bull; Safety</button>' +
+      '<button type="button" onclick="scrollTermSec(\'t-sec3\')">3 &bull; Workers</button>' +
+      '<button type="button" onclick="scrollTermSec(\'t-sec4\')">4 &bull; Customers</button>' +
+      '<button type="button" onclick="scrollTermSec(\'t-sec5\')">5 &bull; Money</button>' +
+      '<button type="button" onclick="scrollTermSec(\'t-sec6\')">6 &bull; Privacy</button>' +
+      '<button type="button" onclick="scrollTermSec(\'t-sec7\')">7 &bull; Behaviour</button>' +
+    '</div>' +
+    '<div id="t-sec1">'+sec('sec-a','🏠','1 — What KaziShop Is',s('01','📌','A Notice Board, Not an Employer','KaziShop is a directory / notice board only. We connect customers and workers. We do not employ any worker and we do not guarantee any worker or job.')+s('02','🤝','We Connect People','Customers find help. Workers find work. Both sides must deal honestly, respectfully and directly with each other.')+s('03','🆓','Browsing Is Completely Free','Browsing workers is completely free. There is no booking fee to browse. To view a worker\'s contact, please see Section 5.')+s('04','✅','Honest Profiles Only','Use your real name, real skills and real photos. Fake profiles, fake photos or false claims are not allowed.')+s('05','🌍','For Everyone in Kenya','KaziShop welcomes all honest workers and customers across Kenya, in every estate, town and profession.')+s('06','📱','Use It Fairly','Please use KaziShop only for genuine work and hiring. Do not use it for spam or misleading people.'))+'</div>' +
+    '<div id="t-sec2">'+sec('sec-b','🛡️','2 — Safety: Read This First',s('07','🚫','NEVER Pay Before Arrival','Do NOT send money before the worker arrives and you have seen the work / met the worker.')+s('08','🚫','No Job Fees — Ever','Do NOT pay for employment favours, registration fees, or to "secure" a job.')+s('09','📍','Meet Safely','Always meet in a safe / public place and tell someone where you are going.')+s('10','🚨','Report Fraud At Once','Anyone asking for money before arrival or offering a job for a fee must be reported immediately.')+s('11','👀','Trust Your Instincts','If something feels wrong, stop, do not pay, and report it.')+s('12','🧒','Protect Children & Vulnerable People','Never leave children, elderly people, or vulnerable people alone with a stranger until you are fully comfortable and have checked references.'))+'</div>' +
+    '<div id="t-sec3">'+sec('sec-c','🧑‍🔧','3 — For Workers',s('13','⏰','Be On Time, Do Good Work','Be honest, be on time, and do the work you promised.')+s('14','💬','Agree Before You Start','Agree on the job, price and time with the customer before starting.')+s('15','🚫','Never Ask For Money Upfront','Do not ask for transport, registration or booking money before arrival.')+s('16','📸','Your Photos Matter','Your first photo is your profile picture. Use clear, recent photos of yourself / your work.')+s('17','🧹','Leave The Place Clean','Clean up after your work and leave the workplace tidy.')+s('18','🔧','Bring Your Own Tools','Unless agreed otherwise, bring the tools needed for the job.')+s('19','💛','Be Kind & Professional','Speak politely, dress neatly, and treat every customer with respect.'))+'</div>' +
+    '<div id="t-sec4">'+sec('sec-d','🏡','4 — For Customers',s('20','👀','Confirm Before You Pay','Meet the worker, see the work, confirm it is done — then pay what you agreed.')+s('21','🤝','Treat Workers With Respect','Be polite, clear about the job, and pay fairly and on time.')+s('22','📝','Leave Honest Feedback','Leave honest comments and ratings. No insults or false claims.')+s('23','🚫','No Exploitation','Do not ask workers to do unsafe, illegal or unpaid work.')+s('24','📋','Explain The Job Clearly','Explain what you want, where, and when so the worker can quote fairly.')+s('25','💧','Provide What Was Agreed','Provide water, electricity, access, or materials as agreed.')+s('26','⏳','Be Ready On Time','Be available at the agreed time or inform the worker early if cancelling.'))+'</div>' +
+    '<div id="t-sec5">'+sec('sec-e','💰','5 — Money, Unlocks & Support',s('27','🔓','Unlock a Contact — Only KSh 100','To view a worker\'s phone number, there is a small contribution of <b>KSh 100 per contact</b>.')+s('28','💛','Why KSh 100','Your contribution helps keep the platform running and supports moderation.')+s('29','🧾','Keep Your M-Pesa Proof','Keep your M-Pesa confirmation message until the job is finished.')+s('30','🚫','No Other Upfront Charges','Apart from the KSh 100 unlock contribution, do not send any other money before the worker arrives.')+s('31','💵','Pay The Worker Directly','After the work is done, pay the worker directly as agreed.'))+'</div>' +
+    '<div id="t-sec6">'+sec('sec-f','🔒','6 — Privacy, Photos & Listings',s('32','🔐','Your Contact Is Protected','Your phone number is hidden until unlocked.')+s('33','📸','Photos Belong To You','Only upload photos you have permission to share.')+s('34','✏️','Keep Your Profile Updated','Use your 4-digit Profile PIN to keep your name, profession, area and rate up to date.')+s('35','🔄','One Honest Profile Per Person','Keep only one profile per person. Duplicate profiles may be removed.')+s('36','👁️','What Everyone Can See','Your name, profession, area, experience, rate and photos are visible to browsers.'))+'</div>' +
+    '<div id="t-sec7">'+sec('sec-a','⚖️','7 — Behaviour, Reports & Leaving KaziShop',s('37','🚩','Reports Are Taken Seriously','Reported / fake workers can be blocked. False reports are also not allowed.')+s('38','🗣️','No Abuse Or Threats','No insults, threats, harassment, or hateful language.')+s('39','🚫','No Illegal Work','Do not use KaziShop for illegal, dangerous, or harmful work.')+s('40','🤝','Resolve Kindly First','Talk calmly first if there is a misunderstanding, or report serious issues.')+s('41','🗑️','Mission Achieved? Delete Your Profile','Go to <b>Looking for Job &rarr; Edit or Delete My Profile</b>, verify with your PIN, tick "I have achieved my mission", and delete it.')+s('42','📴','Deleting Is Permanent','Once deleted, your listing and photos are removed. You can apply again anytime.')+s('43','📜','Updates To Terms','KaziShop may update these Terms from time to time.')+s('44','⚖️','Breaking The Rules','Breaking these terms can lead to blocking, removal, and reporting to authorities.'))+'</div>' +
+    '<div class="terms-note">💡 <b>In short:</b> Be honest &bull; Meet safely &bull; Never pay before arrival &bull; Never pay for a job &bull; Report fraud at once.</div>';
+
+  document.getElementById('termsBody').innerHTML = html;
+  document.getElementById('agreeChk').checked = termsAgreed;
+  document.getElementById('termsModal').classList.add('open');
+}
+
+function agreeTerms(){
+  if(!document.getElementById('agreeChk').checked){
+    alert('Please tick "I agree to the Terms & Conditions".');
+    return;
+  }
+  termsAgreed = true;
+  document.getElementById('applyAgreeChk').checked = true;
+  saveAll();
+  closeModal('termsModal');
+  showBanner('Thank you! Terms & Conditions accepted.');
+}
+
+// === OWNER DASHBOARD ===
+function hideOwnerLink(){ document.querySelectorAll('a[onclick*="openOwner"]').forEach(function(a){ a.remove(); }); }
+function lockOwner(){ try{ localStorage.setItem('ksOwnerLock','1'); }catch(_){} closeModal('ownerModal'); hideOwnerLink(); }
+try{ if(localStorage.getItem('ksOwnerLock')==='1') hideOwnerLink(); }catch(_){}
+function openOwner(){
+  try{ if(localStorage.getItem('ksOwnerLock')==='1'){ hideOwnerLink(); return; } }catch(_){}
+  document.getElementById('ownerLoginBox').style.display = 'block';
+  document.getElementById('dashContent').innerHTML = '';
+  document.getElementById('pinInput').value = '';
+  document.getElementById('ownerModal').classList.add('open');
+}
+
+async function checkPin(){
+  let p = document.getElementById('pinInput').value;
+  try{ ownerData = await rpc('owner_data', {p_pin: p}); ownerPin = p; try{ localStorage.setItem('ksTry','0'); }catch(_){} }
+  catch(e){
+    if(e instanceof TypeError){ alert('Network problem. Please try again.'); return; }
+    let n = 1; try{ n = (parseInt(localStorage.getItem('ksTry')||'0',10)||0) + 1; localStorage.setItem('ksTry', String(n)); }catch(_){}
+    if(n >= 3){ lockOwner(); alert('Too many wrong attempts. The Owner Dashboard has been disabled on this device.'); }
+    else { alert('Wrong PIN. Attempt '+n+' of 3.'); }
+    return;
+  }
+  renderOwnerDashboard();
+}
+
+async function ownerAct(action, arg){
+  try{
+    await rpc('owner_action', {p_pin: ownerPin, p_action: action, p_arg: String(arg || '')});
+    ownerData = await rpc('owner_data', {p_pin: ownerPin});
+  }catch(e){ alert('Action failed. Try again.'); return false; }
+  await loadRemote();
+  return true;
+}
+
+function renderOwnerDashboard(){
+  setTimeout(refreshActiveNow, 50);
+  let ow = ownerData.workers || [];
+  document.getElementById('ownerLoginBox').style.display = 'none';
+  document.getElementById('dashContent').innerHTML =
+    '<div class="card" style="background:#FFF7ED">' +
+    '<div style="display:flex;align-items:center;gap:10px;background:#ECFDF5;border:2px solid #059669;border-radius:14px;padding:10px 12px;margin-bottom:10px"><span class="pulse"></span><span style="font-size:26px">👥</span><div><div style="font-size:12px;font-weight:800;color:#065F46;letter-spacing:.06em">ACTIVE NOW</div><div id="activeNow" style="font-size:28px;font-weight:900;color:#064E3B;line-height:1">…</div></div></div>' +
+    '<div id="activeNowHint" class="small" style="display:none;margin-bottom:8px">Active count needs the one-time "presence" table in Supabase.</div>' +
+      '<b>Owner Summary</b><br>' +
+      'Workers: <b>'+ow.length+'</b> | Verified: <b>'+ow.filter(w=>w.verified).length+'</b><br>' +
+      'Comments: <b>'+(ownerData.comments||[]).length+'</b> | Reports: <b>'+(ownerData.reports||[]).length+'</b> | Blocked: <b>'+(ownerData.blocked||[]).length+'</b><br>' +
+      'Unlocks: <b>'+(ownerData.unlocks||0)+'</b> | Revenue: <b>KSh '+((ownerData.unlocks||0)*100)+'</b> | Your visits (this phone): <b>'+visitors+'</b><br>' +
+      '⭐ Featured: <b>'+workers.filter(w=>w.featured).length+'</b> | Featured income: <b>KSh '+(workers.filter(w=>w.featured).length*250)+'</b>' +
+    '</div>' +
+    '<input id="ownerSearch" placeholder="🔍 Search worker: name, phone, profession, area" oninput="ownerSearchRun()" style="margin:6px 0 8px">' +
+    '<div id="ownerSearchResults"></div>' +
+    '<button class="btn btn-orange" onclick="viewFeatured()">⭐ Featured Workers ('+workers.filter(w=>w.featured).length+')</button>' +
+    '<button class="btn btn-grey" style="margin-top:8px" onclick="viewWorkers()">All Workers &amp; Verify / Block</button>' +
+    '<button class="btn btn-grey" style="margin-top:8px" onclick="viewNewApps()">Unverified / New Applications</button>' +
+    '<button class="btn btn-grey" style="margin-top:8px" onclick="viewComments()">View Comments</button>' +
+    '<button class="btn btn-grey" style="margin-top:8px" onclick="viewReports()">Reported / Fake</button>' +
+    '<button class="btn btn-grey" style="margin-top:8px" onclick="viewBlocked()">Blocked List</button>' +
+    '<button class="btn btn-grey" style="margin-top:8px" onclick="viewMoney()">Money / Unlocks</button>' +
+    '<button class="btn btn-grey" style="margin-top:8px" onclick="viewSettings()">Site Settings</button>' +
+    '<button class="btn btn-grey" style="margin-top:8px" onclick="clearReports()">Clear All Reports</button>' +
+    '<button class="btn btn-grey" style="margin-top:8px" onclick="exportWorkers()">Export Workers CSV</button>';
+}
+
+
+// === OWNER: SEARCH, FEATURED LIST & ACTIONS ===
+function ownerWaLink(phone){
+  var d = String(phone || '').replace(/\D/g,'');
+  if(d.charAt(0) === '0') d = '254' + d.slice(1);
+  return 'https://wa.me/' + d;
+}
+function ownerWorkerCard(w){
+  var pub = getWorkerById(w.id) || {};
+  var feat = !!pub.featured;
+  var ph = formatDisplayPhone(w.phone || '');
+  return '<div class="card">' + ownerThumb(w) +
+    '<b>'+esc(w.name)+'</b> '+(w.verified ? '✅' : '')+(feat ? ' ⭐' : '')+'<br>' +
+    '<span class="small">'+esc(w.prof)+' &bull; '+esc(w.area)+' &bull; '+esc(ph)+'</span>' +
+    '<div class="row-2" style="margin-top:8px">' +
+      (w.phone ? '<a class="btn btn-blue" style="text-align:center;text-decoration:none" href="tel:'+esc(String(w.phone).replace(/\s/g,''))+'">📞 Call</a>' +
+                 '<a class="btn btn-green" style="text-align:center;text-decoration:none" href="'+esc(ownerWaLink(w.phone))+'" target="_blank" rel="noopener">💬 WhatsApp</a>' : '') +
+    '</div>' +
+    '<div class="row-2" style="margin-top:8px">' +
+      (!w.verified ? '<button class="btn btn-green" onclick="approveWorker(\''+w.id+'\')">✅ Verify</button>' : '') +
+      '<button class="btn '+(feat ? 'btn-grey' : 'btn-orange')+'" onclick="ownerSetFeatured(\''+w.id+'\','+(feat ? 'false' : 'true')+')">'+(feat ? 'Remove ⭐' : '⭐ Make Featured')+'</button>' +
+    '</div>' +
+    '<button class="btn btn-red" style="margin-top:8px" onclick="blockWorker(\''+w.id+'\')">🗑 Delete / Block Profile</button>' +
+  '</div>';
+}
+function ownerSearchRun(){
+  var box = document.getElementById('ownerSearchResults');
+  var inp = document.getElementById('ownerSearch');
+  if(!box || !inp) return;
+  var q = inp.value.trim().toLowerCase();
+  if(!q){ box.innerHTML = ''; return; }
+  var qd = q.replace(/\D/g,'');
+  var res = (ownerData.workers || []).filter(function(w){
+    var t = [w.name, w.prof, w.area, w.exp, w.price].join(' ').toLowerCase();
+    var pd = String(w.phone || '').replace(/\D/g,'');
+    return t.includes(q) || (qd.length >= 3 && pd.includes(qd));
+  });
+  box.innerHTML = '<div class="small" style="margin:4px 0">'+res.length+' found</div>' +
+    res.slice(0,20).map(ownerWorkerCard).join('') +
+    (res.length > 20 ? '<div class="small">Showing first 20. Type more to narrow down.</div>' : '');
+}
+async function ownerSetFeatured(id, on){
+  if(!ownerPin){ alert('Please log in as owner first.'); return; }
+  var pw = getWorkerById(id);
+  var nm = pw ? pw.name : 'this worker';
+  if(!confirm((on ? 'Make ' : 'Remove featured from ') + nm + '?')) return;
+  try{ await rpc('owner_set_featured', {p_pin: ownerPin, p_id: id, p_on: on}); }
+  catch(e){ alert('Could not update Featured. Make sure the featured SQL was run in Supabase.'); return; }
+  if(pw){ pw.featured = on; pw.featuredAt = on ? new Date().toISOString() : ''; }
+  renderList();
+  alert(nm + (on ? ' is now featured.' : ' is no longer featured.'));
+  renderOwnerDashboard();
+}
+function viewFeatured(){
+  var list = workers.filter(function(w){ return w.featured; })
+    .sort(function(a,b){ return String(b.featuredAt||'').localeCompare(String(a.featuredAt||'')); });
+  var ow = ownerData.workers || [];
+  document.getElementById('dashContent').innerHTML =
+    '<h3>⭐ Featured Workers ('+list.length+')</h3>' +
+    '<div class="small" style="margin-bottom:8px">Featured income: <b>KSh '+(list.length*250)+'</b> (KSh 250 each)</div>' +
+    (list.length ? list.map(function(w){
+      var o = ow.find(function(x){ return x.id === w.id; }) || w;
+      var when = w.featuredAt ? new Date(w.featuredAt).toLocaleString() : '';
+      return ownerWorkerCard(Object.assign({}, w, o)).replace('<br><span class="small">', '<br><span class="small">'+(when ? 'Featured: '+esc(when)+'<br>' : '')+'');
+    }).join('') : '<p class="small">No featured workers yet.</p>') +
+    backDashBtn();
+}
+
+function ownerThumb(w){
+  if(w.photo) return '<img src="'+esc(w.photo)+'" alt="" style="width:72px;height:72px;border-radius:50%;object-fit:cover;display:block;margin-bottom:6px;border:2px solid #BE185D">';
+  return '<div style="width:72px;height:72px;border-radius:50%;background:#FCE7F3;color:#BE185D;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:28px;margin-bottom:6px">'+esc((w.name||'?')[0])+'</div>';
+}
+
+function backDashBtn(){
+  return '<button class="btn btn-pink" style="margin-top:12px" onclick="renderOwnerDashboard()">⬅ Back to Dashboard</button>';
+}
+
+async function approveWorker(id){
+  let ow = (ownerData.workers || []).find(x => x.id === id);
+  if(!(await ownerAct('verify', id))) return;
+  renderList();
+  alert('Verified: ' + (ow ? ow.name : ''));
+  renderOwnerDashboard();
+}
+
+async function blockWorker(id){
+  let ow = (ownerData.workers || []).find(x => x.id === id);
+  let nm = ow ? ow.name : 'this worker';
+  if(!confirm('Block and remove ' + nm + '?')) return;
+  if(!(await ownerAct('block', id))) return;
+  unlocked = unlocked.filter(x => x !== id);
+  saveAll();
+  renderList();
+  renderUnlocked();
+  alert(nm + ' has been blocked and removed.');
+  renderOwnerDashboard();
+}
+
+function viewNewApps(){
+  let n = (ownerData.workers || []).filter(w => !w.verified);
+  document.getElementById('dashContent').innerHTML =
+    '<h3>Unverified / New Applications ('+n.length+')</h3>' +
+    (n.length ? n.map(w =>
+      '<div class="card">'+ownerThumb(w)+'<b>'+esc(w.name)+'</b> &bull; '+esc(w.prof)+' &bull; '+esc(w.area)+'<br>' +
+      '<span class="small">Phone: '+esc(formatDisplayPhone(w.phone))+'</span>' +
+      '<div class="row-2" style="margin-top:8px">' +
+        '<button class="btn btn-green" onclick="approveWorker(\''+w.id+'\')">✅ Verify</button>' +
+        '<button class="btn btn-red" onclick="blockWorker(\''+w.id+'\')">Block</button>' +
+      '</div></div>'
+    ).join('') : '<p class="small">All workers are verified.</p>') +
+    backDashBtn();
+}
+
+function viewWorkers(){
+  let ow = ownerData.workers || [];
+  document.getElementById('dashContent').innerHTML =
+    '<h3>All Workers ('+ow.length+')</h3>' +
+    (ow.length ? ow.map(w =>
+      '<div class="card">'+ownerThumb(w)+'<b>'+esc(w.name)+'</b> '+(w.verified ? '✅' : '')+'<br>' +
+      '<span class="small">'+esc(w.prof)+' &bull; '+esc(w.area)+' &bull; '+esc(formatDisplayPhone(w.phone))+'</span>' +
+      '<div class="row-2" style="margin-top:8px">' +
+        (!w.verified ? '<button class="btn btn-green" onclick="approveWorker(\''+w.id+'\')">Verify</button>' : '<button class="btn btn-grey" disabled>Verified</button>') +
+        '<button class="btn btn-red" onclick="blockWorker(\''+w.id+'\')">Block / Remove</button>' +
+      '</div></div>'
+    ).join('') : '<p class="small">No workers listed.</p>') +
+    backDashBtn();
+}
+
+function viewComments(){
+  let oc = ownerData.comments || [];
+  document.getElementById('dashContent').innerHTML =
+    '<h3>Comments ('+oc.length+')</h3>' +
+    (oc.length ? oc.map(c =>
+      '<div class="card"><b>'+esc(c.name)+'</b><br>'+esc(c.text)+'<br><span class="small">'+esc(c.time)+'</span>' +
+      '<button class="btn btn-grey" style="margin-top:8px" onclick="deleteComment('+c.id+')">Delete Comment</button></div>'
+    ).join('') : '<p class="small">No comments yet.</p>') +
+    backDashBtn();
+}
+
+async function deleteComment(id){
+  if(!(await ownerAct('delete_comment', id))) return;
+  renderComments();
+  viewComments();
+}
+
+function viewReports(){
+  let rp = ownerData.reports || [];
+  document.getElementById('dashContent').innerHTML =
+    '<h3>Reported / Fake ('+rp.length+')</h3>' +
+    (rp.length ? rp.map(x =>
+      '<div class="card" style="background:#FEF2F2"><b>'+esc(x.name)+'</b><br>'+esc(x.reason)+'<br><span class="small">'+esc(new Date(x.time).toLocaleString())+'</span>' +
+      (x.worker_id && (ownerData.workers || []).some(w => w.id === x.worker_id) ? '<button class="btn btn-red" style="margin-top:8px" onclick="blockWorker(\''+x.worker_id+'\')">Block '+esc(x.name)+'</button>' : '') +
+      '</div>'
+    ).join('') : '<p class="small">No reports yet.</p>') +
+    backDashBtn();
+}
+
+function viewBlocked(){
+  let bl = ownerData.blocked || [];
+  document.getElementById('dashContent').innerHTML =
+    '<h3>Blocked Workers ('+bl.length+')</h3>' +
+    (bl.length ? bl.map(b =>
+      '<div class="card"><b>'+esc(b.name)+'</b><br><span class="small">Phone: '+esc(b.phone)+' &bull; '+esc(new Date(b.time).toLocaleString())+'</span></div>'
+    ).join('') : '<p class="small">No blocked workers yet.</p>') +
+    backDashBtn();
+}
+
+function viewMoney(){
+  document.getElementById('dashContent').innerHTML =
+    '<h3>Money / Unlocks</h3>' +
+    '<div class="card">Unlocks: <b>'+(ownerData.unlocks||0)+'</b><br>Total: <b>KSh '+((ownerData.unlocks||0)*100)+'</b></div>' +
+    backDashBtn();
+}
+
+function viewSettings(){
+  document.getElementById('dashContent').innerHTML =
+    '<h3>Site Settings</h3>' +
+    '<div class="card"><b>KaziShop Kenya</b><br>Unlock Fee: KSh 100 per contact<br>'+esc(MPESA_PAY_INFO)+'<br>Browsing: Free<br>Profile picture compressed automatically</div>' +
+    backDashBtn();
+}
+
+async function clearReports(){
+  if(!confirm('Clear all reports?')) return;
+  if(!(await ownerAct('clear_reports', ''))) return;
+  alert('All reports cleared.');
+  renderOwnerDashboard();
+}
+
+function exportWorkers(){
+  let csv = 'Name,Phone,Profession,Area,Experience,Rate,Verified\n' +
+    (ownerData.workers || []).map(w => [w.name, w.phone, w.prof, w.area, w.exp, w.price, w.verified ? 'Yes' : 'No']
+      .map(v => '"' + String(v || '').replace(/"/g,'""') + '"').join(',')).join('\n');
+  let blob = new Blob([csv], {type:'text/csv'});
+  let a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'kazishop-workers.csv';
+  a.click();
+}
+
+// === PHOTO UPLOAD & COMPRESSION ===
+function compressImage(file, cb){
+  let reader = new FileReader();
+  reader.onload = function(ev){
+    let img = new Image();
+    img.onload = function(){
+      let maxDim = 480;
+      let w = img.width, h = img.height;
+      if(w > maxDim || h > maxDim){
+        if(w > h){ h = Math.round(h * maxDim / w); w = maxDim; }
+        else{ w = Math.round(w * maxDim / h); h = maxDim; }
+      }
+      let canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      let ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, w, h);
+      try{
+        cb(canvas.toDataURL('image/jpeg', 0.65));
+      }catch(err){
+        cb(ev.target.result);
+      }
+    };
+    img.onerror = function(){ cb(ev.target.result); };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function renderFrames(){
+  let count = photos.filter(Boolean).length;
+  document.getElementById('frames').innerHTML = [0].map(i => {
+    let p = photos[i];
+    let label = i === 0 ? 'PROFILE PICTURE - Main' : ('Photo ' + (i+1));
+    return '<div class="frame '+(p ? 'filled' : '')+(i === 0 ? ' main' : '')+'" onclick="pickPhoto('+i+')">' +
+      (p
+        ? '<img src="'+p+'"><span class="lbl">'+label+'</span><button type="button" class="rm" onclick="event.stopPropagation();removePhoto('+i+')">✕</button><span class="change">Tap to change</span>'
+        : '<div style="font-size:34px">📷</div><div style="font-size:24px">+</div><b>'+label+'</b><span class="small">Tap to add from Gallery</span>') +
+      '</div>';
+  }).join('');
+  document.getElementById('photoCount').textContent = count + ' / 1 photo' + (count ? ' (Ready!)' : ' - Add at least 1 photo');
+}
+
+function pickPhoto(i){
+  activeFrame = i;
+  try{ if(!('FaceDetector' in window)) ksLoadFaceLib().catch(function(){}); }catch(_){}
+  let inp = document.getElementById('galleryInput');
+  inp.value = '';
+  inp.click();
+}
+
+// === PHOTO CHECKS: no videos, human face required ===
+var KS_VIDEO_EXT = /\.(mp4|mov|3gp|3gpp|mkv|webm|avi|m4v|wmv|flv|mpeg|mpg)$/i;
+var KS_FACE_BASE = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.12/';
+var ksFaceReady = null;
+function ksLoadFaceLib(){
+  if(ksFaceReady) return ksFaceReady;
+  ksFaceReady = new Promise(function(resolve, reject){
+    if(window.faceapi && faceapi.nets && faceapi.nets.tinyFaceDetector.isLoaded){ resolve(); return; }
+    var sc = document.createElement('script');
+    sc.src = KS_FACE_BASE + 'dist/face-api.js';
+    sc.onload = async function(){
+      try{ await faceapi.nets.tinyFaceDetector.loadFromUri(KS_FACE_BASE + 'model/'); resolve(); }
+      catch(e){ reject(e); }
+    };
+    sc.onerror = function(){ reject(new Error('face library not loaded')); };
+    document.head.appendChild(sc);
+  });
+  ksFaceReady.catch(function(){ ksFaceReady = null; });
+  return ksFaceReady;
+}
+function ksLoadImg(src){
+  return new Promise(function(res, rej){
+    var im = new Image();
+    im.onload = function(){ res(im); };
+    im.onerror = rej;
+    im.src = src;
+  });
+}
+// returns true = face found, false = no face, null = could not check (photo is then allowed)
+async function ksHasFace(dataUrl){
+  var work = (async function(){
+    var img = await ksLoadImg(dataUrl);
+    if('FaceDetector' in window){
+      try{
+        var fd = new window.FaceDetector({fastMode:true, maxDetectedFaces:1});
+        var r = await fd.detect(img);
+        if(r && r.length) return true;
+      }catch(_){}
+    }
+    await ksLoadFaceLib();
+    var det = await faceapi.detectAllFaces(img, new faceapi.TinyFaceDetectorOptions({inputSize:512, scoreThreshold:0.35}));
+    return det.length > 0;
+  })();
+  var timeout = new Promise(function(res){ setTimeout(function(){ res(null); }, 25000); });
+  try{ return await Promise.race([work, timeout]); }catch(e){ return null; }
+}
+
+document.getElementById('galleryInput').addEventListener('change', async function(e){
+  let f = e.target.files[0];
+  if(!f) return;
+  let type = (f.type || '').toLowerCase();
+  if(type.indexOf('video/') === 0 || KS_VIDEO_EXT.test(f.name || '')){
+    e.target.value = '';
+    alert('🚫 Video not allowed.\n\nPlease use a photo in the upload photo box.');
+    return;
+  }
+  if(type && type.indexOf('image/') !== 0){
+    e.target.value = '';
+    alert('🚫 Only photos are allowed.\n\nPlease choose a photo from your gallery or camera.');
+    return;
+  }
+  let pc = document.getElementById('photoCount');
+  if(pc) pc.textContent = '⏳ Checking your photo...';
+  compressImage(f, async function(dataUrl){
+    let ok = await ksHasFace(dataUrl);
+    if(ok === false){
+      renderFrames();
+      alert('👤 Human face needed.\n\nPlease upload a clear photo of your own face. Photos of phones, objects, animals, drawings or empty places are not allowed.');
+      return;
+    }
+    photos[activeFrame] = dataUrl;
+    let compact = photos.filter(Boolean);
+    photos = [compact[0] || ''];
+    renderFrames();
+  });
+});
+
+function removePhoto(i){
+  photos[i] = '';
+  let compact = photos.filter(Boolean);
+  photos = [compact[0] || ''];
+  renderFrames();
+}
+
+// === APPLY, EDIT & DELETE ===
+function toggleEditPin(){
+  let b = document.getElementById('editPinBox');
+  if(!b) return;
+  b.style.display = (b.style.display === 'none') ? 'block' : 'none';
+  if(b.style.display === 'block'){ let i = document.getElementById('editPinInput'); if(i) i.focus(); }
+}
+
+async function verifyPinAndEdit(){
+  let id = currentProfileId;
+  let w = getWorkerById(id);
+  let msg = document.getElementById('editPinMsg');
+  if(!w || !msg) return;
+  let pin = (document.getElementById('editPinInput').value || '').trim();
+  if(!/^\d{4}$/.test(pin)){ msg.textContent = 'Please enter your 4-digit Profile PIN.'; return; }
+  msg.textContent = 'Checking...';
+  try{
+    let r = await rpc('find_profile', {p_name: (w.name || '').trim().toLowerCase(), p_verify: pin});
+    if(r && r.id === id){
+      myPrivate = {worker_id: r.id, phone: r.phone, pin: r.pin};
+      await ensureFullPhotos(id);
+      closeModal('profileModal');
+      startEdit(id);
+      return;
+    }
+  }catch(e){ msg.textContent = friendlyErr(e); return; }
+  msg.textContent = 'Wrong PIN. Please try again.';
+}
+
+function startEdit(id){
+  let w = getWorkerById(id);
+  if(!w) return;
+  editingId = id;
+  let ph = workerPhotos(w);
+  photos = [ph[0] || ''];
+
+  document.getElementById('name').value = w.name || '';
+  let mp = (myPrivate && myPrivate.worker_id === id) ? myPrivate : {};
+  document.getElementById('phone').value = mp.phone || '';
+  document.getElementById('area').value = w.area || '';
+  document.getElementById('cat').value = w.prof || '';
+  document.getElementById('exp').value = w.exp || '';
+  document.getElementById('about').value = w.about || '';
+
+  let priceStr = w.price || '';
+  let numMatch = priceStr.replace(/,/g,'').match(/\d+/);
+  document.getElementById('rate').value = numMatch ? numMatch[0] : '';
+  let unitMatch = priceStr.match(/\/[a-zA-Z]+$/);
+  document.getElementById('rateUnit').value = unitMatch ? unitMatch[0] : '/day';
+  document.getElementById('profilePin').value = mp.pin || '';
+  document.getElementById('applyAgreeChk').checked = true;
+
+  document.getElementById('applyTitle').textContent = 'Edit Your Profile';
+  document.getElementById('editingBanner').style.display = 'block';
+  document.getElementById('editingName').textContent = w.name;
+  document.getElementById('submitBtn').textContent = 'Save Changes for Free';
+  document.getElementById('cancelEditBtn').style.display = 'block';
+
+  renderFrames();
+  showView('apply');
+}
+
+function cancelEdit(){
+  editingId = null;
+  photos = [''];
+  ['name','phone','area','cat','exp','about','rate','profilePin'].forEach(id => {
+    let el = document.getElementById(id);
+    if(el) el.value = '';
+  });
+  document.getElementById('rateUnit').value = '/day';
+  document.getElementById('applyTitle').textContent = 'Apply for Job - Join KaziShop';
+  document.getElementById('editingBanner').style.display = 'none';
+  document.getElementById('submitBtn').textContent = 'Upload for Free';
+  document.getElementById('cancelEditBtn').style.display = 'none';
+  renderFrames();
+}
+
+function setSubmitLoading(on, featured){
+  ['submitBtn','featuredBtn'].forEach(function(id){
+    let b = document.getElementById(id);
+    if(!b) return;
+    if(on){
+      if(!b.dataset.orig) b.dataset.orig = b.innerHTML;
+      b.disabled = true;
+      if((id === 'featuredBtn') === !!featured){
+        b.classList.add('btn-uploading');
+        b.innerHTML = '<span class="ks-spin"></span>⬆ Uploading...';
+      }
+    }else{
+      b.disabled = false;
+      b.classList.remove('btn-uploading');
+      if(b.dataset.orig){ b.innerHTML = b.dataset.orig; delete b.dataset.orig; }
+    }
+  });
+}
+
+async function submitApp(featured){
+  let n = document.getElementById('name').value.trim();
+  let ph = document.getElementById('phone').value.trim();
+  let area = document.getElementById('area').value.trim();
+  let prof = document.getElementById('cat').value.trim();
+  let exp = document.getElementById('exp').value.trim();
+  let about = document.getElementById('about').value.trim();
+  let rateNum = document.getElementById('rate').value.trim();
+  let rateUnit = document.getElementById('rateUnit').value;
+  let pin = document.getElementById('profilePin').value.trim();
+
+  if(prof === 'Other / Type your own') prof = '';
+  let savedPhotos = photos.filter(Boolean);
+
+  if(!savedPhotos.length){ alert('Please add at least 1 photo (Profile Picture) to apply.'); return; }
+  if(!n || !ph){ alert('Please enter your Full Name and Phone Number.'); return; }
+  if(!isValidKenyanPhone(ph)){ alert('Please enter a valid Kenyan phone number (e.g. 0712 345 678 or 0112 345 678).'); return; }
+  if(!area){ alert('Please enter your Area / Estate / Town.'); return; }
+  if(!prof){ alert('Please enter your Profession.'); return; }
+  if(!rateNum || Number(rateNum) < 50){ alert('Please enter a valid Expected Rate in KSh.'); return; }
+  if(!/^\d{4}$/.test(pin)){ alert('Please set a 4-digit Profile PIN (numbers only, e.g. 1234) so you can edit or delete your profile later.'); return; }
+  if(!document.getElementById('applyAgreeChk').checked){ alert('Please agree to the KaziShop Terms & Conditions.'); return; }
+
+  termsAgreed = true;
+  setSubmitLoading(true, featured);
+  let formattedPrice = 'KSh ' + Number(rateNum).toLocaleString() + rateUnit;
+  let existing = editingId ? getWorkerById(editingId) : null;
+
+  let newW = {
+    id: existing ? existing.id : makeId('w'),
+    name: n,
+    prof: prof,
+    area: area,
+    exp: exp || 'Experienced',
+    price: formattedPrice,
+    rating: existing ? existing.rating : 'New',
+    verified: existing ? existing.verified : false,
+    featured: existing ? Boolean(existing.featured) : false,
+    photo: savedPhotos[0],
+    photos: savedPhotos,
+    reviews: existing ? (existing.reviews || []) : [],
+    about: about || ('Experienced ' + prof + ' available in ' + area),
+    phone: existing ? (existing.phone || '') : ''
+  };
+  let payload = {id:newW.id, name:newW.name, prof:newW.prof, area:newW.area, exp:newW.exp, price:newW.price, about:newW.about, photo:newW.photo, photos:newW.photos};
+
+  try{
+    if(existing){
+      await rpc('update_worker', {p_id: existing.id, p_pin: (myPrivate && myPrivate.pin) || '', w: payload, p_phone: formatDisplayPhone(ph), p_newpin: pin});
+      let idx = workers.findIndex(w => w.id === existing.id);
+      newW.photosLoaded = true; ksThumbDel(newW.id);
+      if(idx >= 0) workers[idx] = newW;
+      if(myPrivate) myPrivate.pin = pin;
+    }else{
+      await rpc('add_worker', {w: payload, p_phone: formatDisplayPhone(ph), p_pin: pin});
+      newW.photosLoaded = true;
+      workers.unshift(newW);
+      try{ localStorage.setItem('kazishop_my_profile_id', newW.id); }catch(_){}
+    }
+  }catch(e){ setSubmitLoading(false); alert(friendlyErr(e)); return; }
+  let featNote = '';
+  if(featured){
+    // TODO (Daraja): when M-Pesa Daraja is connected, feature the worker only after the
+    // payment is confirmed (server side). Until then, featuring happens automatically.
+    try{
+      await rpc('feature_worker', {p_id: newW.id});
+      newW.featured = true; newW.featuredAt = new Date().toISOString();
+      featNote = ' ⭐ You are now a Featured worker!';
+    }catch(e){
+      featNote = ' Your profile is live, but Featured could not be switched on yet. Please try again later.';
+    }
+  }
+  setSubmitLoading(false);
+
+  saveAll();
+  let msg = existing ? '✅ Profile updated! Your changes are now live.' : '✅ Application received! Your profile is now live on KaziShop.';
+  msg += featNote;
+  cancelEdit();
+  renderList();
+  renderUnlocked();
+  showView('find');
+  showBanner(msg);
+}
+
+function toggleDelPin(){
+  let b = document.getElementById('delPinBox');
+  if(!b) return;
+  b.style.display = (b.style.display === 'none') ? 'block' : 'none';
+  if(b.style.display === 'block'){ let i = document.getElementById('delPinInput'); if(i) i.focus(); }
+}
+
+async function deleteMyOwnProfile(){
+  let id = currentProfileId;
+  let w = getWorkerById(id);
+  let msg = document.getElementById('delPinMsg');
+  if(!w || !msg) return;
+  let pin = (document.getElementById('delPinInput').value || '').trim();
+  if(!/^\d{4}$/.test(pin)){ msg.textContent = 'Please enter your 4-digit Profile PIN.'; return; }
+  msg.textContent = 'Checking...';
+  try{
+    let r = await rpc('find_profile', {p_name: (w.name || '').trim().toLowerCase(), p_verify: pin});
+    if(!(r && r.id === id)){ msg.textContent = 'Wrong PIN. Please try again.'; return; }
+    if(!confirm('Delete your profile: ' + w.name + '? This cannot be undone.')){ msg.textContent = ''; return; }
+    msg.textContent = 'Deleting...';
+    await rpc('delete_worker', {p_id: w.id, p_pin: r.pin || pin});
+  }catch(e){ msg.textContent = friendlyErr(e); return; }
+  workers = workers.filter(x => x.id !== w.id);
+  unlocked = unlocked.filter(x => x !== w.id);
+  try{ localStorage.removeItem('kazishop_my_profile_id'); }catch(_){}
+  saveAll();
+  renderList();
+  renderUnlocked();
+  myPrivate = null;
+  closeModal('profileModal');
+  showView('find');
+  showBanner('✅ Your profile has been removed from KaziShop.');
+}
+
+// === FLOATING PROFESSION MENU (always visible under the search/tabs bar) ===
+(function(){
+  function setTop(){
+    var ps = document.getElementById('profSection'), b = document.querySelector('.float-bar');
+    if(ps && b) ps.style.top = (b.offsetHeight - 1) + 'px';
+    var hd = document.querySelector('header'); if(hd && b) b.style.top = (hd.offsetHeight - 1) + 'px';
+  }
+  window.addEventListener('resize', setTop);
+  window.addEventListener('load', setTop);
+  setTop();
+})();
+
+// === INIT ===
+loadAll();
+populateDatalist();
+renderProfs();
+renderList();
+renderComments();
+renderUnlocked();
+renderFrames();
+if(termsAgreed) document.getElementById('applyAgreeChk').checked = true;
+// === ACTIVE USERS (presence heartbeat) ===
+function ksClientId(){
+  let c = null; try{ c = localStorage.getItem('kazishop_cid'); }catch(_){}
+  if(!c){ c = 'c' + Math.random().toString(36).slice(2,10) + Date.now().toString(36); try{ localStorage.setItem('kazishop_cid', c); }catch(_){} }
+  return c;
+}
+async function ksHeartbeat(){
+  if(document.hidden) return;
+  try{ await sbFetch('presence?on_conflict=client_id', {method:'POST', prefer:'resolution=merge-duplicates,return=minimal', body: JSON.stringify({client_id: ksClientId(), last_seen: new Date().toISOString()})}); }catch(_){}
+}
+async function refreshActiveNow(){
+  let el = document.getElementById('activeNow');
+  if(!el) return;
+  try{
+    let since = new Date(Date.now() - 90000).toISOString();
+    let rows = await sbFetch('presence?select=client_id&last_seen=gte.' + encodeURIComponent(since) + '&limit=1000');
+    el.textContent = String((rows || []).length);
+  }catch(_){
+    el.textContent = '—';
+    let h = document.getElementById('activeNowHint'); if(h) h.style.display = 'block';
+  }
+}
+setInterval(function(){ ksHeartbeat(); refreshActiveNow(); }, 30000);
+document.addEventListener('visibilitychange', function(){ if(!document.hidden) ksHeartbeat(); });
+ksHeartbeat();
+
+saveAll();
+loadRemote();
+</script>
+</body>
+</html>
