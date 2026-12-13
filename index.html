@@ -1821,5 +1821,29 @@ loadRemote();
   <div id="appHelp" class="app-help" style="display:none"></div>
   <button class="app-later" onclick="closeAppSheet(true)">Not now</button>
 </div>
-</body>
+<div id="hpInstall" style="display:none;position:fixed;left:14px;right:14px;bottom:14px;z-index:99999;background:#fff;border-radius:20px;padding:16px;box-shadow:0 10px 35px rgba(0,0,0,.4);font-family:system-ui,sans-serif;text-align:center">
+  <img src="icon-192.png" width="64" height="64" style="border-radius:16px" alt="">
+  <div style="font-weight:900;font-size:18px;color:#4A0E0E;margin:8px 0 14px">Install Hustlepoint</div>
+  <div style="display:flex;gap:10px">
+    <button id="hpNo" style="flex:1;padding:13px;border:1px solid #ccc;border-radius:14px;background:#fff;font-weight:700;font-size:16px">Cancel</button>
+    <button id="hpYes" style="flex:1;padding:13px;border:0;border-radius:14px;background:#F59E0B;color:#fff;font-weight:900;font-size:16px">Install</button>
+  </div>
+</div>
+<script>
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+var hpEvt, hpBox = document.getElementById('hpInstall');
+window.addEventListener('beforeinstallprompt', function(e){
+  e.preventDefault(); hpEvt = e;
+  if (!sessionStorage.getItem('hpNo')) hpBox.style.display = 'block';
+});
+document.getElementById('hpYes').onclick = function(){
+  hpBox.style.display = 'none';
+  if (hpEvt) { hpEvt.prompt(); hpEvt = null; }
+};
+document.getElementById('hpNo').onclick = function(){
+  hpBox.style.display = 'none';
+  sessionStorage.setItem('hpNo', '1');
+};
+window.addEventListener('appinstalled', function(){ hpBox.style.display = 'none'; });
+</script></body>
 </html>
