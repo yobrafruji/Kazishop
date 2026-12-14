@@ -936,7 +936,7 @@ function openProfile(id){
     editHTML +
     ((myId && myId === w.id) ? delHTML : contactHTML) +
     reviewsHTML +
-    '<button class="btn btn-red" style="margin-top:10px" onclick="openReport(\''+w.id+'\')">🚩 Report This Worker</button>';
+    ((myId && myId === w.id) ? '' : '<button class="btn btn-red" style="margin-top:10px" onclick="openReport(\''+w.id+'\')">🚩 Report This Worker</button>');
 
   document.getElementById('profileModal').classList.add('open');
   document.getElementById('profileModal').scrollTop = 0;
