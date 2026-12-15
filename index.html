@@ -276,6 +276,21 @@ body.not-home .wrap{max-width:none;padding-left:0;padding-right:0}
 #listHeading::after{content:"";display:block;width:46px;height:4px;border-radius:4px;margin-top:7px;background:linear-gradient(90deg,#F59E0B,#F472B6)}
 #hpInstall .hpBtn{flex:none;padding:9px 16px;border:0;border-radius:10px;background:#000;color:#fff;font-weight:800;font-size:14px;font-family:inherit;-webkit-tap-highlight-color:transparent;transition:background .15s}
 #hpInstall .hpBtn:active,#hpInstall .hpBtn:focus{background:#3B0764;outline:none}
+#list .wrow{align-items:center;gap:3.5px}
+#list .wl{display:none}
+#list .wrow::before{content:"\1F464";color:inherit;font-size:10px}
+#list .wrow:nth-child(2)::before{content:"\1F4BC"}
+#list .wrow:nth-child(3)::before{content:"\1F4CD"}
+#list .wrow .wv{font-family:'Sora','Outfit',Inter,system-ui,sans-serif;font-size:clamp(10px,2.8vw,11.2px);font-weight:700;letter-spacing:-.01em;color:#1E3A8A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal;line-height:1.5}
+#camOverlay .camBtn{padding:10px 14px;border:0;border-radius:12px;background:#000;color:#fff;border:1px solid #444;font-weight:800;font-size:15px;font-family:inherit}
+#camOverlay .camBtn:active{background:#3B0764}
+#camShutter{width:74px;height:74px;border-radius:50%;border:5px solid #fff;background:#F59E0B;box-shadow:0 0 0 4px rgba(255,255,255,.25)}
+#camShutter:active{background:#3B0764}
+#list .worker-right{background:#FFE1B7}
+#profileModal .pf-pin{position:sticky;top:0;z-index:4;background:#fff;margin:-18px -16px 10px;padding:0;box-shadow:0 8px 12px -10px rgba(0,0,0,.4)}
+#profileModal .pf-pin .gallery-main{width:100%;height:50vh;min-height:0;max-height:none;object-fit:cover;object-position:center top;border-radius:0;margin:0;display:block}
+#profileModal .pf-pin .gallery-empty{height:50vh;min-height:0;max-height:none;border-radius:0}
+#profileModal .xclose{display:none!important}
 </style>
 </head>
 <body>
@@ -361,10 +376,10 @@ body.not-home .wrap{max-width:none;padding-left:0;padding-right:0}
 
       <label>Your Profile Picture * &mdash; Tap the frame to choose from Gallery</label>
       <div style="background:#FFFBEB;border:2px solid #F59E0B;border-radius:14px;padding:10px 12px;margin:8px 0;font-size:16px;font-weight:800;color:#92400E;line-height:1.4">📸 Your photos matter a lot. Upload clear photos, be neat.</div>
-      <div style="background:#FEF2F2;border:2px solid #DC2626;border-radius:14px;padding:10px 12px;margin:8px 0;font-size:15px;font-weight:800;color:#7F1D1D;line-height:1.45">✅ A clear <b>human face</b> must show in your photo.</div>
+      <div style="background:#FEF2F2;border:2px solid #DC2626;border-radius:14px;padding:10px 12px;margin:8px 0;font-size:15px;font-weight:800;color:#7F1D1D;line-height:1.45">✅ A clear <b>human face</b> must show in your photo.<br>📸 Take a <b>live photo</b> with your camera (selfie or back). No gallery uploads &mdash; AI-generated images are not allowed.</div>
       <div class="frames" id="frames"></div>
       <p id="photoCount" class="small">0 / 1 photo - Add at least 1 to apply</p>
-      <input type="file" id="galleryInput" accept="image/*" style="display:none">
+      
 
       <label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0 14px">
         <input type="checkbox" id="applyAgreeChk" style="width:20px;height:20px;margin:2px 0 0">
@@ -864,12 +879,9 @@ function openProfile(id){
   let demo = isDemo(w);
   let ph = workerPhotos(w);
 
-  let gallery = '<div class="pf-sec"><div class="pf-sec-h">Photos'+(ph.length ? ' ('+ph.length+')' : '')+'</div>' + (ph.length
-    ? '<img id="profileMainPhoto" class="gallery-main" src="'+ph[0]+'" alt="'+esc(w.name)+'">' +
-      (ph.length > 1
-        ? '<div class="gallery-thumbs">'+ph.map((p,idx)=>'<img class="gallery-thumb '+(idx===0?'sel':'')+'" src="'+p+'" onclick="setProfilePhoto('+idx+')">').join('')+'</div>'
-        : '')
-    : '<div class="gallery-empty">'+esc((w.name || '?')[0])+'</div><p class="small" style="text-align:center">No photos uploaded</p>') + '</div>';
+  let gallery = '<div class="pf-sec pf-pin">' + (ph.length
+    ? '<img id="profileMainPhoto" class="gallery-main" src="'+ph[0]+'" alt="'+esc(w.name)+'">'
+    : '<div class="gallery-empty">'+esc((w.name || '?')[0])+'</div>') + '</div>';
 
   let dispPhone = formatDisplayPhone(w.phone);
   let waPhone = normalizePhone(w.phone);
@@ -920,7 +932,6 @@ function openProfile(id){
   document.getElementById('profileContent').innerHTML =
     gallery +
     '<div class="pf-hero">' +
-      (ph.length ? '<img class="pf-avatar" src="'+ph[0]+'" alt="">' : '<div class="pf-avatar pf-initial">'+esc((w.name || '?')[0])+'</div>') +
       '<div class="pf-id">' +
         '<h2 class="pf-name">'+esc(w.name)+'</h2>' +
         '<div class="pf-badges"><span class="badge green">'+esc(w.prof)+'</span>' +
@@ -1353,7 +1364,7 @@ function renderFrames(){
     return '<div class="frame '+(p ? 'filled' : '')+(i === 0 ? ' main' : '')+'" onclick="pickPhoto('+i+')">' +
       (p
         ? '<img src="'+p+'"><span class="lbl">'+label+'</span><button type="button" class="rm" onclick="event.stopPropagation();removePhoto('+i+')">✕</button><span class="change">Tap to change</span>'
-        : '<div style="font-size:34px">📷</div><div style="font-size:24px">+</div><b>'+label+'</b><span class="small">Tap to add from Gallery</span>') +
+        : '<div style="font-size:34px">📷</div><div style="font-size:24px">+</div><b>'+label+'</b><span class="small">Tap to take a live photo</span>') +
       '</div>';
   }).join('');
   document.getElementById('photoCount').textContent = count + ' / 1 photo' + (count ? ' (Ready!)' : ' - Add at least 1 photo');
@@ -1361,9 +1372,7 @@ function renderFrames(){
 
 function pickPhoto(i){
   activeFrame = i;
-  let inp = document.getElementById('galleryInput');
-  inp.value = '';
-  inp.click();
+  openCamera();
 }
 
 // === PHOTO FILTER: human face needed ===
@@ -1405,24 +1414,62 @@ function checkPhotoRules(dataUrl){
   });
 }
 
-document.getElementById('galleryInput').addEventListener('change', function(e){
-  let f = e.target.files[0];
-  if(!f) return;
-  let cnt = document.getElementById('photoCount');
-  cnt.textContent = '⏳ Checking photo... please wait';
-  compressImage(f, function(dataUrl){
-    checkPhotoRules(dataUrl).then(function(r){
-      if(!r.ok){ alert(r.msg); renderFrames(); return; }
-      photos[activeFrame] = dataUrl;
-      let compact = photos.filter(Boolean);
-      photos = [compact[0] || ''];
-      renderFrames();
-    }).catch(function(){
-      alert('Could not check the photo right now.\n\nPlease check your internet connection and try again.');
-      renderFrames();
-    });
+// === LIVE CAMERA ONLY (selfie or back camera, no gallery) ===
+var camStream = null, camFacing = 'user';
+function stopCam(){
+  if(camStream){ camStream.getTracks().forEach(function(t){ t.stop(); }); camStream = null; }
+}
+function startCam(){
+  stopCam();
+  var v = document.getElementById('camVideo');
+  navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:camFacing}, width:{ideal:1280}, height:{ideal:1280}}, audio:false}).then(function(stream){
+    camStream = stream;
+    v.srcObject = stream;
+    v.style.transform = camFacing === 'user' ? 'scaleX(-1)' : 'none';
+    document.getElementById('camSwitch').textContent = camFacing === 'user' ? '🔄 Use back camera' : '🔄 Use selfie camera';
+    v.play();
+  }).catch(function(){
+    closeCamera();
+    alert('Camera is blocked or not available.\n\nAllow camera access for this site in your browser settings, then try again.');
   });
-});
+}
+function openCamera(){
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    alert('This browser cannot open the camera. Please use Chrome on your phone.');
+    return;
+  }
+  document.getElementById('camOverlay').style.display = 'flex';
+  startCam();
+}
+function closeCamera(){
+  stopCam();
+  document.getElementById('camOverlay').style.display = 'none';
+}
+function switchCam(){
+  camFacing = camFacing === 'user' ? 'environment' : 'user';
+  startCam();
+}
+function snapPhoto(){
+  var v = document.getElementById('camVideo');
+  if(!v.videoWidth){ return; }
+  var max = 800, w = v.videoWidth, h = v.videoHeight, sc = Math.min(1, max / Math.max(w, h));
+  var c = document.createElement('canvas');
+  c.width = Math.round(w * sc); c.height = Math.round(h * sc);
+  c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+  var dataUrl = c.toDataURL('image/jpeg', 0.82);
+  closeCamera();
+  document.getElementById('photoCount').textContent = '⏳ Checking photo... please wait';
+  checkPhotoRules(dataUrl).then(function(r){
+    if(!r.ok){ alert(r.msg); renderFrames(); return; }
+    photos[activeFrame] = dataUrl;
+    let compact = photos.filter(Boolean);
+    photos = [compact[0] || ''];
+    renderFrames();
+  }).catch(function(){
+    alert('Could not check the photo right now.\n\nPlease check your internet connection and try again.');
+    renderFrames();
+  });
+}
 
 function removePhoto(i){
   photos[i] = '';
@@ -1876,6 +1923,15 @@ loadRemote();
   <button class="btn btn-appdl" id="appDlBtn" onclick="downloadApp()">⬇ Download App</button>
   <div id="appHelp" class="app-help" style="display:none"></div>
   <button class="app-later" onclick="closeAppSheet(true)">Not now</button>
+</div>
+<div id="camOverlay" style="display:none;position:fixed;inset:0;z-index:100000;background:#000;flex-direction:column;align-items:center;justify-content:space-between;padding:12px 12px 22px">
+  <div style="width:100%;display:flex;justify-content:space-between;align-items:center;color:#fff;font-family:'Outfit',system-ui,sans-serif">
+    <button type="button" class="camBtn" onclick="closeCamera()">✕ Cancel</button>
+    <button type="button" class="camBtn" id="camSwitch" onclick="switchCam()">🔄 Use back camera</button>
+  </div>
+  <video id="camVideo" playsinline muted autoplay style="width:100%;flex:1;min-height:0;object-fit:contain;background:#000"></video>
+  <div style="color:#FFEDD5;font-size:14px;margin:8px 0;font-family:'Outfit',system-ui,sans-serif;text-align:center">Show your clear face, then tap the white button</div>
+  <button type="button" id="camShutter" onclick="snapPhoto()" aria-label="Take photo"></button>
 </div>
 <div id="hpInstall" style="display:none;position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#C2410C;color:#fff;border-radius:14px;padding:8px 10px;box-shadow:0 6px 20px rgba(0,0,0,.35);font-family:'Outfit',system-ui,sans-serif;align-items:center;gap:10px">
   <img src="icon-192.png" width="36" height="36" style="border-radius:9px;flex:none" alt="">
