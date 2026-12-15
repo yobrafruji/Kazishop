@@ -280,17 +280,45 @@ body.not-home .wrap{max-width:none;padding-left:0;padding-right:0}
 #list .wl{display:none}
 #list .wrow::before{content:"\1F464";color:inherit;font-size:10px}
 #list .wrow:nth-child(2)::before{content:"\1F4BC"}
-#list .wrow:nth-child(3)::before{content:"\1F4CD"}
+#list .wrow:nth-child(3)::before{content:"";display:inline-block;flex:none;width:12px;height:12px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23BE185D' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z'/><circle cx='12' cy='10' r='2.6'/></svg>") center/contain no-repeat}
 #list .wrow .wv{font-family:'Sora','Outfit',Inter,system-ui,sans-serif;font-size:clamp(10px,2.8vw,11.2px);font-weight:700;letter-spacing:-.01em;color:#1E3A8A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal;line-height:1.5}
 #camOverlay .camBtn{padding:10px 14px;border:0;border-radius:12px;background:#000;color:#fff;border:1px solid #444;font-weight:800;font-size:15px;font-family:inherit}
 #camOverlay .camBtn:active{background:#3B0764}
 #camShutter{width:74px;height:74px;border-radius:50%;border:5px solid #fff;background:#F59E0B;box-shadow:0 0 0 4px rgba(255,255,255,.25)}
 #camShutter:active{background:#3B0764}
-#list .worker-right{background:#FFE1B7}
+#list .worker-right{background:#FFD8A1}
 #profileModal .pf-pin{position:sticky;top:0;z-index:4;background:#fff;margin:-18px -16px 10px;padding:0;box-shadow:0 8px 12px -10px rgba(0,0,0,.4)}
 #profileModal .pf-pin .gallery-main{width:100%;height:50vh;min-height:0;max-height:none;object-fit:cover;object-position:center top;border-radius:0;margin:0;display:block}
 #profileModal .pf-pin .gallery-empty{height:50vh;min-height:0;max-height:none;border-radius:0}
 #profileModal .xclose{display:none!important}
+#profileModal .pf-name{font-size:31px}
+#profileModal .pf-badges .badge{font-size:18px;padding:8px 15px}
+#profileModal .pf-stat .k{font-size:15px}
+#profileModal .pf-stat .v{font-size:21px}
+#profileModal .pf-sec-h{font-size:17px}
+#profileModal .pf-about{font-size:22px}
+#profileModal .pf-hero{display:block;padding:16px 0 6px;border:0}
+#profileModal .pf-name{font-family:'Sora','Outfit',Inter,system-ui,sans-serif;font-size:31px;font-weight:800;letter-spacing:-.02em;color:#172554;margin:0 0 10px}
+#profileModal .pf-badges{gap:8px}
+#profileModal .pf-badges .badge{font-size:16px;padding:7px 14px}
+#profileModal .rate-chip{background:#FFF1D6;color:#92400E;display:inline-flex;align-items:center;gap:6px}
+#profileModal .pf-star svg{width:18px;height:18px;fill:#F59E0B;stroke:#F59E0B;stroke-width:1.5;stroke-linejoin:round;display:block}
+#profileModal .pf-grid{grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+#profileModal .pf-stat{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #F3E8E0;border-radius:20px;padding:14px;box-shadow:0 8px 20px -14px rgba(74,14,14,.45)}
+#profileModal .pf-stat.wide{grid-column:1/-1}
+#profileModal .pf-st{min-width:0;flex:1}
+#profileModal .pf-stat .k{font-size:13px;color:#6B7280;margin:0}
+#profileModal .pf-stat .v{font-size:19px;font-weight:800;color:#172554;margin-top:2px;line-height:1.25}
+#profileModal .pf-ico{width:48px;height:48px;border-radius:16px;display:flex;align-items:center;justify-content:center;flex:none;color:#fff}
+#profileModal .pf-ico svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#profileModal .pf-ico.loc{background:linear-gradient(135deg,#F43F5E,#BE185D)}
+#profileModal .pf-ico.exp{background:linear-gradient(135deg,#3B82F6,#1E3A8A)}
+#profileModal .pf-ico.rate{background:linear-gradient(135deg,#10B981,#047857)}
+#profileModal .pf-sec-h{font-size:15px;color:#172554}
+#profileModal .pf-hi svg{width:20px;height:20px;stroke:#EA580C;fill:none;stroke-width:2;stroke-linecap:round;display:block}
+#profileModal .pf-about{font-size:19px;background:#FFF7ED;border:0;border-left:5px solid #F59E0B;border-radius:6px 18px 18px 6px;color:#1F2937}
+#profileModal .pf-stat:not(.wide){flex-direction:column;align-items:flex-start;gap:8px}
+#profileModal .pf-stat .v{overflow-wrap:break-word;word-break:normal}
 </style>
 </head>
 <body>
@@ -871,6 +899,24 @@ async function submitReview(id){
   alert('Thank you for rating ' + w.name + '!');
 }
 
+function fmtExp(v){
+  v = String(v == null ? '' : v).trim();
+  var m = v.match(/^(\d+(?:\.\d+)?)\s*(?:y|yr|yrs|year|years)?$/i);
+  if(m) return m[1] + (Number(m[1]) === 1 ? ' year' : ' years');
+  return v;
+}
+
+function pfIcon(n){
+  var d = {
+    pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/>',
+    job:'<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 13h18"/>',
+    cash:'<rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.7"/><path d="M6 9.6v.01M18 14.4v.01"/>',
+    star:'<path d="M12 3.2l2.7 5.5 6 .9-4.4 4.3 1 6L12 17l-5.3 2.9 1-6L3.3 9.6l6-.9z"/>',
+    info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/>'
+  };
+  return '<svg viewBox="0 0 24 24" aria-hidden="true">' + d[n] + '</svg>';
+}
+
 function openProfile(id){
   let w = getWorkerById(id);
   if(!w) return;
@@ -938,16 +984,16 @@ function openProfile(id){
         (demo ? '<span class="badge demo" title="Demo profile">D</span>' : '') +
         (isFeatured(w) ? '<span class="badge feat">⭐ Featured</span>' : '') +
         (featRequested(w) && !w.verified && myId && myId === w.id ? '<span class="badge yellow">⭐ Featured &mdash; pending payment check</span>' : '') +
-        (w.verified ? '<span class="badge blue">✅ Verified</span>' : '') + '</div>' +
+        (w.verified ? '<span class="badge blue">✅ Verified</span>' : '') +
+        '<span class="badge rate-chip"><span class="pf-star">'+pfIcon('star')+'</span>'+esc(workerRatingText(w).replace(/^\S+\s/, ''))+'</span></div>' +
       '</div>' +
     '</div>' +
     '<div class="pf-grid">' +
-      '<div class="pf-stat"><div class="k">📍 Area</div><div class="v">'+esc(w.area || 'Not stated')+'</div></div>' +
-      '<div class="pf-stat"><div class="k">🧰 Experience</div><div class="v">'+esc(w.exp || 'Not stated')+'</div></div>' +
-      '<div class="pf-stat"><div class="k">💰 Rate</div><div class="v">'+esc(w.price || 'Negotiable')+'</div></div>' +
-      '<div class="pf-stat"><div class="k">⭐ Rating</div><div class="v">'+esc(workerRatingText(w).replace(/^\S+\s/, ''))+'</div></div>' +
+      '<div class="pf-stat wide"><span class="pf-ico loc">'+pfIcon('pin')+'</span><div class="pf-st"><div class="k">Location</div><div class="v">'+esc(w.area || 'Not stated')+'</div></div></div>' +
+      '<div class="pf-stat"><span class="pf-ico exp">'+pfIcon('job')+'</span><div class="pf-st"><div class="k">Experience</div><div class="v">'+esc(fmtExp(w.exp) || 'Not stated')+'</div></div></div>' +
+      '<div class="pf-stat"><span class="pf-ico rate">'+pfIcon('cash')+'</span><div class="pf-st"><div class="k">Rate</div><div class="v">'+esc(w.price || 'Negotiable')+'</div></div></div>' +
     '</div>' +
-    '<div class="pf-sec"><div class="pf-sec-h">About</div><div class="pf-about">'+(esc(w.about || '') || 'No description added yet.')+'</div></div>' +
+    '<div class="pf-sec"><div class="pf-sec-h"><span class="pf-hi">'+pfIcon('info')+'</span>About</div><div class="pf-about">'+(esc(w.about || '') || 'No description added yet.')+'</div></div>' +
     editHTML +
     ((myId && myId === w.id) ? delHTML : contactHTML) +
     reviewsHTML +
@@ -1581,7 +1627,7 @@ async function submitApp(){
   let ph = document.getElementById('phone').value.trim();
   let area = document.getElementById('area').value.trim();
   let prof = document.getElementById('cat').value.trim();
-  let exp = document.getElementById('exp').value.trim();
+  let exp = fmtExp(document.getElementById('exp').value.trim());
   let about = document.getElementById('about').value.trim();
   let rateNum = document.getElementById('rate').value.trim();
   let rateUnit = document.getElementById('rateUnit').value;
