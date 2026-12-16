@@ -380,7 +380,9 @@ body.not-home .wrap{max-width:none;padding-left:0;padding-right:0}
       <label for="exp">Experience *</label>
       <input id="exp" placeholder="e.g. 3 years" maxlength="40">
 
-      <textarea id="about" hidden></textarea>
+      <label for="about">Description (about you &amp; your work)</label>
+      <textarea id="about" rows="4" maxlength="300" placeholder="e.g. Reliable electrician for house wiring, repairs and installations."></textarea>
+      <p id="aboutWarn" class="small" style="display:none;margin:-8px 0 14px;color:#B91C1C;font-weight:800">🚫 Phone numbers are not allowed here, even written in words. Employers unlock your number after payment. Please remove it.</p>
 
       <div class="row-2">
         <div>
@@ -402,9 +404,7 @@ body.not-home .wrap{max-width:none;padding-left:0;padding-right:0}
       <label for="profilePin">4-Digit Profile PIN * (Used to edit or delete your listing later)</label>
       <input id="profilePin" type="password" inputmode="numeric" maxlength="4" placeholder="e.g. 1234">
 
-      <label>Your Profile Picture * &mdash; Tap the frame to choose from Gallery</label>
-      <div style="background:#FFFBEB;border:2px solid #F59E0B;border-radius:14px;padding:10px 12px;margin:8px 0;font-size:16px;font-weight:800;color:#92400E;line-height:1.4">📸 Your photos matter a lot. Upload clear photos, be neat.</div>
-      <div style="background:#FEF2F2;border:2px solid #DC2626;border-radius:14px;padding:10px 12px;margin:8px 0;font-size:15px;font-weight:800;color:#7F1D1D;line-height:1.45">✅ A clear <b>human face</b> must show in your photo.<br>📸 Take a <b>live photo</b> with your camera (selfie or back). No gallery uploads &mdash; AI-generated images are not allowed.</div>
+      <label>Your Profile Picture * &mdash; Tap the frame to take a live photo</label>
       <div class="frames" id="frames"></div>
       <p id="photoCount" class="small">0 / 1 photo - Add at least 1 to apply</p>
       
@@ -1619,6 +1619,42 @@ function setSubmitLoading(on){
   }
 }
 
+// === DESCRIPTION: detect phone numbers (digits and number words) ===
+var NUM_WORDS = {zero:'0',oh:'0',nought:'0',one:'1',two:'2',three:'3',four:'4',five:'5',six:'6',seven:'7',eight:'8',nine:'9',
+  sifuri:'0',sufuri:'0',moja:'1',mbili:'2',tatu:'3',nne:'4',tano:'5',sita:'6',saba:'7',nane:'8',tisa:'9'};
+function textHasPhone(text){
+  var t = String(text || '');
+  // 1) digits, even with spaces, dashes, dots or brackets between them
+  var runs = t.match(/\+?\d(?:[\s\-._()\/*]{0,3}\d)+/g) || [];
+  for(var i = 0; i < runs.length; i++){
+    if(runs[i].replace(/\D/g, '').length >= 9) return true;
+  }
+  // 2) digits and number words mixed ("zero seven one two 345 678", "double seven")
+  var toks = t.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().split(' ');
+  var count = 0, mult = 1;
+  for(var j = 0; j < toks.length; j++){
+    var w = toks[j], add = 0;
+    if(w === 'double'){ mult = 2; continue; }
+    if(w === 'triple'){ mult = 3; continue; }
+    if(/^\d+$/.test(w)) add = w.length * mult;
+    else if(NUM_WORDS.hasOwnProperty(w)) add = mult;
+    else { count = 0; mult = 1; continue; }
+    mult = 1;
+    count += add;
+    if(count >= 9) return true;
+  }
+  return false;
+}
+(function(){
+  var box = document.getElementById('about');
+  if(!box) return;
+  box.addEventListener('input', function(){
+    var bad = textHasPhone(box.value);
+    document.getElementById('aboutWarn').style.display = bad ? 'block' : 'none';
+    box.style.borderColor = bad ? '#DC2626' : '';
+  });
+})();
+
 async function submitApp(){
   let featCodeNow = pendingFeatured; pendingFeatured = '';
   if(editingId) featCodeNow = '';
@@ -1640,6 +1676,7 @@ async function submitApp(){
   if(!n || !ph){ alert('Please enter your Full Name and Phone Number.'); return; }
   if(!isValidKenyanPhone(ph)){ alert('Please enter a valid Kenyan phone number (e.g. 0712 345 678 or 0112 345 678).'); return; }
   if(!area){ alert('Please enter your Area / Estate / Town.'); return; }
+  if(textHasPhone(about)){ alert('Your description contains a phone number (digits or written in words).\n\nPhone numbers are not allowed in the description. Please remove it and try again.'); document.getElementById('aboutWarn').style.display='block'; return; }
   if(!prof){ alert('Please enter your Profession.'); return; }
   if(!rateNum || Number(rateNum) < 50){ alert('Please enter a valid Expected Rate in KSh.'); return; }
   if(!/^\d{4}$/.test(pin)){ alert('Please set a 4-digit Profile PIN (numbers only, e.g. 1234) so you can edit or delete your profile later.'); return; }
