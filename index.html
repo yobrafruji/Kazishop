@@ -274,7 +274,7 @@ body.not-home .wrap{max-width:none;padding-left:0;padding-right:0}
 @keyframes hpDrop{from{transform:translateY(-60px);opacity:0}to{transform:translateY(0);opacity:1}}
 #listHeading{font-family:'Sora','Outfit',Inter,system-ui,sans-serif!important;font-size:23px;font-weight:800;letter-spacing:-.02em;color:#4A0E0E;margin:6px 0 14px}
 #listHeading::after{content:"";display:block;width:46px;height:4px;border-radius:4px;margin-top:7px;background:linear-gradient(90deg,#F59E0B,#F472B6)}
-#hpInstall .hpBtn{flex:none;padding:9px 16px;border:0;border-radius:10px;background:#000;color:#fff;font-weight:800;font-size:14px;font-family:inherit;-webkit-tap-highlight-color:transparent;transition:background .15s}
+#hpInstall .hpBtn{flex:none;padding:9px 12px;border:0;border-radius:10px;background:#000;color:#fff;font-weight:800;font-size:14px;font-family:inherit;-webkit-tap-highlight-color:transparent;transition:background .15s}
 #hpInstall .hpBtn:active,#hpInstall .hpBtn:focus{background:#3B0764;outline:none}
 #list .wrow{align-items:center;gap:3.5px}
 #list .wl{display:none}
@@ -319,12 +319,15 @@ body.not-home .wrap{max-width:none;padding-left:0;padding-right:0}
 #profileModal .pf-about{font-size:19px;background:#FFF7ED;border:0;border-left:5px solid #F59E0B;border-radius:6px 18px 18px 6px;color:#1F2937}
 #profileModal .pf-stat:not(.wide){flex-direction:column;align-items:flex-start;gap:8px}
 #profileModal .pf-stat .v{overflow-wrap:break-word;word-break:normal}
+body.hp-bar .fab{bottom:84px}
+body.hp-bar .myfab{bottom:154px}
+.fab,.myfab{transition:bottom .25s ease}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="brand">HUSTLEPOINT <span>KENYA</span></div>
+  <div class="brand">HUSTLEPOINT<span>.CO.KE</span></div>
   <h1>Give Hustle <i>/ Find Hustle</i></h1>
 </header>
 
@@ -2018,7 +2021,7 @@ loadRemote();
 </div>
 <div id="hpInstall" style="display:none;position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#C2410C;color:#fff;border-radius:14px;padding:8px 10px;box-shadow:0 6px 20px rgba(0,0,0,.35);font-family:'Outfit',system-ui,sans-serif;align-items:center;gap:10px">
   <img src="icon-192.png" width="36" height="36" style="border-radius:9px;flex:none" alt="">
-  <div style="flex:1;font-weight:800;font-size:15px;letter-spacing:.01em">Install Hustlepoint</div>
+  <div style="flex:1;min-width:0;line-height:1.15"><div style="font-weight:800;font-size:14px">Install Hustlepoint app</div><div style="font-size:12px;color:#FFEDD5;font-weight:700">0.36MB</div></div>
   <button id="hpNo" class="hpBtn">Cancel</button>
   <button id="hpYes" class="hpBtn">Install</button>
 </div>
@@ -2027,17 +2030,17 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 var hpEvt, hpBox = document.getElementById('hpInstall');
 window.addEventListener('beforeinstallprompt', function(e){
   e.preventDefault(); hpEvt = e;
-  if (!sessionStorage.getItem('hpNo')) hpBox.style.display = 'flex';
+  if (!sessionStorage.getItem('hpNo')){ hpBox.style.display = 'flex'; document.body.classList.add('hp-bar'); }
 });
 document.getElementById('hpYes').onclick = function(){
-  hpBox.style.display = 'none';
+  hpBox.style.display = 'none'; document.body.classList.remove('hp-bar');
   if (hpEvt) { hpEvt.prompt(); hpEvt = null; }
 };
 document.getElementById('hpNo').onclick = function(){
-  hpBox.style.display = 'none';
+  hpBox.style.display = 'none'; document.body.classList.remove('hp-bar');
   sessionStorage.setItem('hpNo', '1');
 };
-window.addEventListener('appinstalled', function(){ hpBox.style.display = 'none'; });
+window.addEventListener('appinstalled', function(){ hpBox.style.display = 'none'; document.body.classList.remove('hp-bar'); });
 </script>
 </body>
 </html>
