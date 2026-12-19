@@ -122,7 +122,10 @@ label{font-size:15px;font-weight:800;display:block}
 @keyframes ks-pulse{70%{box-shadow:0 0 0 10px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
 .fab{position:fixed;right:16px;bottom:18px;width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#BE185D,#F59E0B);color:#fff;font-size:32px;font-weight:900;border:0;box-shadow:0 10px 24px rgba(0,0,0,.3);cursor:pointer;z-index:300}
 .hidden{display:none}
-.banner-ok{background:#DCFCE7;border:2px solid #059669;color:#166534;border-radius:16px;padding:12px 14px;margin-bottom:12px;display:none}
+.banner-ok{background:#DCFCE7;border:2px solid #059669;color:#166534;border-radius:16px;padding:12px 44px 12px 14px;margin-bottom:12px;display:none;position:relative}
+.upload-note{position:relative;padding-right:44px!important}
+.ban-x{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.14);color:inherit;font-size:15px;font-weight:900;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.ban-x:active{background:rgba(0,0,0,.28)}
 .stars{display:flex;gap:6px;margin:8px 0}
 .star-btn{background:#F3F4F6;border:2px solid #D1D5DB;border-radius:12px;padding:8px 12px;font-size:16px;cursor:pointer;font-weight:900}
 .star-btn.on{background:#FEF08A;border-color:#CA8A04}
@@ -232,6 +235,8 @@ header h1 i{font-style:normal!important;margin-left:0!important;color:#FDE68A}
 .pf-about{background:#fff;border:1px solid #F3E8E0;border-radius:16px;padding:12px 14px;line-height:1.55;font-weight:700;color:#374151;white-space:pre-line;overflow-wrap:anywhere}
 
 /* === FEATURED === */
+.photo-tip{background:linear-gradient(135deg,#FDBA74 0%,#FB923C 45%,#F97316 100%);color:#431407;border:2px solid #C2410C;border-radius:14px;padding:10px 14px;margin:6px 0 10px;font-size:14px;font-weight:800;line-height:1.4;box-shadow:0 8px 20px -10px rgba(194,65,12,.6)}
+.upload-note{background:linear-gradient(135deg,#FDBA74 0%,#FB923C 45%,#F97316 100%);color:#431407;border:2px solid #C2410C;border-radius:16px;padding:12px 14px;margin:8px 0;font-size:14px;font-weight:700;line-height:1.45;box-shadow:0 8px 20px -10px rgba(194,65,12,.6)}
 .feat-panel{background:linear-gradient(135deg,#FDBA74 0%,#FB923C 45%,#F97316 100%);color:#431407;border:2px solid #C2410C;border-radius:20px;padding:16px;margin:10px 0 6px;box-shadow:0 10px 24px -10px rgba(194,65,12,.6)}
 .feat-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:20px;font-weight:900;letter-spacing:.04em}
 .feat-price{background:#431407;color:#FDE68A;border-radius:999px;padding:4px 12px;font-size:16px}
@@ -322,6 +327,23 @@ body.not-home .wrap{max-width:none;padding-left:0;padding-right:0}
 body.hp-bar .fab{bottom:84px}
 body.hp-bar .myfab{bottom:154px}
 .fab,.myfab{transition:bottom .25s ease}
+.termsfab{position:fixed;left:14px;bottom:18px;z-index:299;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;width:64px;height:64px;padding:0;border-radius:50%;background:linear-gradient(135deg,#FDBA74 0%,#FB923C 45%,#EA580C 100%);color:#431407;border:3px solid #C2410C;font-family:'Outfit',system-ui,sans-serif;font-weight:900;line-height:1;box-shadow:0 10px 24px rgba(0,0,0,.3);cursor:pointer;transition:bottom .25s ease,transform .1s ease}
+.termsfab .tl{font-size:9px;font-weight:800;letter-spacing:0;line-height:1.15;text-align:center;display:block}
+.termsfab:active{transform:scale(.96)}
+body.hp-bar .termsfab{bottom:84px}
+body:has(#termsModal.open) .termsfab{display:none}
+/* === FLOATING BUTTONS: one row, on every page, hide while scrolling down === */
+body .fab{width:62px;height:62px;right:162px;bottom:20px;font-size:34px;box-shadow:0 6px 14px rgba(0,0,0,.3)}
+body .myfab{width:66px;height:66px;right:88px;bottom:18px;border-width:2px;background:linear-gradient(135deg,#FDBA74 0%,#FB923C 45%,#EA580C 100%);color:#431407;border-color:#C2410C;box-shadow:0 6px 14px rgba(0,0,0,.3)}
+body .termsfab{width:66px;height:66px;left:auto;right:14px;bottom:18px;border-width:2px;box-shadow:0 6px 14px rgba(0,0,0,.3)}
+body .myfab .mi{font-size:21px;line-height:1;margin-top:-2px}
+body .myfab .ml{font-size:9.5px;margin-top:1px}
+body .termsfab .tl{font-size:8.8px;line-height:1.1}
+body.hp-bar .myfab,body.hp-bar .termsfab{bottom:84px}
+body.hp-bar .fab{bottom:86px}
+body .fab,body .myfab,body .termsfab{transition:bottom .25s ease,transform .25s ease,opacity .25s ease}
+body.fabs-hide .fab,body.fabs-hide .myfab,body.fabs-hide .termsfab{transform:translateY(90px);opacity:0;pointer-events:none}
+body:has(#termsModal.open) .termsfab{display:none}
 </style>
 </head>
 <body>
@@ -344,7 +366,8 @@ body.hp-bar .myfab{bottom:154px}
 </div>
 
 <div class="wrap">
-  <div id="globalOk" class="banner-ok"></div>
+  <div id="globalOk" class="banner-ok"><span id="globalOkTxt"></span><button type="button" class="ban-x" aria-label="Close" onclick="hideBanner()">&#10005;</button></div>
+  <div id="uploadNote" class="upload-note" style="display:none"><button type="button" class="ban-x" aria-label="Close" onclick="hideNote()">&#10005;</button><b>⚠️ Please note</b><br>When someone unlocks your profile and contacts you, your profile will be deleted automatically after 2 hours. If you did not reach an agreement on the call, please consider uploading your details again.</div>
 
   <div id="profSection">
     <div role="alert" style="background:#FEF3C7;border:3px solid #F59E0B;border-radius:16px;padding:10px 12px;margin:6px 0 4px;color:#78350F"><div style="font-weight:900;font-size:15px">&#9888;&#65039; STAY SAFE</div><div style="font-weight:700;font-size:12.5px;line-height:1.4;margin-top:3px">Never send money before the worker arrives and you have seen the work. Never pay a fee for a job. Meet in a safe, public place and report anyone who asks for money.</div></div>
@@ -353,7 +376,7 @@ body.hp-bar .myfab{bottom:154px}
 
   <!-- VIEW 1: FIND A WORKER -->
   <div id="view-find">
-    <h2 id="listHeading">Available Workers</h2>
+    <h2 id="listHeading">Available Job Seekers</h2>
     <div id="list"></div>
   </div>
 
@@ -408,6 +431,7 @@ body.hp-bar .myfab{bottom:154px}
       <input id="profilePin" type="password" inputmode="numeric" maxlength="4" placeholder="e.g. 1234">
 
       <label>Your Profile Picture * &mdash; Tap the frame to take a live photo</label>
+      <div class="photo-tip">&#128248; Upload a clear and decent photo, appearance matters a lot.</div>
       <div class="frames" id="frames"></div>
       <p id="photoCount" class="small">0 / 1 photo - Add at least 1 to apply</p>
       
@@ -423,10 +447,11 @@ body.hp-bar .myfab{bottom:154px}
         <button class="btn btn-feat" id="featBtn" onclick="submitFeatured()" style="margin-top:10px">⭐ Upload as Featured &mdash; KSh <span class="featFeeTxt"></span></button>
         <div class="feat-panel">
           <div class="feat-head">⭐ FEATURED <span class="feat-price">KSh <span class="featFeeTxt"></span></span></div>
-          <p class="feat-lead">Get seen first: your profile goes to the <b>top of the list</b> with a gold <b>⭐ FEATURED</b> badge, so more customers notice, choose and contact you much faster.</p>
+          <p class="feat-lead">Get seen first: your profile goes to the <b>top of the list</b> with a gold <b>⭐ FEATURED</b> badge, so more employers notice, choose and contact you much faster.</p>
         </div>
       </div>
       <button class="btn btn-grey" id="cancelEditBtn" style="display:none;margin-top:8px" onclick="cancelEdit()">Cancel Editing</button>
+      <button class="btn btn-grey" type="button" style="margin-top:12px" onclick="openTerms()">Terms &amp; Conditions</button>
     </div>
 
   </div>
@@ -459,13 +484,13 @@ body.hp-bar .myfab{bottom:154px}
     </p>
   </div>
 
-  <button class="btn btn-grey" onclick="openTerms()">Terms &amp; Conditions</button>
   <p style="text-align:center" class="small">
     Hustlepoint Kenya &bull; Browse FREE &bull; No Booking Fee &bull;
     <a href="#" onclick="openOwner();return false">Owner Dashboard</a>
   </p>
 </div>
 
+<button class="termsfab" type="button" onclick="openTerms()" aria-label="Terms and Conditions" title="Terms and Conditions"><span class="tl">Terms<br>and<br>Conditions</span></button>
 <button class="myfab" title="My profile" onclick="openMyProfileFab()"><span class="mi">👤</span><span class="ml">My profile</span></button>
 <button class="fab" title="Apply for Job" onclick="openApplyFab()">+</button>
 
@@ -478,7 +503,6 @@ body.hp-bar .myfab{bottom:154px}
       <h3>KEEP SAFE - READ BEFORE YOU PAY / HIRE</h3>
       <p>Hustlepoint is a notice board / directory only. DO NOT send money before the worker arrives. DO NOT send money for employment favours, registration fees, or to secure a job.</p>
     </div>
-    <button class="btn btn-grey" onclick="openTerms()">Terms &amp; Conditions</button>
   </div>
 </div>
 
@@ -751,11 +775,20 @@ function getWorkerById(id){
   return workers.find(w => w.id === id) || null;
 }
 
-function showBanner(msg){
+var bannerTimer = null, noteTimer = null;
+function hideBanner(){ let b = document.getElementById('globalOk'); if(b) b.style.display = 'none'; clearTimeout(bannerTimer); }
+function hideNote(){ let n = document.getElementById('uploadNote'); if(n) n.style.display = 'none'; clearTimeout(noteTimer); }
+// withNote: also show the orange "please note" panel. longStay: upload notices stay up to 3 minutes (until closed with the X)
+function showBanner(msg, withNote, longStay){
   let b = document.getElementById('globalOk');
-  b.textContent = msg;
+  let n = document.getElementById('uploadNote');
+  document.getElementById('globalOkTxt').textContent = msg;
   b.style.display = 'block';
-  setTimeout(()=>{ b.style.display = 'none'; }, 6000);
+  clearTimeout(bannerTimer); clearTimeout(noteTimer);
+  if(n) n.style.display = withNote ? 'block' : 'none';
+  let ms = longStay ? 180000 : 6000;
+  bannerTimer = setTimeout(hideBanner, ms);
+  if(withNote && n) noteTimer = setTimeout(hideNote, 180000);
 }
 
 function populateDatalist(){
@@ -790,8 +823,8 @@ function setCat(c){
 
 function renderList(){
   if(workersLoading){
-    document.getElementById('listHeading').innerHTML = '<span class="ks-spin dark"></span>Workers loading....';
-    document.getElementById('list').innerHTML = '<div class="card" style="text-align:center;font-weight:800;color:#4A0E0E;padding:26px 12px"><span class="ks-spin dark" style="display:block;width:30px;height:30px;border-width:4px;margin:0 auto 10px"></span>Workers loading....</div>';
+    document.getElementById('listHeading').innerHTML = '<span class="ks-spin dark"></span>Job seekers loading....';
+    document.getElementById('list').innerHTML = '<div class="card" style="text-align:center;font-weight:800;color:#4A0E0E;padding:26px 12px"><span class="ks-spin dark" style="display:block;width:30px;height:30px;border-width:4px;margin:0 auto 10px"></span>Job seekers loading....</div>';
     return;
   }
   let q = (document.getElementById('q').value || '').trim().toLowerCase();
@@ -806,7 +839,7 @@ function renderList(){
   list.sort((a,b) => (isFeatured(b) ? 1 : 0) - (isFeatured(a) ? 1 : 0));
 
   document.getElementById('listHeading').textContent =
-    (currentCat === 'All' ? 'Available Workers' : currentCat) + ' (' + list.length + ')';
+    (currentCat === 'All' ? 'Available Job Seekers' : currentCat) + ' (' + list.length + ')';
 
   document.getElementById('list').innerHTML = list.map(w => {
     let ph = workerPhotos(w);
@@ -825,7 +858,7 @@ function renderList(){
         '</div>' +
       '</div>' +
     '</div>';
-  }).join('') || '<div class="card">No worker found. Try clearing your search or choosing "All".</div>';
+  }).join('') || '<div class="card">No job seeker found. Try clearing your search or choosing "All".</div>';
 }
 
 function renderComments(){
@@ -890,9 +923,9 @@ async function submitReview(id){
   let w = getWorkerById(id);
   if(!w) return;
   let txt = (document.getElementById('revText') || {}).value || '';
-  let by = (document.getElementById('revBy') || {}).value || 'Customer';
+  let by = (document.getElementById('revBy') || {}).value || 'Employer';
   if(!txt.trim()){ alert('Please write a short review.'); return; }
-  let rev = {by: by.trim() || 'Customer', stars: selectedStars, text: txt.trim(), time: new Date().toLocaleDateString()};
+  let rev = {by: by.trim() || 'Employer', stars: selectedStars, text: txt.trim(), time: new Date().toLocaleDateString()};
   try{ await rpc('add_review', {p_id: id, r: rev}); }
   catch(e){ alert(friendlyErr(e)); return; }
   w.reviews = w.reviews || [];
@@ -1010,7 +1043,7 @@ function openProfile(id){
 // kind   : 'unlock' | 'featured'
 // amount : KSh to charge
 // ctx    : {workerId} for unlock, {phone} (the number typed on the form) for featured
-// Must return a Promise that resolves to {ref: '<M-Pesa receipt number>'} once the customer has
+// Must return a Promise that resolves to {ref: '<M-Pesa receipt number>'} once the employer has
 // paid on their phone, or null if they cancelled / it failed. The receipt number is then passed
 // to the server exactly like the old confirmation code was (get_phone p_code / featured id).
 async function requestPayment(kind, amount, ctx){
@@ -1154,15 +1187,15 @@ function openTerms(){
       '<button type="button" onclick="scrollTermSec(\'t-sec1\')">1 &bull; About</button>' +
       '<button type="button" onclick="scrollTermSec(\'t-sec2\')">2 &bull; Safety</button>' +
       '<button type="button" onclick="scrollTermSec(\'t-sec3\')">3 &bull; Workers</button>' +
-      '<button type="button" onclick="scrollTermSec(\'t-sec4\')">4 &bull; Customers</button>' +
+      '<button type="button" onclick="scrollTermSec(\'t-sec4\')">4 &bull; Employers</button>' +
       '<button type="button" onclick="scrollTermSec(\'t-sec5\')">5 &bull; Money</button>' +
       '<button type="button" onclick="scrollTermSec(\'t-sec6\')">6 &bull; Privacy</button>' +
       '<button type="button" onclick="scrollTermSec(\'t-sec7\')">7 &bull; Behaviour</button>' +
     '</div>' +
-    '<div id="t-sec1">'+sec('sec-a','🏠','1 — What Hustlepoint Is',s('01','📌','A Notice Board, Not an Employer','Hustlepoint is a directory / notice board only. We connect customers and workers. We do not employ any worker and we do not guarantee any worker or job.')+s('02','🤝','We Connect People','Customers find help. Workers find work. Both sides must deal honestly, respectfully and directly with each other.')+s('03','🆓','Browsing Is Completely Free','Browsing workers is completely free. There is no booking fee to browse. To view a worker\'s contact, please see Section 5.')+s('04','✅','Honest Profiles Only','Use your real name, real skills and real photos. Fake profiles, fake photos or false claims are not allowed.')+s('05','🌍','For Everyone in Kenya','Hustlepoint welcomes all honest workers and customers across Kenya, in every estate, town and profession.')+s('06','📱','Use It Fairly','Please use Hustlepoint only for genuine work and hiring. Do not use it for spam or misleading people.'))+'</div>' +
+    '<div id="t-sec1">'+sec('sec-a','🏠','1 — What Hustlepoint Is',s('01','📌','A Notice Board, Not an Employer','Hustlepoint is a directory / notice board only. We connect employers and workers. We do not employ any worker and we do not guarantee any worker or job.')+s('02','🤝','We Connect People','Employers find help. Workers find work. Both sides must deal honestly, respectfully and directly with each other.')+s('03','🆓','Browsing Is Completely Free','Browsing workers is completely free. There is no booking fee to browse. To view a worker\'s contact, please see Section 5.')+s('04','✅','Honest Profiles Only','Use your real name, real skills and real photos. Fake profiles, fake photos or false claims are not allowed.')+s('05','🌍','For Everyone in Kenya','Hustlepoint welcomes all honest workers and employers across Kenya, in every estate, town and profession.')+s('06','📱','Use It Fairly','Please use Hustlepoint only for genuine work and hiring. Do not use it for spam or misleading people.'))+'</div>' +
     '<div id="t-sec2">'+sec('sec-b','🛡️','2 — Safety: Read This First',s('07','🚫','NEVER Pay Before Arrival','Do NOT send money before the worker arrives and you have seen the work / met the worker.')+s('08','🚫','No Job Fees — Ever','Do NOT pay for employment favours, registration fees, or to "secure" a job.')+s('09','📍','Meet Safely','Always meet in a safe / public place and tell someone where you are going.')+s('10','🚨','Report Fraud At Once','Anyone asking for money before arrival or offering a job for a fee must be reported immediately.')+s('11','👀','Trust Your Instincts','If something feels wrong, stop, do not pay, and report it.')+s('12','🧒','Protect Children & Vulnerable People','Never leave children, elderly people, or vulnerable people alone with a stranger until you are fully comfortable and have checked references.'))+'</div>' +
-    '<div id="t-sec3">'+sec('sec-c','🧑‍🔧','3 — For Workers',s('13','⏰','Be On Time, Do Good Work','Be honest, be on time, and do the work you promised.')+s('14','💬','Agree Before You Start','Agree on the job, price and time with the customer before starting.')+s('15','🚫','Never Ask For Money Upfront','Do not ask for transport, registration or booking money before arrival.')+s('16','📸','Your Photos Matter','Your first photo is your profile picture. Use clear, recent photos of yourself / your work.')+s('17','🧹','Leave The Place Clean','Clean up after your work and leave the workplace tidy.')+s('18','🔧','Bring Your Own Tools','Unless agreed otherwise, bring the tools needed for the job.')+s('19','💛','Be Kind & Professional','Speak politely, dress neatly, and treat every customer with respect.'))+'</div>' +
-    '<div id="t-sec4">'+sec('sec-d','🏡','4 — For Customers',s('20','👀','Confirm Before You Pay','Meet the worker, see the work, confirm it is done — then pay what you agreed.')+s('21','🤝','Treat Workers With Respect','Be polite, clear about the job, and pay fairly and on time.')+s('22','📝','Leave Honest Feedback','Leave honest comments and ratings. No insults or false claims.')+s('23','🚫','No Exploitation','Do not ask workers to do unsafe, illegal or unpaid work.')+s('24','📋','Explain The Job Clearly','Explain what you want, where, and when so the worker can quote fairly.')+s('25','💧','Provide What Was Agreed','Provide water, electricity, access, or materials as agreed.')+s('26','⏳','Be Ready On Time','Be available at the agreed time or inform the worker early if cancelling.'))+'</div>' +
+    '<div id="t-sec3">'+sec('sec-c','🧑‍🔧','3 — For Workers',s('13','⏰','Be On Time, Do Good Work','Be honest, be on time, and do the work you promised.')+s('14','💬','Agree Before You Start','Agree on the job, price and time with the employer before starting.')+s('15','🚫','Never Ask For Money Upfront','Do not ask for transport, registration or booking money before arrival.')+s('16','📸','Your Photos Matter','Your first photo is your profile picture. Use clear, recent photos of yourself / your work.')+s('17','🧹','Leave The Place Clean','Clean up after your work and leave the workplace tidy.')+s('18','🔧','Bring Your Own Tools','Unless agreed otherwise, bring the tools needed for the job.')+s('19','💛','Be Kind & Professional','Speak politely, dress neatly, and treat every employer with respect.'))+'</div>' +
+    '<div id="t-sec4">'+sec('sec-d','🏡','4 — For Employers',s('20','👀','Confirm Before You Pay','Meet the worker, see the work, confirm it is done — then pay what you agreed.')+s('21','🤝','Treat Workers With Respect','Be polite, clear about the job, and pay fairly and on time.')+s('22','📝','Leave Honest Feedback','Leave honest comments and ratings. No insults or false claims.')+s('23','🚫','No Exploitation','Do not ask workers to do unsafe, illegal or unpaid work.')+s('24','📋','Explain The Job Clearly','Explain what you want, where, and when so the worker can quote fairly.')+s('25','💧','Provide What Was Agreed','Provide water, electricity, access, or materials as agreed.')+s('26','⏳','Be Ready On Time','Be available at the agreed time or inform the worker early if cancelling.'))+'</div>' +
     '<div id="t-sec5">'+sec('sec-e','💰','5 — Money, Unlocks & Support',s('27','🔓','Unlock a Contact — Only KSh '+UNLOCK_FEE+'','To view a worker\'s phone number, there is a small contribution of <b>KSh '+UNLOCK_FEE+' per contact</b>.')+s('28','💛','Why KSh '+UNLOCK_FEE+'','Your contribution helps keep the platform running and supports moderation.')+s('29','🧾','Keep Your Payment Proof','Keep your payment confirmation message until the job is finished.')+s('30','🚫','No Other Upfront Charges','Apart from the KSh '+UNLOCK_FEE+' unlock contribution, do not send any other money before the worker arrives.')+s('31','💵','Pay The Worker Directly','After the work is done, pay the worker directly as agreed.'))+'</div>' +
     '<div id="t-sec6">'+sec('sec-f','🔒','6 — Privacy, Photos & Listings',s('32','🔐','Your Contact Is Protected','Your phone number is hidden until unlocked.')+s('33','📸','Photos Belong To You','Only upload photos you have permission to share.')+s('34','✏️','Keep Your Profile Updated','Use your 4-digit Profile PIN to keep your name, profession, area and rate up to date.')+s('35','🔄','One Honest Profile Per Person','Keep only one profile per person. Duplicate profiles may be removed.')+s('36','👁️','What Everyone Can See','Your name, profession, area, experience, rate and photos are visible to browsers.'))+'</div>' +
     '<div id="t-sec7">'+sec('sec-a','⚖️','7 — Behaviour, Reports & Leaving Hustlepoint',s('37','🚩','Reports Are Taken Seriously','Reported / fake workers can be blocked. False reports are also not allowed.')+s('38','🗣️','No Abuse Or Threats','No insults, threats, harassment, or hateful language.')+s('39','🚫','No Illegal Work','Do not use Hustlepoint for illegal, dangerous, or harmful work.')+s('40','🤝','Resolve Kindly First','Talk calmly first if there is a misunderstanding, or report serious issues.')+s('41','🗑️','Mission Achieved? Delete Your Profile','Go to <b>Looking for Job &rarr; Edit or Delete My Profile</b>, verify with your PIN, tick "I have achieved my mission", and delete it.')+s('42','📴','Deleting Is Permanent','Once deleted, your listing and photos are removed. You can apply again anytime.')+s('43','📜','Updates To Terms','Hustlepoint may update these Terms from time to time.')+s('44','⚖️','Breaking The Rules','Breaking these terms can lead to blocking, removal, and reporting to authorities.'))+'</div>' +
@@ -1730,7 +1763,7 @@ async function submitApp(){
   renderList();
   renderUnlocked();
   showView('find');
-  showBanner(msg);
+  showBanner(msg, !existing, true);
 }
 
 function toggleDelPin(){
@@ -2041,6 +2074,25 @@ document.getElementById('hpNo').onclick = function(){
   sessionStorage.setItem('hpNo', '1');
 };
 window.addEventListener('appinstalled', function(){ hpBox.style.display = 'none'; document.body.classList.remove('hp-bar'); });
+</script>
+<script>
+// Hide the three floating buttons while the visitor scrolls down (page or any pop-up window); show them again when scrolling back up
+(function(){
+  var b = document.body, ticking = false, pend = null;
+  function posOf(t){ return t === document || t === window ? (window.pageYOffset || document.documentElement.scrollTop || 0) : (t.scrollTop || 0); }
+  function upd(){
+    var t = pend; ticking = false; if(!t) return;
+    var y = posOf(t), last = t._lastY || 0, d = y - last;
+    if (y < 60) { b.classList.remove('fabs-hide'); t._lastY = y; }
+    else if (d > 8) { b.classList.add('fabs-hide'); t._lastY = y; }
+    else if (d < -8) { b.classList.remove('fabs-hide'); t._lastY = y; }
+  }
+  document.addEventListener('scroll', function(e){ pend = e.target; if(!ticking){ ticking = true; requestAnimationFrame(upd); } }, {passive:true, capture:true});
+  // a newly opened page / window always starts with the buttons showing
+  function reset(){ b.classList.remove('fabs-hide'); }
+  var mo = new MutationObserver(reset);
+  document.querySelectorAll('.modal').forEach(function(m){ mo.observe(m, {attributes:true, attributeFilter:['class']}); });
+})();
 </script>
 </body>
 </html>
