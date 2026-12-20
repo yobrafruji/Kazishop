@@ -344,6 +344,11 @@ body.hp-bar .fab{bottom:86px}
 body .fab,body .myfab,body .termsfab{transition:bottom .25s ease,transform .25s ease,opacity .25s ease}
 body.fabs-hide .fab,body.fabs-hide .myfab,body.fabs-hide .termsfab{transform:translateY(90px);opacity:0;pointer-events:none}
 body:has(#termsModal.open) .termsfab{display:none}
+/* pinned list heading: stays under the search bar while the list scrolls */
+#listHeading{position:sticky;top:var(--pinTop,120px);z-index:50;background:#FFF7ED;margin:0 -14px 10px!important;padding:8px 14px 6px;box-shadow:0 6px 10px -8px rgba(0,0,0,.35)}
+/* owner dashboard: Back button stays visible at the top of every page */
+.dash-top{position:sticky;top:0;z-index:4;background:#fff;padding:6px 100px 8px 0;margin-bottom:4px}
+.dash-top .btn{width:auto;min-height:0;margin:0;padding:8px 16px;font-size:14px}
 </style>
 </head>
 <body>
@@ -678,6 +683,7 @@ let unlockedPhones = {};
 let myPrivate = null;
 let ownerPin = '';
 let ownerData = {workers:[],comments:[],reports:[],blocked:[],unlocks:0};
+let ownerToday = null;
 
 function saveAll(){
   try{
@@ -1240,6 +1246,7 @@ async function checkPin(){
     else { alert('Wrong PIN. Attempt '+n+' of 3.'); }
     return;
   }
+  await loadOwnerToday();
   renderOwnerDashboard();
 }
 
@@ -1249,7 +1256,114 @@ async function ownerAct(action, arg){
     ownerData = await rpc('owner_data', {p_pin: ownerPin});
   }catch(e){ alert('Action failed. Try again.'); return false; }
   await loadRemote();
+  await loadOwnerToday();
   return true;
+}
+
+// === OWNER: TODAY'S RECORD (resets every day at midnight, Nairobi time) ===
+function nairobiDay(iso){ let t = new Date(iso).getTime(); return isNaN(t) ? '' : new Date(t + 10800000).toISOString().slice(0,10); }
+function todayLabel(){ try{ return new Date().toLocaleDateString('en-KE', {weekday:'short', day:'numeric', month:'short', timeZone:'Africa/Nairobi'}); }catch(_){ return ''; } }
+function timeOf(iso){ try{ return new Date(iso).toLocaleTimeString('en-KE', {hour:'2-digit', minute:'2-digit', timeZone:'Africa/Nairobi'}); }catch(_){ return ''; } }
+function sumAmt(a){ return (a || []).reduce(function(t, r){ return t + (Number(r.amount) || 0); }, 0); }
+function emptyToday(){ return {exact:false, unlocked:[], featured:[], created:[], unlock_revenue:0, featured_revenue:0, revenue:0}; }
+
+// Used only until the one-time Supabase setup is done: built from the profiles that are still on the site.
+function buildOwnerTodayFallback(){
+  let today = nairobiDay(new Date().toISOString()), pub = {};
+  (workers || []).forEach(function(w){ pub[w.id] = w; });
+  let all = (ownerData.workers || []).map(function(w){
+    let p = pub[w.id] || {};
+    return {worker_id:w.id, name:w.name, prof:w.prof, area:w.area, phone:w.phone || '', created_at:w.created_at || p.createdAt || '', unlocked_at:w.unlocked_at || p.unlockedAt || ''};
+  });
+  let created = all.filter(function(r){ return r.created_at && nairobiDay(r.created_at) === today; }).map(function(r){
+    let f = featRequested({id:r.worker_id});
+    return {kind:'created', worker_id:r.worker_id, name:r.name, prof:r.prof, area:r.area, phone:r.phone, featured:f, amount:f ? FEATURED_FEE : 0, created_at:r.created_at};
+  });
+  let unlockedRows = all.filter(function(r){ return r.unlocked_at && nairobiDay(r.unlocked_at) === today; }).map(function(r){
+    return {kind:'unlocked', worker_id:r.worker_id, name:r.name, prof:r.prof, area:r.area, phone:r.phone, featured:featRequested({id:r.worker_id}), amount:UNLOCK_FEE, created_at:r.unlocked_at};
+  });
+  let featured = created.filter(function(r){ return r.featured; });
+  let ur = sumAmt(unlockedRows), fr = sumAmt(featured);
+  return {exact:false, unlocked:unlockedRows, featured:featured, created:created, unlock_revenue:ur, featured_revenue:fr, revenue:ur + fr};
+}
+
+async function loadOwnerToday(){
+  try{
+    let d = await rpc('owner_today', {p_pin: ownerPin});
+    if(!d || typeof d !== 'object') throw new Error('bad');
+    let u = d.unlocked || [], f = d.featured || [], c = d.created || [];
+    let ur = sumAmt(u), fr = sumAmt(f);
+    ownerToday = {exact:true, unlocked:u, featured:f, created:c, unlock_revenue:ur, featured_revenue:fr, revenue:ur + fr};
+  }catch(e){ ownerToday = buildOwnerTodayFallback(); }
+}
+
+async function refreshOwnerDash(){
+  try{ ownerData = await rpc('owner_data', {p_pin: ownerPin}); }catch(e){}
+  await loadOwnerToday();
+  renderOwnerDashboard();
+}
+
+function todayCardHtml(){
+  let t = ownerToday || emptyToday();
+  return '<div style="background:#FFF1E6;border:2px solid #EA580C;border-radius:14px;padding:10px 12px;margin-bottom:10px">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>&#128197; Today &bull; '+todayLabel()+'</b>' +
+    '<button type="button" class="btn btn-grey" style="width:auto;padding:4px 12px;font-size:12px;min-height:0" onclick="refreshOwnerDash()">&#8635; Refresh</button></div>' +
+    '<div style="font-size:26px;font-weight:900;color:#9A3412;margin:6px 0">KSh '+t.revenue+'</div>' +
+    '<div class="small">Unlocks: <b>'+t.unlocked.length+'</b> (KSh '+t.unlock_revenue+') &bull; Featured: <b>'+t.featured.length+'</b> (KSh '+t.featured_revenue+') &bull; New profiles: <b>'+t.created.length+'</b></div>' +
+    (t.exact ? '<div class="small" style="margin-top:4px">A new day starts at midnight and the amount begins again from KSh 0.</div>'
+             : '<div class="small" style="margin-top:6px;color:#B91C1C"><b>Estimate only.</b> Exact daily records need the one-time setup (owner-log-setup.sql in Supabase). Until then, unlocks are counted only while the profile is still on the site.</div>') +
+  '</div>';
+}
+
+function logPhone(r){
+  let p = r.phone;
+  if(!p){ let w = (ownerData.workers || []).find(function(x){ return x.id === r.worker_id; }); p = w ? w.phone : ''; }
+  return p ? formatDisplayPhone(p) : '';
+}
+function logCard(r){
+  let ph = logPhone(r);
+  return '<div class="card"><b>'+esc(r.name || 'Worker')+'</b>' + (r.featured ? ' <span class="badge feat">&#11088; FEATURED</span>' : '') + '<br>' +
+    '<span class="small">'+esc(r.prof || '')+' &bull; '+esc(r.area || '') + (ph ? ' &bull; '+esc(ph) : '') + '</span><br>' +
+    '<span class="small">'+timeOf(r.created_at) + (r.amount ? ' &bull; KSh '+r.amount : '') + '</span></div>';
+}
+function todayNote(){
+  let t = ownerToday || emptyToday();
+  return t.exact ? '' : '<p class="small" style="color:#B91C1C">Estimate only: run owner-log-setup.sql in Supabase once for exact daily records.</p>';
+}
+
+function viewUnlocked(){
+  let t = ownerToday || emptyToday();
+  document.getElementById('dashContent').innerHTML =
+    topBackBtn() +
+    '<h3>&#128275; Unlocked People &bull; Today ('+t.unlocked.length+')</h3>' +
+    '<div class="card">Today: <b>'+t.unlocked.length+'</b> unlocks &bull; <b>KSh '+t.unlock_revenue+'</b></div>' + todayNote() +
+    (t.unlocked.length ? t.unlocked.map(logCard).join('') : '<p class="small">Nobody has been unlocked yet today.</p>') +
+    backDashBtn();
+}
+
+function viewFeaturedUploads(){
+  let t = ownerToday || emptyToday();
+  let live = (ownerData.workers || []).filter(function(w){ return featRequested(w); });
+  document.getElementById('dashContent').innerHTML =
+    topBackBtn() +
+    '<h3>&#11088; Featured Uploads &bull; Today ('+t.featured.length+')</h3>' +
+    '<div class="card">Today: <b>'+t.featured.length+'</b> featured uploads &bull; <b>KSh '+t.featured_revenue+'</b></div>' + todayNote() +
+    (t.featured.length ? t.featured.map(logCard).join('') : '<p class="small">No featured uploads yet today.</p>') +
+    '<h3 style="margin-top:16px">All featured profiles on the site ('+live.length+')</h3>' +
+    (live.length ? live.map(function(w){
+      return '<div class="card"><b>'+esc(w.name)+'</b> '+(w.verified ? '<span class="badge feat">&#11088; LIVE</span>' : '<span class="badge">Awaiting verification</span>')+'<br>' +
+             '<span class="small">'+esc(w.prof)+' &bull; '+esc(w.area)+' &bull; '+esc(formatDisplayPhone(w.phone))+'</span></div>';
+    }).join('') : '<p class="small">No featured profiles on the site right now.</p>') +
+    backDashBtn();
+}
+
+function viewNewToday(){
+  let t = ownerToday || emptyToday();
+  document.getElementById('dashContent').innerHTML =
+    topBackBtn() +
+    '<h3>&#127381; New Profiles Today ('+t.created.length+')</h3>' + todayNote() +
+    (t.created.length ? t.created.map(logCard).join('') : '<p class="small">No new profiles uploaded yet today.</p>') +
+    backDashBtn();
 }
 
 function renderOwnerDashboard(){
@@ -1260,17 +1374,21 @@ function renderOwnerDashboard(){
     '<div class="card" style="background:#FFF7ED">' +
     '<div style="display:flex;align-items:center;gap:10px;background:#ECFDF5;border:2px solid #059669;border-radius:14px;padding:10px 12px;margin-bottom:10px"><span class="pulse"></span><span style="font-size:26px">👥</span><div><div style="font-size:12px;font-weight:800;color:#065F46;letter-spacing:.06em">ACTIVE NOW</div><div id="activeNow" style="font-size:28px;font-weight:900;color:#064E3B;line-height:1">…</div></div></div>' +
     '<div id="activeNowHint" class="small" style="display:none;margin-bottom:8px">Active count needs the one-time "presence" table in Supabase.</div>' +
+      todayCardHtml() +
       '<b>Owner Summary</b><br>' +
       'Workers: <b>'+ow.length+'</b> | Verified: <b>'+ow.filter(w=>w.verified).length+'</b><br>' +
       'Comments: <b>'+(ownerData.comments||[]).length+'</b> | Reports: <b>'+(ownerData.reports||[]).length+'</b> | Blocked: <b>'+(ownerData.blocked||[]).length+'</b><br>' +
-      'Unlocks: <b>'+(ownerData.unlocks||0)+'</b> | Revenue: <b>KSh '+((ownerData.unlocks||0)*UNLOCK_FEE)+'</b> | Your visits (this phone): <b>'+visitors+'</b>' +
+      'Your visits (this phone): <b>'+visitors+'</b>' +
     '</div>' +
     '<button class="btn btn-grey" onclick="viewWorkers()">All Workers &amp; Verify / Block</button>' +
     '<button class="btn btn-grey" style="margin-top:8px" onclick="viewNewApps()">Unverified / New Applications</button>' +
     '<button class="btn btn-grey" style="margin-top:8px" onclick="viewComments()">View Comments</button>' +
     '<button class="btn btn-grey" style="margin-top:8px" onclick="viewReports()">Reported / Fake</button>' +
     '<button class="btn btn-grey" style="margin-top:8px" onclick="viewBlocked()">Blocked List</button>' +
-    '<button class="btn btn-grey" style="margin-top:8px" onclick="viewMoney()">Money / Unlocks</button>' +
+    '<button class="btn btn-grey" style="margin-top:8px" onclick="viewMoney()">Money (Today)</button>' +
+    '<button class="btn btn-grey" style="margin-top:8px" onclick="viewUnlocked()">&#128275; Unlocked People (Today)</button>' +
+    '<button class="btn btn-grey" style="margin-top:8px" onclick="viewFeaturedUploads()">&#11088; Featured Uploads</button>' +
+    '<button class="btn btn-grey" style="margin-top:8px" onclick="viewNewToday()">&#127381; New Profiles Today</button>' +
     '<button class="btn btn-grey" style="margin-top:8px" onclick="viewSettings()">Site Settings</button>' +
     '<button class="btn btn-grey" style="margin-top:8px" onclick="clearReports()">Clear All Reports</button>' +
     '<button class="btn btn-grey" style="margin-top:8px" onclick="exportWorkers()">Export Workers CSV</button>';
@@ -1281,6 +1399,9 @@ function ownerThumb(w){
   return '<div style="width:72px;height:72px;border-radius:50%;background:#FCE7F3;color:#BE185D;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:28px;margin-bottom:6px">'+esc((w.name||'?')[0])+'</div>';
 }
 
+function topBackBtn(){
+  return '<div class="dash-top"><button type="button" class="btn btn-pink" onclick="renderOwnerDashboard()">&#11013; Back to Dashboard</button></div>';
+}
 function backDashBtn(){
   return '<button class="btn btn-pink" style="margin-top:12px" onclick="renderOwnerDashboard()">⬅ Back to Dashboard</button>';
 }
@@ -1309,6 +1430,7 @@ async function blockWorker(id){
 function viewNewApps(){
   let n = (ownerData.workers || []).filter(w => !w.verified);
   document.getElementById('dashContent').innerHTML =
+    topBackBtn() +
     '<h3>Unverified / New Applications ('+n.length+')</h3>' +
     (n.length ? n.map(w =>
       '<div class="card">'+ownerThumb(w)+'<b>'+esc(w.name)+'</b> &bull; '+esc(w.prof)+' &bull; '+esc(w.area)+'<br>' +
@@ -1325,6 +1447,7 @@ function viewNewApps(){
 function viewWorkers(){
   let ow = ownerData.workers || [];
   document.getElementById('dashContent').innerHTML =
+    topBackBtn() +
     '<h3>All Workers ('+ow.length+')</h3>' +
     (ow.length ? ow.map(w =>
       '<div class="card">'+ownerThumb(w)+'<b>'+esc(w.name)+'</b> '+(w.verified ? '✅' : '')+'<br>' +
@@ -1341,6 +1464,7 @@ function viewWorkers(){
 function viewComments(){
   let oc = ownerData.comments || [];
   document.getElementById('dashContent').innerHTML =
+    topBackBtn() +
     '<h3>Comments ('+oc.length+')</h3>' +
     (oc.length ? oc.map(c =>
       '<div class="card"><b>'+esc(c.name)+'</b><br>'+esc(c.text)+'<br><span class="small">'+esc(c.time)+'</span>' +
@@ -1358,6 +1482,7 @@ async function deleteComment(id){
 function viewReports(){
   let rp = ownerData.reports || [];
   document.getElementById('dashContent').innerHTML =
+    topBackBtn() +
     '<h3>Reported / Fake ('+rp.length+')</h3>' +
     (rp.length ? rp.map(x =>
       '<div class="card" style="background:#FEF2F2"><b>'+esc(x.name)+'</b><br>'+esc(x.reason)+'<br><span class="small">'+esc(new Date(x.time).toLocaleString())+'</span>' +
@@ -1370,6 +1495,7 @@ function viewReports(){
 function viewBlocked(){
   let bl = ownerData.blocked || [];
   document.getElementById('dashContent').innerHTML =
+    topBackBtn() +
     '<h3>Blocked Workers ('+bl.length+')</h3>' +
     (bl.length ? bl.map(b =>
       '<div class="card"><b>'+esc(b.name)+'</b><br><span class="small">Phone: '+esc(b.phone)+' &bull; '+esc(new Date(b.time).toLocaleString())+'</span></div>'
@@ -1378,14 +1504,21 @@ function viewBlocked(){
 }
 
 function viewMoney(){
+  let t = ownerToday || emptyToday();
   document.getElementById('dashContent').innerHTML =
-    '<h3>Money / Unlocks</h3>' +
-    '<div class="card">Unlocks: <b>'+(ownerData.unlocks||0)+'</b><br>Total: <b>KSh '+((ownerData.unlocks||0)*UNLOCK_FEE)+'</b></div>' +
+    topBackBtn() +
+    '<h3>Money &bull; Today ('+todayLabel()+')</h3>' +
+    '<div class="card"><div style="font-size:28px;font-weight:900;color:#9A3412">KSh '+t.revenue+'</div>' +
+    'Unlocks: <b>'+t.unlocked.length+'</b> &times; KSh '+UNLOCK_FEE+' = <b>KSh '+t.unlock_revenue+'</b><br>' +
+    'Featured uploads: <b>'+t.featured.length+'</b> &times; KSh '+FEATURED_FEE+' = <b>KSh '+t.featured_revenue+'</b></div>' +
+    todayNote() +
+    '<p class="small">Only today is shown. At midnight the record starts again from KSh 0.</p>' +
     backDashBtn();
 }
 
 function viewSettings(){
   document.getElementById('dashContent').innerHTML =
+    topBackBtn() +
     '<h3>Site Settings</h3>' +
     '<div class="card"><b>Hustlepoint Kenya</b><br>Unlock Fee: KSh '+UNLOCK_FEE+' per contact<br>Browsing: Free<br>Profile picture compressed automatically</div>' +
     backDashBtn();
@@ -1810,6 +1943,17 @@ async function deleteMyOwnProfile(){
   window.addEventListener('resize', setTop);
   window.addEventListener('load', setTop);
   setTop();
+})();
+
+// === PIN THE "AVAILABLE JOB SEEKERS" HEADING UNDER THE SEARCH BAR ===
+(function(){
+  function setPin(){
+    var hd = document.querySelector('header'), b = document.querySelector('.float-bar');
+    if(hd && b) document.documentElement.style.setProperty('--pinTop', (hd.offsetHeight + b.offsetHeight - 2) + 'px');
+  }
+  window.addEventListener('resize', setPin);
+  window.addEventListener('load', setPin);
+  setPin(); setTimeout(setPin, 500); setTimeout(setPin, 1500);
 })();
 
 // === FEATURED PANEL TEXT + SWIPE HINTS ===
