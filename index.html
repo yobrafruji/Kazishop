@@ -341,7 +341,10 @@ body .myfab .ml{font-size:9.5px;margin-top:1px}
 body .termsfab .tl{font-size:8.8px;line-height:1.1}
 body.hp-bar .myfab,body.hp-bar .termsfab{bottom:84px}
 body.hp-bar .fab{bottom:86px}
-body .fab,body .myfab,body .termsfab{transition:bottom .25s ease,transform .25s ease,opacity .25s ease}
+body .fab,body .myfab,body .termsfab{transition:bottom .5s cubic-bezier(.22,.8,.3,1),transform .6s cubic-bezier(.22,.8,.3,1),opacity .5s ease}
+body .myfab{transition-delay:0s,.05s,.05s}
+body .fab{transition-delay:0s,.1s,.1s}
+body .fab:active,body .myfab:active,body .termsfab:active{transition:transform .12s ease;transition-delay:0s}
 body.fabs-hide .fab,body.fabs-hide .myfab,body.fabs-hide .termsfab{transform:translateY(90px);opacity:0;pointer-events:none}
 body:has(#termsModal.open) .termsfab{display:none}
 /* pinned list heading: stays under the search bar while the list scrolls */
@@ -2228,7 +2231,7 @@ window.addEventListener('appinstalled', function(){ hpBox.style.display = 'none'
     var t = pend; ticking = false; if(!t) return;
     var y = posOf(t), last = t._lastY || 0, d = y - last;
     if (y < 60) { b.classList.remove('fabs-hide'); t._lastY = y; }
-    else if (d > 8) { b.classList.add('fabs-hide'); t._lastY = y; }
+    else if (d > 12) { b.classList.add('fabs-hide'); t._lastY = y; }
     else if (d < -8) { b.classList.remove('fabs-hide'); t._lastY = y; }
   }
   document.addEventListener('scroll', function(e){ pend = e.target; if(!ticking){ ticking = true; requestAnimationFrame(upd); } }, {passive:true, capture:true});
