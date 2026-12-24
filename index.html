@@ -50,10 +50,10 @@ header p{font-size:11px!important;margin:3px 0 0!important}
 .float-bar .search button{padding:8px 14px!important;font-size:14px!important}
 .float-bar .tabs{margin-top:6px!important;gap:6px!important}
 .float-bar .tabs button{min-height:40px!important;padding:8px 6px!important;font-size:13px!important;box-shadow:none!important}
-.prof-chip{flex:0 0 auto;background:#1B4332;color:#FFFFFF;border:2px solid #1B4332;padding:6px;border-radius:50%;font-weight:900;font-size:15px;cursor:pointer;width:96px;height:96px;min-width:96px;min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;overflow:hidden}
+.prof-chip{flex:0 0 auto;background:#1B4332;color:#FFFFFF;border:2px solid #1B4332;padding:4px;border-radius:50%;font-weight:900;font-size:15px;cursor:pointer;width:77px;height:77px;min-width:77px;min-height:77px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;overflow:hidden}
 .prof-chip.active,.prof-chip:active{background:#4A0E0E!important;color:#fff!important;border-color:#4A0E0E}
-.prof-chip .ic{font-size:28px;line-height:1}
-.prof-chip .lb{font-size:11.5px;line-height:1.1;max-width:80px;overflow-wrap:anywhere;white-space:normal}
+.prof-chip .ic{font-size:22px;line-height:1}
+.prof-chip .lb{font-size:10px;line-height:1.1;max-width:66px;overflow-wrap:anywhere;white-space:normal}
 .worker-card{display:flex;overflow:hidden;padding:0!important;cursor:pointer;min-height:185px;border:2px solid transparent;transition:border-color .15s}
 .worker-card:hover{border-color:#F59E0B}
 .worker-left{width:42%;min-height:185px;flex-shrink:0;position:relative;background:#1B4332;display:flex;align-items:center;justify-content:center;overflow:hidden}
@@ -445,9 +445,10 @@ body:has(#termsModal.open) .termsfab{display:none}
       <label for="profilePin">4-Digit Profile PIN * (Used to edit or delete your listing later)</label>
       <input id="profilePin" type="password" inputmode="numeric" maxlength="4" placeholder="e.g. 1234">
 
-      <label>Your Profile Picture * &mdash; Tap the frame to take a live photo</label>
+      <label>Your Profile Picture * &mdash; Tap the box to add your photo</label>
       <div class="photo-tip">&#128248; Upload a clear and decent photo, appearance matters a lot.</div>
       <div class="frames" id="frames"></div>
+      <input type="file" id="galleryInput" accept="image/*" style="display:none" onchange="pickFromGallery(this)">
       <p id="photoCount" class="small">0 / 1 photo - Add at least 1 to apply</p>
       
 
@@ -1558,7 +1559,7 @@ function compressImage(file, cb){
   reader.onload = function(ev){
     let img = new Image();
     img.onload = function(){
-      let maxDim = 480;
+      let maxDim = 800;
       let w = img.width, h = img.height;
       if(w > maxDim || h > maxDim){
         if(w > h){ h = Math.round(h * maxDim / w); w = maxDim; }
@@ -1570,7 +1571,7 @@ function compressImage(file, cb){
       let ctx = canvas.getContext('2d');
       ctx.drawImage(img, 0, 0, w, h);
       try{
-        cb(canvas.toDataURL('image/jpeg', 0.65));
+        cb(canvas.toDataURL('image/jpeg', 0.82));
       }catch(err){
         cb(ev.target.result);
       }
@@ -1586,13 +1587,30 @@ function renderFrames(){
   document.getElementById('frames').innerHTML = [0].map(i => {
     let p = photos[i];
     let label = i === 0 ? 'PROFILE PICTURE - Main' : ('Photo ' + (i+1));
-    return '<div class="frame '+(p ? 'filled' : '')+(i === 0 ? ' main' : '')+'" onclick="pickPhoto('+i+')">' +
+    return '<div class="frame '+(p ? 'filled' : '')+(i === 0 ? ' main' : '')+'" style="position:relative" role="button" tabindex="0" onclick="togglePhotoMenu()" onkeydown="if(event.target===this&&event.key===\'Enter\')togglePhotoMenu()">' +
       (p
-        ? '<img src="'+p+'"><span class="lbl">'+label+'</span><button type="button" class="rm" onclick="event.stopPropagation();removePhoto('+i+')">✕</button><span class="change">Tap to change</span>'
-        : '<div style="font-size:34px">📷</div><div style="font-size:24px">+</div><b>'+label+'</b><span class="small">Tap to take a live photo</span>') +
+        ? '<img src="'+p+'"><span class="lbl">'+label+'</span><button type="button" class="rm" onclick="event.stopPropagation();removePhoto('+i+')">✕</button>'
+        : '<div style="font-size:34px">📷</div><div style="font-size:24px">+</div><b>'+label+'</b><span class="small">Tap to add your photo</span>') +
+      (photoError ? '<div role="alert" style="position:absolute;left:8px;right:8px;bottom:8px;z-index:3;background:#B91C1C;color:#fff;border-radius:12px;padding:8px 10px;font-size:13px;font-weight:800;line-height:1.35;text-align:center">⚠️ ' + photoError + '</div>' : '') +
+      (photoMenu ? '<div style="position:absolute;inset:0;z-index:4;background:rgba(0,0,0,.72);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px">' +
+        '<button type="button" class="btn" style="background:#fff;color:#111827;max-width:280px" onclick="event.stopPropagation();choosePhoto(\'camera\','+i+')">📷 Upload by camera</button>' +
+        '<button type="button" class="btn" style="background:#fff;color:#111827;max-width:280px" onclick="event.stopPropagation();choosePhoto(\'gallery\','+i+')">🖼️ Upload by gallery</button>' +
+      '</div>' : '') +
       '</div>';
   }).join('');
   document.getElementById('photoCount').textContent = count + ' / 1 photo' + (count ? ' (Ready!)' : ' - Add at least 1 photo');
+}
+
+var photoMenu = false, photoError = '';
+function togglePhotoMenu(){
+  photoMenu = !photoMenu;
+  if(photoMenu) photoError = '';
+  renderFrames();
+}
+function choosePhoto(how, i){
+  photoMenu = false;
+  renderFrames();
+  if(how === 'camera') pickPhoto(i); else openGallery(i);
 }
 
 function pickPhoto(i){
@@ -1637,89 +1655,59 @@ function hpLoadImg(src){
   });
 }
 
-// ---- quality: size, brightness, sharpness ----
-function hpQuality(img){
+// ---- sharpness (anti-blur) ----
+function hpSharpness(img){
   var s = Math.min(1, 320 / Math.max(img.width, img.height));
   var w = Math.max(8, Math.round(img.width * s)), h = Math.max(8, Math.round(img.height * s));
   var c = document.createElement('canvas'); c.width = w; c.height = h;
   var ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0, w, h);
-  var d = ctx.getImageData(0, 0, w, h).data, g = new Float32Array(w * h), sum = 0;
-  for(var i = 0; i < w * h; i++){
-    g[i] = 0.299 * d[i*4] + 0.587 * d[i*4+1] + 0.114 * d[i*4+2]; sum += g[i];
-  }
-  var mean = sum / (w * h), n = 0, ls = 0, lq = 0;
+  var d = ctx.getImageData(0, 0, w, h).data, g = new Float32Array(w * h);
+  for(var i = 0; i < w * h; i++) g[i] = 0.299 * d[i*4] + 0.587 * d[i*4+1] + 0.114 * d[i*4+2];
+  var n = 0, ls = 0, lq = 0;
   for(var y = 1; y < h - 1; y++) for(var x = 1; x < w - 1; x++){
     var k = y * w + x, l = 4 * g[k] - g[k-1] - g[k+1] - g[k-w] - g[k+w];
     ls += l; lq += l * l; n++;
   }
   var lm = ls / n;
-  return {mean: mean, sharp: lq / n - lm * lm};
+  return lq / n - lm * lm;
 }
 
-// ---- duplicate check (perceptual hash vs photos already on Hustlepoint) ----
-var hpHashCache = {};
-function hpDHash(img){
-  var c = document.createElement('canvas'); c.width = 9; c.height = 8;
-  var ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0, 9, 8);
-  var d = ctx.getImageData(0, 0, 9, 8).data, g = [], bits = '';
-  for(var i = 0; i < 72; i++) g.push(0.299 * d[i*4] + 0.587 * d[i*4+1] + 0.114 * d[i*4+2]);
-  for(var y = 0; y < 8; y++) for(var x = 0; x < 8; x++) bits += g[y*9+x] > g[y*9+x+1] ? '1' : '0';
-  return bits;
-}
-function hpHamming(a, b){ var n = 0; for(var i = 0; i < a.length; i++) if(a[i] !== b[i]) n++; return n; }
-
-function hpIsDuplicate(dataUrl){
+// ---- rules: not blurry, and a human face is needed (camera and gallery) ----
+function checkPhotoRules(dataUrl){
   return hpLoadImg(dataUrl).then(function(img){
-    var mine = hpDHash(img);
-    var own = (typeof editingId !== 'undefined') ? editingId : null;
-    var list = (typeof workers !== 'undefined' ? workers : []).filter(function(w){ return w && w.id !== own; }).slice(0, 600);
-    function next(i){
-      if(i >= list.length) return Promise.resolve(false);
-      var w = list[i], key = w.id, src = '';
-      try{ src = workerPhotos(w)[0] || ''; }catch(_){}
-      function cmp(h){ return h && hpHamming(mine, h) <= 5; }
-      if(Object.prototype.hasOwnProperty.call(hpHashCache, key)){
-        if(cmp(hpHashCache[key])) return Promise.resolve(true);
-        return next(i + 1);
-      }
-      if(src.indexOf('data:image') !== 0){ hpHashCache[key] = null; return next(i + 1); }
-      return hpLoadImg(src).then(function(im){
-        var h = hpDHash(im); hpHashCache[key] = h;
-        return cmp(h) ? true : next(i + 1);
-      }, function(){ hpHashCache[key] = null; return next(i + 1); });
-    }
-    return next(0);
-  }).catch(function(){ return false; });
-}
-
-// ---- main checks, used by camera and gallery ----
-function checkPhotoRules(dataUrl, opts){
-  opts = opts || {};
-  var imgRef = null;
-  return hpLoadImg(dataUrl).then(function(img){
-    imgRef = img;
-    var q = hpQuality(img);
-    if(q.mean < 40) return {ok:false, msg:'This photo is too dark.\n\nPlease take or choose a photo in good light.'};
-    if(q.mean > 232) return {ok:false, msg:'This photo is too bright or washed out.\n\nPlease use a photo with normal lighting.'};
-    if(q.sharp < 25) return {ok:false, msg:'This photo is blurry.\n\nPlease use a sharp, clear photo of your face.'};
+    if(hpSharpness(img) < 25) return {ok:false, msg:'This photo is blurry.\n\nPlease use a sharp, clear photo of your face.'};
     return loadFaceModels().then(function(){
       return faceapi.detectAllFaces(img, new faceapi.TinyFaceDetectorOptions({inputSize:416, scoreThreshold:0.5}));
     }).then(function(faces){
-      var W = img.width;
-      var main = faces.filter(function(f){ return f.box.width / W >= 0.06; });
-      if(!main.length) return {ok:false, msg:'No clear human face found in this photo.\n\nPlease use a clear photo of YOUR face (no logos, tools, scenery, cartoons or AI images).'};
-      if(main.length > 1) return {ok:false, msg:'More than one face found.\n\nPlease use a photo with only you in it.'};
-      var f = main[0];
-      if(f.score < 0.6 || f.box.width / W < 0.10) return {ok:false, msg:'Your face is too small or unclear.\n\nMove closer, face the light, and make sure your face is clearly visible.'};
-      return hpIsDuplicate(dataUrl).then(function(dup){
-        if(dup) return {ok:false, msg:'This photo looks the same as one already on Hustlepoint.\n\nPlease use your own photo.'};
-        return {ok:true};
-      });
+      return faces.length ? {ok:true} : {ok:false, msg:'Human face needed.\n\nPlease use a photo that shows your face.'};
     });
   });
 }
 
-// === LIVE CAMERA ONLY (selfie or back camera, no gallery) ===
+function usePhoto(dataUrl){
+  document.getElementById('photoCount').textContent = '⏳ Checking photo... please wait';
+  photoError = '';
+  checkPhotoRules(dataUrl).then(function(r){
+    if(!r.ok){ photoError = r.msg; renderFrames(); return; }
+    photos = [dataUrl];
+    renderFrames();
+  }).catch(function(){
+    photoError = 'Could not check the photo. Try another photo, or check your internet connection.';
+    renderFrames();
+  });
+}
+
+function openGallery(i){
+  activeFrame = i;
+  document.getElementById('galleryInput').click();
+}
+function pickFromGallery(input){
+  var file = input.files && input.files[0];
+  input.value = '';
+  if(file) compressImage(file, usePhoto);
+}
+
+// === LIVE CAMERA (selfie or back camera) ===
 var camStream = null, camFacing = 'user';
 function stopCam(){
   if(camStream){ camStream.getTracks().forEach(function(t){ t.stop(); }); camStream = null; }
@@ -1763,21 +1751,12 @@ function snapPhoto(){
   c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
   var dataUrl = c.toDataURL('image/jpeg', 0.82);
   closeCamera();
-  document.getElementById('photoCount').textContent = '⏳ Checking photo... please wait';
-  checkPhotoRules(dataUrl).then(function(r){
-    if(!r.ok){ alert(r.msg); renderFrames(); return; }
-    photos[activeFrame] = dataUrl;
-    let compact = photos.filter(Boolean);
-    photos = [compact[0] || ''];
-    renderFrames();
-  }).catch(function(){
-    alert('Could not check the photo right now.\n\nPlease check your internet connection and try again.');
-    renderFrames();
-  });
+  usePhoto(dataUrl);
 }
 
 function removePhoto(i){
   photos[i] = '';
+  photoError = '';
   let compact = photos.filter(Boolean);
   photos = [compact[0] || ''];
   renderFrames();
@@ -1817,6 +1796,7 @@ function startEdit(id){
   editingId = id;
   let ph = workerPhotos(w);
   photos = [ph[0] || ''];
+  photoError = ''; photoMenu = false;
 
   document.getElementById('name').value = w.name || '';
   let mp = (myPrivate && myPrivate.worker_id === id) ? myPrivate : {};
@@ -1848,6 +1828,7 @@ function startEdit(id){
 function cancelEdit(){
   editingId = null;
   photos = [''];
+  photoError = ''; photoMenu = false;
   ['name','phone','area','cat','exp','about','rate','profilePin'].forEach(id => {
     let el = document.getElementById(id);
     if(el) el.value = '';
@@ -2370,7 +2351,7 @@ window.addEventListener('appinstalled', function(){ hpBox.style.display = 'none'
         try{
           showView('apply');
           DRAFT_IDS.forEach(function(id){ var el = document.getElementById(id); if(el && landed[id] != null) el.value = landed[id]; });
-          showBanner('Welcome to Chrome! Your details are saved. Set your PIN, then tap the frame to take your photo.');
+          showBanner('Welcome to Chrome! Your details are saved. Set your PIN, then add your photo.');
           setTimeout(function(){ try{ document.getElementById('frames').scrollIntoView({behavior:'smooth', block:'center'}); }catch(_){} }, 900);
         }catch(_){}
       }, 700);
