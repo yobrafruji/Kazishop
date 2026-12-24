@@ -2452,7 +2452,7 @@ body,p,li,td,label,input,select,textarea,.small{font-weight:700}
 </style>
 <style>
 /* floating buttons: dark purple with white words and icons */
-body .fab,body .myfab,body .termsfab{background:#3B0764!important;color:#fff!important;border:3px solid #fff!important}
+body .fab,body .myfab,body .termsfab{background:#3B0764!important;color:#fff!important;border:3px solid #fff!important;box-shadow:0 0 0 2px #BE185D!important}
 body .myfab *,body .termsfab *{color:#fff!important}
 body .myfab .mi{filter:brightness(0) invert(1)}
 </style>
@@ -2499,6 +2499,16 @@ body:has(#profileModal.open) .fab,body:has(#profileModal.open) .myfab,body:has(#
 @media (min-width:900px){
   #profileModal .sheet{max-width:560px!important;margin:16px auto!important;border-radius:22px!important}
 }
+</style>
+<style>
+/* white and pink rings on job buttons, dark blue underline on the list heading */
+#profRow .prof-chip,#profRow .prof-chip.active,#profRow .prof-chip:active{border:3px solid #fff!important;box-shadow:0 0 0 2px #BE185D!important}
+#listHeading::after{width:100%!important;height:6px!important;background:#172554!important}
+</style>
+<style>
+/* black border on the stay safe panel */
+#safePanel{border-color:#000!important}
+#safePanel{background:#FCB377!important;color:#111!important}
 </style>
 </body>
 </html>
