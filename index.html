@@ -385,7 +385,7 @@ body:has(#termsModal.open) .termsfab{display:none}
   <div id="uploadNote" class="upload-note" style="display:none"><button type="button" class="ban-x" aria-label="Close" onclick="hideNote()">&#10005;</button><b>⚠️ Please note</b><br>When someone unlocks your profile and contacts you, your profile will be deleted automatically after 2 hours. If you did not reach an agreement on the call, please consider uploading your details again.</div>
 
   <div id="profSection">
-    <div role="alert" style="background:#FEF3C7;border:3px solid #F59E0B;border-radius:16px;padding:10px 12px;margin:6px 0 4px;color:#78350F"><div style="font-weight:900;font-size:15px">&#9888;&#65039; STAY SAFE</div><div style="font-weight:700;font-size:12.5px;line-height:1.4;margin-top:3px">Never send money before the worker arrives and you have seen the work. Never pay a fee for a job. Meet in a safe, public place and report anyone who asks for money.</div></div>
+    <div id="safePanel" role="alert" style="background:#FEF3C7;border:3px solid #F59E0B;border-radius:16px;padding:10px 12px;margin:6px 0 4px;color:#78350F"><div style="font-weight:900;font-size:15px">&#9888;&#65039; STAY SAFE</div><div style="font-weight:700;font-size:12.5px;line-height:1.4;margin-top:3px">Never send money before the worker arrives and you have seen the work. Never pay a fee for a job. Meet in a safe, public place and report anyone who asks for money.</div></div>
     <div class="prof-row" id="profRow"></div>
   </div>
 
@@ -481,6 +481,7 @@ body:has(#termsModal.open) .termsfab{display:none}
   </div>
 
   <!-- SHARED COMMENTS, KEEP SAFE & FOOTER -->
+  <div class="hp-low">
   <div class="comment-box">
     <h3>💬 Share Your Feedback</h3>
     <input id="cName" placeholder="Your name (optional)">
@@ -498,6 +499,8 @@ body:has(#termsModal.open) .termsfab{display:none}
       Always meet in a safe / public place, tell someone where you are going, and stay guided by Hustlepoint.<br><br>
       Anyone asking for money before arrival, or offering a job for a fee, is breaking Hustlepoint rules &mdash; report them at once. Offenders will be blocked and reported to the law.
     </p>
+  </div>
+
   </div>
 
   <p style="text-align:center" class="small">
@@ -651,24 +654,62 @@ function workerRatingText(w){
 // 50 professions + All
 let profs = [
   ['All','🌍 All'],
-  ['Salonist','💇‍♀️ Salonist'],['House Help','🏠 House Help'],['Driver','🚗 Driver'],
-  ['Mama Fua','🧹 Mama Fua'],['Plumber','🔧 Plumber'],['Electrician','⚡ Electrician'],
-  ['Nanny','👶 Nanny'],['Trainer','💪 Trainer'],
-  ['Painter','🎨 Painter'],['Gardener','🌿 Gardener'],
-  ['Cook','👩‍🍳 Cook'],['Mechanic','🛠️ Mechanic'],
-  ['Carpenter','🪚 Carpenter'],['Mason','🧱 Mason'],['Welder','🔥 Welder'],
-  ['Tailor','✂️ Tailor'],['Barber','💈 Barber'],['Photographer','📷 Photographer'],
-  ['Videographer','🎥 Videographer'],['DJ','🎧 DJ'],['MC','🎤 MC'],
-  ['Tutor','📚 Tutor'],['Babysitter','🍼 Babysitter'],['Elder Care','👵 Elder Care'],
-  ['Pet Sitter','🐶 Pet Sitter'],['Cleaner','✨ Cleaner'],['Laundry','👕 Laundry'],
-  ['Housekeeper','🧽 Housekeeper'],['Security Guard','🛡️ Security Guard'],['Watchman','👀 Watchman'],
-  ['Messenger','📦 Messenger'],['Delivery Rider','🛵 Delivery Rider'],['Mover','🚚 Mover'],
-  ['Handyman','🔨 Handyman'],['Roofer','🏠 Roofer'],['Tiler','🧱 Tiler'],
-  ['Glazier','🪟 Glazier'],['AC Technician','❄️ AC Technician'],['Fridge Repair','🧊 Fridge Repair'],
-  ['Phone Repair','📱 Phone Repair'],['Computer Repair','💻 Computer Repair'],['Graphic Designer','🎨 Graphic Designer'],
-  ['Web Designer','🌐 Web Designer'],['Accountant','🧮 Accountant'],['Makeup Artist','💄 Makeup Artist'],
-  ['Nail Technician','💅 Nail Technician'],['Masseuse','💆 Masseuse'],['Chef','👨‍🍳 Chef'],
-  ['Event Planner','🎉 Event Planner'],['Pest Control','🪲 Pest Control']
+  ['Salonist','💇‍♀️ Salonist'],
+  ['Barber','💈 Barber'],
+  ['House Help','🏠 House Help'],
+  ['Driver','🚗 Driver'],
+  ['Shamba Boy','🌱 Shamba Boy'],
+  ['Watchman','👀 Watchman'],
+  ['Nurse','🩺 Nurse'],
+  ['Chef','👨‍🍳 Chef'],
+  ['Waiter','🍽️ Waiter'],
+  ['Shopkeeper','🏪 Shopkeeper'],
+  ['Teacher','👩‍🏫 Teacher'],
+  ['Doctor','👨‍⚕️ Doctor'],
+  ['Mama Fua','🧹 Mama Fua'],
+  ['Plumber','🔧 Plumber'],
+  ['Electrician','⚡ Electrician'],
+  ['Nanny','👶 Nanny'],
+  ['Trainer','💪 Trainer'],
+  ['Painter','🎨 Painter'],
+  ['Gardener','🌿 Gardener'],
+  ['Cook','👩‍🍳 Cook'],
+  ['Mechanic','🛠️ Mechanic'],
+  ['Carpenter','🪚 Carpenter'],
+  ['Mason','🧱 Mason'],
+  ['Welder','🔥 Welder'],
+  ['Tailor','✂️ Tailor'],
+  ['Photographer','📷 Photographer'],
+  ['Videographer','🎥 Videographer'],
+  ['DJ','🎧 DJ'],
+  ['MC','🎤 MC'],
+  ['Tutor','📚 Tutor'],
+  ['Babysitter','🍼 Babysitter'],
+  ['Elder Care','👵 Elder Care'],
+  ['Pet Sitter','🐶 Pet Sitter'],
+  ['Cleaner','✨ Cleaner'],
+  ['Laundry','👕 Laundry'],
+  ['Housekeeper','🧽 Housekeeper'],
+  ['Security Guard','🛡️ Security Guard'],
+  ['Messenger','📦 Messenger'],
+  ['Delivery Rider','🛵 Delivery Rider'],
+  ['Mover','🚚 Mover'],
+  ['Handyman','🔨 Handyman'],
+  ['Roofer','🏠 Roofer'],
+  ['Tiler','🧱 Tiler'],
+  ['Glazier','🪟 Glazier'],
+  ['AC Technician','❄️ AC Technician'],
+  ['Fridge Repair','🧊 Fridge Repair'],
+  ['Phone Repair','📱 Phone Repair'],
+  ['Computer Repair','💻 Computer Repair'],
+  ['Graphic Designer','🎨 Graphic Designer'],
+  ['Web Designer','🌐 Web Designer'],
+  ['Accountant','🧮 Accountant'],
+  ['Makeup Artist','💄 Makeup Artist'],
+  ['Nail Technician','💅 Nail Technician'],
+  ['Masseuse','💆 Masseuse'],
+  ['Event Planner','🎉 Event Planner'],
+  ['Pest Control','🪲 Pest Control']
 ];
 
 
@@ -1199,7 +1240,7 @@ function openTerms(){
   let sec = (cls,emoji,title,inner) => '<div class="terms-sec '+cls+'"><h3>'+emoji+' '+title+'</h3>'+inner+'</div>';
   let html =
     '<div class="terms-hero"><h2>📜 Terms &amp; Conditions</h2><p>Hustlepoint Kenya &mdash; Fair, Safe &amp; Honest for Everyone</p>' +
-    '<div class="terms-chips"><span>✅ Browse FREE</span><span>🛡️ Safety First</span><span>🚫 No Upfront Payment</span><span>📜 44 Rules</span></div></div>' +
+    '<div class="terms-chips"><span>✅ Browse FREE</span><span>🛡️ Safety First</span><span>🚫 No Upfront Payment</span><span>📜 50 Rules</span></div></div>' +
     '<div class="terms-nav">' +
       '<button type="button" onclick="scrollTermSec(\'t-sec1\')">1 &bull; About</button>' +
       '<button type="button" onclick="scrollTermSec(\'t-sec2\')">2 &bull; Safety</button>' +
@@ -1215,7 +1256,7 @@ function openTerms(){
     '<div id="t-sec4">'+sec('sec-d','🏡','4 — For Employers',s('20','👀','Confirm Before You Pay','Meet the worker, see the work, confirm it is done — then pay what you agreed.')+s('21','🤝','Treat Workers With Respect','Be polite, clear about the job, and pay fairly and on time.')+s('22','📝','Leave Honest Feedback','Leave honest comments and ratings. No insults or false claims.')+s('23','🚫','No Exploitation','Do not ask workers to do unsafe, illegal or unpaid work.')+s('24','📋','Explain The Job Clearly','Explain what you want, where, and when so the worker can quote fairly.')+s('25','💧','Provide What Was Agreed','Provide water, electricity, access, or materials as agreed.')+s('26','⏳','Be Ready On Time','Be available at the agreed time or inform the worker early if cancelling.'))+'</div>' +
     '<div id="t-sec5">'+sec('sec-e','💰','5 — Money, Unlocks & Support',s('27','🔓','Unlock a Contact — Only KSh '+UNLOCK_FEE+'','To view a worker\'s phone number, there is a small contribution of <b>KSh '+UNLOCK_FEE+' per contact</b>.')+s('28','💛','Why KSh '+UNLOCK_FEE+'','Your contribution helps keep the platform running and supports moderation.')+s('29','🧾','Keep Your Payment Proof','Keep your payment confirmation message until the job is finished.')+s('30','🚫','No Other Upfront Charges','Apart from the KSh '+UNLOCK_FEE+' unlock contribution, do not send any other money before the worker arrives.')+s('31','💵','Pay The Worker Directly','After the work is done, pay the worker directly as agreed.'))+'</div>' +
     '<div id="t-sec6">'+sec('sec-f','🔒','6 — Privacy, Photos & Listings',s('32','🔐','Your Contact Is Protected','Your phone number is hidden until unlocked.')+s('33','📸','Photos Belong To You','Only upload photos you have permission to share.')+s('34','✏️','Keep Your Profile Updated','Use your 4-digit Profile PIN to keep your name, profession, area and rate up to date.')+s('35','🔄','One Honest Profile Per Person','Keep only one profile per person. Duplicate profiles may be removed.')+s('36','👁️','What Everyone Can See','Your name, profession, area, experience, rate and photos are visible to browsers.'))+'</div>' +
-    '<div id="t-sec7">'+sec('sec-a','⚖️','7 — Behaviour, Reports & Leaving Hustlepoint',s('37','🚩','Reports Are Taken Seriously','Reported / fake workers can be blocked. False reports are also not allowed.')+s('38','🗣️','No Abuse Or Threats','No insults, threats, harassment, or hateful language.')+s('39','🚫','No Illegal Work','Do not use Hustlepoint for illegal, dangerous, or harmful work.')+s('40','🤝','Resolve Kindly First','Talk calmly first if there is a misunderstanding, or report serious issues.')+s('41','🗑️','Mission Achieved? Delete Your Profile','Go to <b>Looking for Job &rarr; Edit or Delete My Profile</b>, verify with your PIN, tick "I have achieved my mission", and delete it.')+s('42','📴','Deleting Is Permanent','Once deleted, your listing and photos are removed. You can apply again anytime.')+s('43','📜','Updates To Terms','Hustlepoint may update these Terms from time to time.')+s('44','⚖️','Breaking The Rules','Breaking these terms can lead to blocking, removal, and reporting to authorities.'))+'</div>' +
+    '<div id="t-sec7">'+sec('sec-a','⚖️','7 — Behaviour, Reports & Leaving Hustlepoint',s('37','🚩','Reports Are Taken Seriously','Reported / fake workers can be blocked. False reports are also not allowed.')+s('38','🗣️','No Abuse Or Threats','No insults, threats, harassment, or hateful language.')+s('39','🚫','No Illegal Work','Do not use Hustlepoint for illegal, dangerous, or harmful work.')+s('40','🤝','Resolve Kindly First','Talk calmly first if there is a misunderstanding, or report serious issues.')+s('41','🗑️','Mission Achieved? Delete Your Profile','Go to <b>Looking for Job &rarr; Edit or Delete My Profile</b>, verify with your PIN, tick "I have achieved my mission", and delete it.')+s('42','📴','Deleting Is Permanent','Once deleted, your listing and photos are removed. You can apply again anytime.')+s('43','📜','Updates To Terms','Hustlepoint may update these Terms from time to time.')+s('44','⚖️','Breaking The Rules','Breaking these terms can lead to blocking, removal, and reporting to authorities.')+s('45','🔞','Adults Only','You must be 18 years or older to create a profile, unlock a contact or hire through Hustlepoint.')+s('46','💵','Fees Are Non-Refundable','The unlock fee (KSh '+UNLOCK_FEE+') and the Featured profile fee (KSh '+FEATURED_FEE+') are non-refundable, except where the law of Kenya requires a refund.')+s('47','⏳','Unlocked Profiles Are Removed','After your contact is unlocked, your profile is deleted automatically after 2 hours. You may upload your details again.')+s('48','🔒','Your Personal Data','We collect your name, phone number, photo, profession, area, experience and rate to list you and connect you with employers. Payment references are kept to confirm payments. Data is stored with online service providers, which may be outside Kenya, and is seen by our administrators; your phone number is also shown to people who unlock it. Under the Data Protection Act, 2019 you may ask to see, correct or delete your data, or object to its use. You may also complain to the Office of the Data Protection Commissioner.')+s('49','⚠️','Limits Of Our Responsibility','Users deal with each other at their own risk. As far as the law allows, Hustlepoint is not responsible for theft, injury, damage, lost money, poor work, non-payment or disputes between users. This does not remove any right or liability that the law does not allow us to exclude.')+s('50','🇰🇪','Complaints And Law','Send complaints using the report or feedback options on this site, and we will look into them. These Terms are governed by the laws of Kenya.'))+'</div>' +
     '<div class="terms-note">💡 <b>In short:</b> Be honest &bull; Meet safely &bull; Never pay before arrival &bull; Never pay for a job &bull; Report fraud at once.</div>';
 
   document.getElementById('termsBody').innerHTML = html;
@@ -2387,5 +2428,77 @@ window.addEventListener('appinstalled', function(){ hpBox.style.display = 'none'
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show); else show();
 })();
 </script>
+<style>
+/* 15% smaller: everything except the header */
+.float-bar .search,.float-bar .tabs,.wrap,.termsfab,.myfab,.fab,.sheet,.app-sheet,#hpInstall{zoom:.85}
+.float-bar{padding:4px 8px 5px!important}
+#listHeading{top:calc(var(--pinTop,120px) / .85)!important}
+.sheet{min-height:calc(100vh / .85)!important;min-height:calc(100dvh / .85)!important}
+</style>
+<style>
+/* header 10% bigger */
+header>*{zoom:1.1}
+header{padding:11px 13px 13px!important}
+header .brand,header .brand span,header h1,header h1 i{font-weight:900!important;-webkit-text-stroke:.5px currentColor}
+</style>
+<style>
+/* bolder text across the site */
+*,::placeholder{-webkit-text-stroke-width:.3px}
+body,p,li,td,label,input,select,textarea,.small{font-weight:700}
+</style>
+<style>
+/* green job buttons: 10% then a further 8% smaller */
+#profRow{zoom:.828}
+</style>
+<style>
+/* floating buttons: dark purple with white words and icons */
+body .fab,body .myfab,body .termsfab{background:#3B0764!important;color:#fff!important;border:2px solid #7E22CE!important}
+body .myfab *,body .termsfab *{color:#fff!important}
+body .myfab .mi{filter:brightness(0) invert(1)}
+</style>
+<style>
+/* computer screens only; phones keep their layout */
+@media (min-width:900px){
+  .wrap{max-width:1500px!important;padding-left:24px!important;padding-right:24px!important}
+  .float-bar{max-width:1275px!important}
+  .float-bar .search{max-width:760px}
+  #profRow{flex-wrap:wrap;justify-content:center;overflow:visible;white-space:normal}
+  #list{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  #view-apply,#view-unlocked{max-width:760px;margin:0 auto}
+  .hp-low{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch;margin-top:18px}
+  .hp-low>*{margin:0!important}
+}
+@media (min-width:1200px){#list{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+</style>
+<style>
+/* compact, organised individual profile */
+body:has(#profileModal.open) .fab,body:has(#profileModal.open) .myfab,body:has(#profileModal.open) .termsfab{display:none!important}
+@media (max-width:899px){#profileModal{background:#fff}}
+#profileModal .sheet{min-height:0!important;padding-bottom:24px!important}
+#profileModal .pf-pin{position:sticky;top:0;z-index:4;margin-bottom:0}
+#profileModal .pf-pin .gallery-main,#profileModal .pf-pin .gallery-empty{height:calc(55vh / .85)}
+#profileModal .pf-hero{padding:8px 0 0}
+#profileModal .pf-name{font-size:24px;margin:0 0 6px}
+#profileModal .pf-badges{gap:6px}
+#profileModal .pf-badges .badge{font-size:13px;padding:5px 10px}
+#profileModal .pf-grid{gap:8px;margin:8px 0}
+#profileModal .pf-stat,#profileModal .pf-stat:not(.wide){flex-direction:row;align-items:center;gap:8px;padding:8px 10px;border-radius:14px;box-shadow:none}
+#profileModal .pf-ico{width:32px;height:32px;border-radius:10px}
+#profileModal .pf-ico svg{width:18px;height:18px}
+#profileModal .pf-stat .k{font-size:11px}
+#profileModal .pf-stat .v{font-size:15px}
+#profileModal .pf-sec{margin:8px 0}
+#profileModal .pf-sec.pf-pin{margin:-18px -16px 0}
+#profileModal .pf-sec-h{font-size:13px;margin:0 0 5px}
+#profileModal .pf-about{font-size:14px;line-height:1.4;padding:8px 10px;white-space:pre-line}
+#profileModal #profileContent .card{padding:10px 12px;margin:8px 0!important}
+#profileModal #profileContent .card p{margin:4px 0 6px!important}
+#profileModal .keep{margin:8px 0 0;padding:10px 12px}
+#profileModal .keep h3{margin:0 0 4px;font-size:14px}
+#profileModal .keep p{margin:0;font-size:12.5px}
+@media (min-width:900px){
+  #profileModal .sheet{max-width:560px!important;margin:16px auto!important;border-radius:22px!important}
+}
+</style>
 </body>
 </html>
