@@ -773,10 +773,44 @@ function cleanWorker(item){
   };
 }
 
+var lazyPhotos = false, listPage = 1, listKey = '', photosAsked = {};
+const PAGE_SIZE = 8, MOBILE_PICS = 16;
+function isDesk(){ return window.matchMedia('(min-width:900px)').matches; }
+function hydratePhotos(ids){
+  if(!lazyPhotos) return Promise.resolve();
+  let need = ids.filter(id => { let w = getWorkerById(id); return w && !photosAsked[id]; });
+  let waits = ids.map(id => photosAsked[id]).filter(Boolean);
+  if(need.length){
+    let p = sbFetch('workers?select=id,photo,photos&id=in.(' + need.map(encodeURIComponent).join(',') + ')').then(rows => {
+      (rows || []).forEach(r => {
+        let w = getWorkerById(r.id);
+        if(w){ w.photo = r.photo || ''; w.photos = Array.isArray(r.photos) && r.photos.length ? r.photos : (r.photo ? [r.photo] : []); }
+      });
+    }).catch(() => { need.forEach(id => delete photosAsked[id]); });
+    need.forEach(id => photosAsked[id] = p);
+    waits.push(p);
+  }
+  return Promise.all(waits);
+}
+function goPage(n){
+  listPage = n;
+  renderList();
+  document.getElementById('listHeading').scrollIntoView({block:'start'});
+}
+
 async function loadRemote(){
+  photosAsked = {};
   try{
     try{ await rpc('purge_unlocked'); }catch(e){}
-    let w = await sbFetch('workers?select=*&order=created_at.desc&limit=1000');
+    let w = null;
+    lazyPhotos = false;
+    {
+      try{
+        w = await sbFetch('workers?select=id,name,prof,area,exp,price,about,rating,verified,reviews,unlocked_at,created_at&order=created_at.desc&limit=1000');
+        lazyPhotos = true;
+      }catch(e){ w = null; }
+    }
+    if(!w) w = await sbFetch('workers?select=*&order=created_at.desc&limit=1000');
     workers = (w || []).map(cleanWorker);
     let c = await sbFetch('comments?select=id,data,created_at&order=created_at.desc&limit=200');
     comments = (c || []).map(r => ({id:r.id, name:(r.data||{}).name||'Guest', text:(r.data||{}).text||'', time:(r.data||{}).time||''}));
@@ -784,6 +818,7 @@ async function loadRemote(){
     alert('Could not load data from the server. Check your internet and refresh.');
   }
   workersLoading = false;
+  hydratePhotos(unlocked).then(renderUnlocked);
   populateDatalist();
   renderList();
   renderComments();
@@ -899,11 +934,29 @@ function renderList(){
   document.getElementById('listHeading').textContent =
     (currentCat === 'All' ? 'Available Job Seekers' : currentCat) + ' (' + list.length + ')';
 
-  document.getElementById('list').innerHTML = list.map(w => {
-    let ph = workerPhotos(w);
+  // computer screens show 8 per page; pictures only on page 1
+  let desk = isDesk(), pages = desk ? Math.max(1, Math.ceil(list.length / PAGE_SIZE)) : 1;
+  let key = currentCat + '|' + q;
+  if(key !== listKey){ listKey = key; listPage = 1; }
+  listPage = Math.min(listPage, pages);
+  let shown = desk ? list.slice((listPage - 1) * PAGE_SIZE, listPage * PAGE_SIZE) : list;
+  // phones: real photos for the first 16 only; computers: page 1 only
+  let noPic = i => desk ? listPage > 1 : i >= MOBILE_PICS;
+  if(lazyPhotos){
+    let ids = shown.filter((w, i) => !noPic(i)).map(w => w.id), todo = ids.filter(id => !photosAsked[id]);
+    if(todo.length) hydratePhotos(ids).then(renderList);
+  }
+  let pager = pages > 1 ? '<div class="hp-pager">' +
+    (listPage > 1 ? '<button type="button" class="btn btn-green" onclick="goPage(listPage-1)">← previous page</button>' : '') +
+    '<span>Page ' + listPage + ' of ' + pages + '</span>' +
+    (listPage < pages ? '<button type="button" class="btn btn-green" onclick="goPage(listPage+1)">next page →</button>' : '') +
+    '</div>' : '';
+
+  document.getElementById('list').innerHTML = shown.map((w, i) => {
+    let ph = noPic(i) ? [] : workerPhotos(w);
     let badges = (isFeatured(w) ? '<span class="wbadge feat">⭐ FEATURED</span>' : '') + (w.verified ? '<span class="wbadge">✅</span>' : '') + (w.unlockedAt && !unlocked.includes(w.id) ? '<span class="wbadge">🔒</span>' : '');
     return '<div class="card worker-card'+(isFeatured(w) ? ' is-feat' : '')+'" tabindex="0" onclick="openProfile(\''+w.id+'\')" onkeydown="if(event.key===\'Enter\')openProfile(\''+w.id+'\')">' +
-      '<div class="worker-left">' +
+      '<div class="worker-left'+(noPic(i) ? ' hp-green' : '')+'">' +
         (ph[0] ? '<img src="'+ph[0]+'" alt="'+esc(w.name)+'">' : '<span class="big-initial">'+esc((w.name || '?')[0])+'</span>') +
         (badges ? '<div class="wbadges">'+badges+'</div>' : '') +
         '<span class="wdetails" role="button">Details</span>' +
@@ -917,6 +970,7 @@ function renderList(){
       '</div>' +
     '</div>';
   }).join('') || '<div class="card">No job seeker found. Try clearing your search or choosing "All".</div>';
+  if(pager) document.getElementById('list').insertAdjacentHTML('beforeend', pager);
 }
 
 function renderComments(){
@@ -1256,7 +1310,7 @@ function openTerms(){
     '<div id="t-sec4">'+sec('sec-d','🏡','4 — For Employers',s('20','👀','Confirm Before You Pay','Meet the worker, see the work, confirm it is done — then pay what you agreed.')+s('21','🤝','Treat Workers With Respect','Be polite, clear about the job, and pay fairly and on time.')+s('22','📝','Leave Honest Feedback','Leave honest comments and ratings. No insults or false claims.')+s('23','🚫','No Exploitation','Do not ask workers to do unsafe, illegal or unpaid work.')+s('24','📋','Explain The Job Clearly','Explain what you want, where, and when so the worker can quote fairly.')+s('25','💧','Provide What Was Agreed','Provide water, electricity, access, or materials as agreed.')+s('26','⏳','Be Ready On Time','Be available at the agreed time or inform the worker early if cancelling.'))+'</div>' +
     '<div id="t-sec5">'+sec('sec-e','💰','5 — Money, Unlocks & Support',s('27','🔓','Unlock a Contact — Only KSh '+UNLOCK_FEE+'','To view a worker\'s phone number, there is a small contribution of <b>KSh '+UNLOCK_FEE+' per contact</b>.')+s('28','💛','Why KSh '+UNLOCK_FEE+'','Your contribution helps keep the platform running and supports moderation.')+s('29','🧾','Keep Your Payment Proof','Keep your payment confirmation message until the job is finished.')+s('30','🚫','No Other Upfront Charges','Apart from the KSh '+UNLOCK_FEE+' unlock contribution, do not send any other money before the worker arrives.')+s('31','💵','Pay The Worker Directly','After the work is done, pay the worker directly as agreed.'))+'</div>' +
     '<div id="t-sec6">'+sec('sec-f','🔒','6 — Privacy, Photos & Listings',s('32','🔐','Your Contact Is Protected','Your phone number is hidden until unlocked.')+s('33','📸','Photos Belong To You','Only upload photos you have permission to share.')+s('34','✏️','Keep Your Profile Updated','Use your 4-digit Profile PIN to keep your name, profession, area and rate up to date.')+s('35','🔄','One Honest Profile Per Person','Keep only one profile per person. Duplicate profiles may be removed.')+s('36','👁️','What Everyone Can See','Your name, profession, area, experience, rate and photos are visible to browsers.'))+'</div>' +
-    '<div id="t-sec7">'+sec('sec-a','⚖️','7 — Behaviour, Reports & Leaving Hustlepoint',s('37','🚩','Reports Are Taken Seriously','Reported / fake workers can be blocked. False reports are also not allowed.')+s('38','🗣️','No Abuse Or Threats','No insults, threats, harassment, or hateful language.')+s('39','🚫','No Illegal Work','Do not use Hustlepoint for illegal, dangerous, or harmful work.')+s('40','🤝','Resolve Kindly First','Talk calmly first if there is a misunderstanding, or report serious issues.')+s('41','🗑️','Mission Achieved? Delete Your Profile','Go to <b>Looking for Job &rarr; Edit or Delete My Profile</b>, verify with your PIN, tick "I have achieved my mission", and delete it.')+s('42','📴','Deleting Is Permanent','Once deleted, your listing and photos are removed. You can apply again anytime.')+s('43','📜','Updates To Terms','Hustlepoint may update these Terms from time to time.')+s('44','⚖️','Breaking The Rules','Breaking these terms can lead to blocking, removal, and reporting to authorities.')+s('45','🔞','Adults Only','You must be 18 years or older to create a profile, unlock a contact or hire through Hustlepoint.')+s('46','💵','Fees Are Non-Refundable','The unlock fee (KSh '+UNLOCK_FEE+') and the Featured profile fee (KSh '+FEATURED_FEE+') are non-refundable, except where the law of Kenya requires a refund.')+s('47','⏳','Unlocked Profiles Are Removed','After your contact is unlocked, your profile is deleted automatically after 2 hours. You may upload your details again.')+s('48','🔒','Your Personal Data','We use your details to list you and process payments. Your listing is public; your number shows after unlocking. You may ask to see, correct or delete your data, or complain to the Data Commissioner (ODPC).')+s('49','⚠️','Limits Of Our Responsibility','Users deal at their own risk. As far as the law allows, we are not liable for loss, theft, injury, damage or disputes.')+s('50','🇰🇪','Complaints And Law','Report problems on this site. Kenyan law applies.'))+'</div>' +
+    '<div id="t-sec7">'+sec('sec-a','⚖️','7 — Behaviour, Reports & Leaving Hustlepoint',s('37','🚩','Reports Are Taken Seriously','Reported / fake workers can be blocked. False reports are also not allowed.')+s('38','🗣️','No Abuse Or Threats','No insults, threats, harassment, or hateful language.')+s('39','🚫','No Illegal Work','Do not use Hustlepoint for illegal, dangerous, or harmful work.')+s('40','🤝','Resolve Kindly First','Talk calmly first if there is a misunderstanding, or report serious issues.')+s('41','🗑️','Mission Achieved? Delete Your Profile','Go to <b>Looking for Job &rarr; Edit or Delete My Profile</b>, verify with your PIN, tick "I have achieved my mission", and delete it.')+s('42','📴','Deleting Is Permanent','Once deleted, your listing and photos are removed. You can apply again anytime.')+s('43','📜','Updates To Terms','Hustlepoint may update these Terms from time to time.')+s('44','⚖️','Breaking The Rules','Breaking these terms can lead to blocking, removal, and reporting to authorities.')+s('45','🔞','Adults Only','You must be 18 years or older to create a profile, unlock a contact or hire through Hustlepoint.')+s('46','💵','Fees Are Non-Refundable','The KSh '+UNLOCK_FEE+' contact unlock fee and the KSh '+FEATURED_FEE+' Featured profile fee are non-refundable.')+s('47','⏳','Unlocked Profiles Are Removed','After your contact is unlocked, your profile is deleted automatically after 2 hours. You may upload your details again.')+s('48','🔒','Your Personal Data','Users submit their data here to introduce themselves to employers and to connect with them by phone. Users bear the risk of sharing their data.')+s('49','⚠️','Limits Of Our Responsibility','Users deal at their own risk. As far as the law allows, we are not liable for loss, theft, injury, damage or disputes.')+s('50','🇰🇪','Complaints And Law','Report any user who misuses this platform. Kenyan law applies.'))+'</div>' +
     '<div class="terms-note">💡 <b>In short:</b> Be honest &bull; Meet safely &bull; Never pay before arrival &bull; Never pay for a job &bull; Report fraud at once.</div>';
 
   document.getElementById('termsBody').innerHTML = html;
@@ -2371,8 +2425,9 @@ window.addEventListener('appinstalled', function(){ hpBox.style.display = 'none'
     if(!window.HP_ANDROID){ hpCopyLink(); return; }
     var scheme = (location.protocol || 'https:').replace(':','');
     var base = location.origin + location.pathname + location.search;
-    var dr = hpDraft();
-    var target = base + (dr ? '#hpd=' + dr : '');
+    var atUpload = currentViewName() === 'apply';
+    var dr = atUpload ? hpDraft() : '';
+    var target = base + (dr ? '#hpd=' + dr : (atUpload ? '#apply' : ''));
     var rest = target.replace(/^https?:\/\//,'');
     location.href = 'intent://' + rest + '#Intent;scheme=' + scheme + ';package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(base) + ';end';
   };
@@ -2512,6 +2567,34 @@ body:has(#profileModal.open) .fab,body:has(#profileModal.open) .myfab,body:has(#
 </style>
 <style>
 #list .worker-card .worker-right{background:#FCB377!important}
+</style>
+<script>
+// fetch a skipped photo only when that profile is actually opened or edited
+['openProfile','startEdit'].forEach(function(name){
+  var orig = window[name];
+  window[name] = function(id){
+    var args = arguments;
+    if(lazyPhotos && !photosAsked[id]) hydratePhotos([id]).then(function(){ orig.apply(window, args); });
+    else orig.apply(window, args);
+  };
+});
+</script>
+<style>
+/* profile details 30% bigger */
+#profileModal .pf-name{font-size:31px}
+#profileModal .pf-badges .badge{font-size:17px}
+#profileModal .pf-stat .k{font-size:14px}
+#profileModal .pf-stat .v{font-size:20px}
+#profileModal .pf-sec-h{font-size:17px}
+#profileModal .pf-about{font-size:18px}
+#profileModal .keep h3{font-size:18px}
+#profileModal .keep p{font-size:16px}
+/* computer pages */
+#list .worker-left.hp-green{background:#1B4332!important;display:flex;align-items:center;justify-content:center}
+#list .worker-left.hp-green .big-initial{text-transform:uppercase;color:#fff!important;background:transparent!important;font-size:84px;font-weight:900}
+.hp-pager{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:16px;padding:8px}
+.hp-pager .btn{width:auto;margin:0}
+@media (min-width:900px){#list{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 </style>
 </body>
 </html>
