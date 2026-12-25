@@ -359,6 +359,12 @@ body:has(#termsModal.open) .termsfab{display:none}
 .psBtn.alt{background:linear-gradient(135deg,#4A0E0E,#BE185D)}
 .psNote{font-size:12.5px;line-height:1.4;color:#6B7280;font-weight:700;text-align:center;margin:4px 0 10px}
 .psCancel{display:block;width:100%;border:2px solid #E5E7EB;background:#fff;border-radius:14px;padding:11px;font-size:15px;font-weight:900;color:#374151;cursor:pointer}
+.ow-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.ow-cell{display:flex;flex-direction:column;gap:6px;min-width:0;overflow-wrap:anywhere}
+.ow-cell .card{margin:0;flex:1;padding:10px}
+.ow-acts{display:flex;flex-direction:column;gap:6px}
+.ow-acts .btn{padding:9px 6px;font-size:13px}
+.ow-ok{background:#ECFDF5;border:2px solid #059669;color:#065F46;border-radius:14px;padding:10px;font-weight:800;text-align:center;display:flex;flex-direction:column;gap:8px}
 </style>
 </head>
 <body>
@@ -812,6 +818,11 @@ async function loadRemote(){
     }
     if(!w) w = await sbFetch('workers?select=*&order=created_at.desc&limit=1000');
     workers = (w || []).map(cleanWorker);
+    try{
+      let f = await sbFetch('workers?select=id&featured=is.true');
+      let ids = (f || []).map(r => r.id);
+      workers.forEach(x => { x.featured = ids.indexOf(x.id) >= 0; });
+    }catch(_){}
     let c = await sbFetch('comments?select=id,data,created_at&order=created_at.desc&limit=200');
     comments = (c || []).map(r => ({id:r.id, name:(r.data||{}).name||'Guest', text:(r.data||{}).text||'', time:(r.data||{}).time||''}));
   }catch(e){
@@ -843,12 +854,34 @@ function isDemo(w){
 // It only goes live (top of list + badge) once the owner verifies it after checking payment.
 function featRequested(w){ return !!w && /^wf_/.test(w.id || ''); }
 function featCode(w){ let m = /^wf_([A-Za-z0-9]{8,12})_/.exec((w && w.id) || ''); return m ? m[1] : ''; }
-function isFeatured(w){ return featRequested(w) && !!w.verified; }
+function isFeatured(w){ return !!w && (!!w.featured || (featRequested(w) && !!w.verified)); }
 function makeFeaturedId(code){
   return 'wf_' + code + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2,6);
 }
 
+const DUP_MSG = 'Duplicate profiles not allowed. Submit a different profile.';
+function dupKey(ph, area, prof){
+  let c = function(t){ return String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ''); };
+  return String(ph).replace(/\D/g, '').slice(-9) + '|' + c(area) + '|' + c(prof);
+}
+function dupList(){ try{ return JSON.parse(localStorage.getItem('hp_submitted') || '[]'); }catch(_){ return []; } }
+function formKey(){
+  let v = function(id){ return document.getElementById(id).value.trim(); };
+  return dupKey(v('phone'), v('area'), v('cat'));
+}
+// Blocks only while the earlier profile is still on the site.
+function isDuplicate(){
+  let k = formKey();
+  return dupList().some(function(r){ return r.k === k && r.id !== editingId && workers.some(function(w){ return w.id === r.id; }); });
+}
+function rememberProfile(id){
+  let l = dupList().filter(function(r){ return r.id !== id; });
+  l.push({id:id, k:formKey()});
+  try{ localStorage.setItem('hp_submitted', JSON.stringify(l)); }catch(_){}
+}
+
 async function submitFeatured(){
+  if(!editingId && isDuplicate()){ alert(DUP_MSG); return; }
   if(editingId){ alert('Featured can only be chosen when you first upload your profile.'); return; }
   if(!paidFeaturedRef){
     let ph = ((document.getElementById('phone') || {}).value || '').trim();
@@ -1486,7 +1519,8 @@ function renderOwnerDashboard(){
       'Comments: <b>'+(ownerData.comments||[]).length+'</b> | Reports: <b>'+(ownerData.reports||[]).length+'</b> | Blocked: <b>'+(ownerData.blocked||[]).length+'</b><br>' +
       'Your visits (this phone): <b>'+visitors+'</b>' +
     '</div>' +
-    '<button class="btn btn-grey" onclick="viewWorkers()">All Workers &amp; Verify / Block</button>' +
+    '<button class="btn btn-grey" onclick="viewWorkers()">Total Workers</button>' +
+    '<button class="btn btn-grey" style="margin-top:8px" onclick="viewDuplicates()">Duplicate Profiles ('+duplicateGroups().length+')</button>' +
     '<button class="btn btn-grey" style="margin-top:8px" onclick="viewNewApps()">Unverified / New Applications</button>' +
     '<button class="btn btn-grey" style="margin-top:8px" onclick="viewComments()">View Comments</button>' +
     '<button class="btn btn-grey" style="margin-top:8px" onclick="viewReports()">Reported / Fake</button>' +
@@ -1554,17 +1588,91 @@ function viewWorkers(){
   let ow = ownerData.workers || [];
   document.getElementById('dashContent').innerHTML =
     topBackBtn() +
-    '<h3>All Workers ('+ow.length+')</h3>' +
-    (ow.length ? ow.map(w =>
-      '<div class="card">'+ownerThumb(w)+'<b>'+esc(w.name)+'</b> '+(w.verified ? '✅' : '')+'<br>' +
-      '<span class="small">'+esc(w.prof)+' &bull; '+esc(w.area)+' &bull; '+esc(formatDisplayPhone(w.phone))+'</span>' +
-      (featRequested(w) ? '<br><span class="badge feat">⭐ FEATURED REQUEST &bull; KSh '+FEATURED_FEE+' &bull; M-Pesa receipt: '+esc(featCode(w))+'</span>' : '') +
-      '<div class="row-2" style="margin-top:8px">' +
-        (!w.verified ? '<button class="btn btn-green" onclick="approveWorker(\''+w.id+'\')">Verify</button>' : '<button class="btn btn-grey" disabled>Verified</button>') +
-        '<button class="btn btn-red" onclick="blockWorker(\''+w.id+'\')">Block / Remove</button>' +
-      '</div></div>'
-    ).join('') : '<p class="small">No workers listed.</p>') +
+    '<h3>Total Workers ('+ow.length+')</h3>' +
+    (ow.length ? '<div class="ow-grid">' + ow.map(ownerCell).join('') + '</div>' : '<p class="small">No workers listed.</p>') +
     backDashBtn();
+}
+function ownerCell(w){
+  let live = workers.find(x => x.id === w.id);
+  return '<div class="ow-cell" data-id="'+esc(w.id)+'"><div class="card">'+ownerThumb(w)+'<b>'+esc(w.name)+'</b><br>' +
+    '<span class="small">'+esc(w.prof)+'<br>'+esc(w.area)+'<br>'+esc(formatDisplayPhone(w.phone))+'</span>' +
+    (featRequested(w) ? '<br><span class="small">M-Pesa receipt: '+esc(featCode(w))+'</span>' : '') + '</div>' +
+    '<div class="ow-acts">' + ownerButtons(w.id, live && isFeatured(live)) + '</div></div>';
+}
+// Same phone number, location and career.
+function duplicateGroups(){
+  let g = {};
+  (ownerData.workers || []).forEach(function(w){
+    if(!w.phone) return;
+    let k = dupKey(w.phone, w.area, w.prof);
+    (g[k] = g[k] || []).push(w);
+  });
+  return Object.values(g).filter(a => a.length > 1);
+}
+function viewDuplicates(){
+  let g = duplicateGroups();
+  document.getElementById('dashContent').innerHTML =
+    topBackBtn() +
+    '<h3>Duplicate Profiles ('+g.length+' sets)</h3>' +
+    (g.length ? g.map(a => '<h4>'+esc(a[0].name)+' &bull; '+a.length+' copies</h4><div class="ow-grid">'+a.map(ownerCell).join('')+'</div>').join('')
+              : '<p class="small">No duplicate profiles found.</p>') +
+    backDashBtn();
+}
+function ownerButtons(id, featured){
+  let btn = function(act, cls, label, off){ return '<button type="button" class="btn '+cls+'" data-act="'+act+'"'+(off ? ' disabled' : '')+' onclick="ownerClick(this)">'+label+'</button>'; };
+  return btn('call','btn-green','Call') + btn('delete','btn-grey','Delete profile') +
+    btn('block','btn-red','Delete &amp; block') + btn('feature','btn-feat', featured ? 'Featured ✓' : 'Mark featured', featured);
+}
+function ownerClick(el){
+  let cell = el.closest('.ow-cell'), box = cell.querySelector('.ow-acts');
+  let id = cell.dataset.id, act = el.dataset.act;
+  let w = (ownerData.workers || []).find(x => x.id === id);
+  if(!w) return;
+  let old = el.innerHTML;
+  box.querySelectorAll('button').forEach(b => { b.dataset.was = b.disabled ? '1' : ''; b.disabled = true; });
+  el.classList.add('btn-loading');
+  el.innerHTML = '<span class="ks-spin"></span>';
+  let restore = function(){
+    el.classList.remove('btn-loading'); el.innerHTML = old;
+    box.querySelectorAll('button').forEach(b => { b.disabled = !!b.dataset.was; });
+  };
+  setTimeout(function(){
+    if(act === 'call'){
+      restore();
+      location.href = 'tel:' + String(w.phone || '').replace(/[^\d+]/g, '');
+      return;
+    }
+    let done = {delete:'Profile deleted', block:'Deleted and blocked', feature:'Marked featured'}[act];
+    restore();
+    let kept = document.createElement('div');
+    while(box.firstChild) kept.appendChild(box.firstChild);
+    box.innerHTML = '<div class="ow-ok" role="status">✅ '+done+'<button type="button" class="btn btn-yellow">Undo</button></div>';
+    // Saved only after 6 seconds, so Undo cancels it completely.
+    let timer = setTimeout(async function(){
+      box.innerHTML = '<div class="ow-ok">Saving…</div>';
+      let ok = false;
+      if(act === 'block') ok = await ownerAct('block', id);
+      else{
+        try{
+          await rpc('owner_manage', {p_pin: ownerPin, p_action: act, p_id: id});
+          ownerData = await rpc('owner_data', {p_pin: ownerPin});
+          await loadRemote();
+          ok = true;
+        }catch(e){ alert('Not saved. Check your internet and that owner-actions.sql has been run.'); }
+      }
+      box.innerHTML = '';
+      while(kept.firstChild) box.appendChild(kept.firstChild);
+      if(!ok) return;
+      if(act === 'feature') box.innerHTML = ownerButtons(id, true);
+      else cell.remove();
+      renderList();
+    }, 6000);
+    box.querySelector('button').onclick = function(){
+      clearTimeout(timer);
+      box.innerHTML = '';
+      while(kept.firstChild) box.appendChild(kept.firstChild);
+    };
+  }, 700);
 }
 
 function viewComments(){
@@ -2017,6 +2125,8 @@ async function submitApp(){
   if(!/^\d{4}$/.test(pin)){ alert('Please set a 4-digit Profile PIN (numbers only, e.g. 1234) so you can edit or delete your profile later.'); return; }
   if(!document.getElementById('applyAgreeChk').checked){ alert('Please agree to the Hustlepoint Terms & Conditions.'); return; }
 
+  if(isDuplicate()){ alert(DUP_MSG); return; }
+
   termsAgreed = true;
   setSubmitLoading(true);
   let formattedPrice = 'KSh ' + Number(rateNum).toLocaleString() + rateUnit;
@@ -2053,6 +2163,7 @@ async function submitApp(){
     }
   }catch(e){ setSubmitLoading(false); alert(friendlyErr(e)); return; }
   setSubmitLoading(false);
+  rememberProfile(newW.id);
 
   saveAll();
   let msg = existing ? '✅ Profile updated! Your changes are now live.' : '✅ Application received! Your profile is now live on Hustlepoint.';
