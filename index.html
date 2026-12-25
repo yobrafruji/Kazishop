@@ -365,6 +365,17 @@ body:has(#termsModal.open) .termsfab{display:none}
 .ow-acts{display:flex;flex-direction:column;gap:6px}
 .ow-acts .btn{padding:9px 6px;font-size:13px}
 .ow-ok{background:#ECFDF5;border:2px solid #059669;color:#065F46;border-radius:14px;padding:10px;font-weight:800;text-align:center;display:flex;flex-direction:column;gap:8px}
+.fstar{color:#AD1457}
+.btn-feat .fstar,.btn-loading .fstar,.feat-head .fstar,.btn-grey .fstar{display:inline-block;background:#fff;border-radius:50%;width:1.3em;height:1.3em;line-height:1.3em;text-align:center}
+#featBtn{position:relative;overflow:visible;margin-top:52px!important;margin-bottom:48px;padding-left:136px}
+#featBtn .fstar{position:absolute;left:-6px;top:50%;transform:translateY(-50%);width:136px;height:136px;line-height:126px;font-size:100px;border:3px solid #AD1457;box-sizing:border-box;box-shadow:0 4px 12px rgba(0,0,0,.25);margin:0}
+.wbadge.feat{position:relative;margin-left:22px;padding-left:14px;font-size:11px;align-self:center}
+.wbadge.feat .fstar{position:absolute;left:-22px;top:50%;transform:translateY(-50%);width:32px;height:32px;line-height:28px;font-size:22px;background:#fff;border:2px solid #AD1457;border-radius:50%;box-sizing:border-box;text-align:center}
+.wbadges{left:6px;right:6px;justify-content:flex-end;align-items:center}
+.wbadges .wbadge.feat{margin-right:auto}
+.wbadges{top:6px;bottom:6px;pointer-events:none}
+.wbadges .wbadge{align-self:flex-start}
+.wbadges .wbadge.feat{align-self:center;top:18px}
 </style>
 </head>
 <body>
@@ -466,10 +477,10 @@ body:has(#termsModal.open) .termsfab{display:none}
       <button class="btn btn-green" id="submitBtn" onclick="submitApp()">Upload for free</button>
 
       <div id="featPanel">
-        <button class="btn btn-feat" id="featBtn" onclick="submitFeatured()" style="margin-top:10px">⭐ Upload as Featured &mdash; KSh <span class="featFeeTxt"></span></button>
+        <button class="btn btn-feat" id="featBtn" onclick="submitFeatured()" style="margin-top:10px"><span class="fstar">★</span> Upload as Featured &mdash; KSh <span class="featFeeTxt"></span></button>
         <div class="feat-panel">
-          <div class="feat-head">⭐ FEATURED <span class="feat-price">KSh <span class="featFeeTxt"></span></span></div>
-          <p class="feat-lead">Get seen first: your profile goes to the <b>top of the list</b> with a gold <b>⭐ FEATURED</b> badge, so more employers notice, choose and contact you much faster.</p>
+          <div class="feat-head"><span class="fstar">★</span> FEATURED <span class="feat-price">KSh <span class="featFeeTxt"></span></span></div>
+          <p class="feat-lead">Get seen first: your profile goes to the <b>top of the list</b> with a gold <b><span class="fstar">★</span> FEATURED</b> badge, so more employers notice, choose and contact you much faster.</p>
         </div>
       </div>
       <button class="btn btn-grey" id="cancelEditBtn" style="display:none;margin-top:8px" onclick="cancelEdit()">Cancel Editing</button>
@@ -652,9 +663,9 @@ function workerPhotos(w){
 function workerRatingText(w){
   if(w.reviews && w.reviews.length){
     let avg = w.reviews.reduce((sum,r)=>sum + Number(r.stars || 0), 0) / w.reviews.length;
-    return '⭐ ' + avg.toFixed(1) + ' (' + w.reviews.length + ')';
+    return '<span class="fstar">★</span> ' + avg.toFixed(1) + ' (' + w.reviews.length + ')';
   }
-  return w.rating === 'New' ? '🆕 New' : ('⭐ ' + (w.rating || 'New'));
+  return w.rating === 'New' ? '🆕 New' : ('<span class="fstar">★</span> ' + (w.rating || 'New'));
 }
 
 // 50 professions + All
@@ -987,7 +998,7 @@ function renderList(){
 
   document.getElementById('list').innerHTML = shown.map((w, i) => {
     let ph = noPic(i) ? [] : workerPhotos(w);
-    let badges = (isFeatured(w) ? '<span class="wbadge feat">⭐ FEATURED</span>' : '') + (w.verified ? '<span class="wbadge">✅</span>' : '') + (w.unlockedAt && !unlocked.includes(w.id) ? '<span class="wbadge">🔒</span>' : '');
+    let badges = (isFeatured(w) ? '<span class="wbadge feat"><span class="fstar">★</span> FEATURED</span>' : '') + (w.verified ? '<span class="wbadge">✅</span>' : '') + (w.unlockedAt && !unlocked.includes(w.id) ? '<span class="wbadge">🔒</span>' : '');
     return '<div class="card worker-card'+(isFeatured(w) ? ' is-feat' : '')+'" tabindex="0" onclick="openProfile(\''+w.id+'\')" onkeydown="if(event.key===\'Enter\')openProfile(\''+w.id+'\')">' +
       '<div class="worker-left'+(noPic(i) ? ' hp-green' : '')+'">' +
         (ph[0] ? '<img src="'+ph[0]+'" alt="'+esc(w.name)+'">' : '<span class="big-initial">'+esc((w.name || '?')[0])+'</span>') +
@@ -1163,8 +1174,8 @@ function openProfile(id){
         '<h2 class="pf-name">'+esc(w.name)+'</h2>' +
         '<div class="pf-badges"><span class="badge green">'+esc(w.prof)+'</span>' +
         (demo ? '<span class="badge demo" title="Demo profile">D</span>' : '') +
-        (isFeatured(w) ? '<span class="badge feat">⭐ Featured</span>' : '') +
-        (featRequested(w) && !w.verified && myId && myId === w.id ? '<span class="badge yellow">⭐ Featured &mdash; pending payment check</span>' : '') +
+        (isFeatured(w) ? '<span class="badge feat"><span class="fstar">★</span> Featured</span>' : '') +
+        (featRequested(w) && !w.verified && myId && myId === w.id ? '<span class="badge yellow"><span class="fstar">★</span> Featured &mdash; pending payment check</span>' : '') +
         (w.verified ? '<span class="badge blue">✅ Verified</span>' : '') +
         '<span class="badge rate-chip"><span class="pf-star">'+pfIcon('star')+'</span>'+esc(workerRatingText(w).replace(/^\S+\s/, ''))+'</span></div>' +
       '</div>' +
@@ -1191,8 +1202,23 @@ function openProfile(id){
 // Must return a Promise that resolves to {ref: '<M-Pesa receipt number>'} once the employer has
 // paid on their phone, or null if they cancelled / it failed. The receipt number is then passed
 // to the server exactly like the old confirmation code was (get_phone p_code / featured id).
+const PAY_URL = ''; // paste your payment Worker address here, with no / at the end
 async function requestPayment(kind, amount, ctx){
-  alert('Payments are not connected yet.');
+  if(!PAY_URL){ alert('Payments are not connected yet.'); return null; }
+  let phone = (ctx && ctx.phone) || prompt('Enter your M-Pesa phone number');
+  if(!phone) return null;
+  let res = await fetch(PAY_URL + '/pay', {method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({kind: kind, phone: phone, workerId: (ctx && ctx.workerId) || ''})});
+  let d = await res.json();
+  if(!d.id) throw new Error('STK push failed');
+  alert('Check your phone and enter your M-Pesa PIN to pay KSh ' + amount + ', then tap OK.');
+  for(let i = 0; i < 20; i++){
+    await new Promise(r => setTimeout(r, 3000));
+    let p = await (await fetch(PAY_URL + '/status?id=' + encodeURIComponent(d.id))).json();
+    if(p.status === 'paid') return {ref: p.receipt};
+    if(p.status === 'failed') break;
+  }
+  alert('Payment was not confirmed. If money left your M-Pesa, contact us with the receipt.');
   return null;
 }
 
@@ -1461,7 +1487,7 @@ function logPhone(r){
 }
 function logCard(r){
   let ph = logPhone(r);
-  return '<div class="card"><b>'+esc(r.name || 'Worker')+'</b>' + (r.featured ? ' <span class="badge feat">&#11088; FEATURED</span>' : '') + '<br>' +
+  return '<div class="card"><b>'+esc(r.name || 'Worker')+'</b>' + (r.featured ? ' <span class="badge feat"><span class="fstar">★</span> FEATURED</span>' : '') + '<br>' +
     '<span class="small">'+esc(r.prof || '')+' &bull; '+esc(r.area || '') + (ph ? ' &bull; '+esc(ph) : '') + '</span><br>' +
     '<span class="small">'+timeOf(r.created_at) + (r.amount ? ' &bull; KSh '+r.amount : '') + '</span></div>';
 }
@@ -1485,12 +1511,12 @@ function viewFeaturedUploads(){
   let live = (ownerData.workers || []).filter(function(w){ return featRequested(w); });
   document.getElementById('dashContent').innerHTML =
     topBackBtn() +
-    '<h3>&#11088; Featured Uploads &bull; Today ('+t.featured.length+')</h3>' +
+    '<h3><span class="fstar">★</span> Featured Uploads &bull; Today ('+t.featured.length+')</h3>' +
     '<div class="card">Today: <b>'+t.featured.length+'</b> featured uploads &bull; <b>KSh '+t.featured_revenue+'</b></div>' + todayNote() +
     (t.featured.length ? t.featured.map(logCard).join('') : '<p class="small">No featured uploads yet today.</p>') +
     '<h3 style="margin-top:16px">All featured profiles on the site ('+live.length+')</h3>' +
     (live.length ? live.map(function(w){
-      return '<div class="card"><b>'+esc(w.name)+'</b> '+(w.verified ? '<span class="badge feat">&#11088; LIVE</span>' : '<span class="badge">Awaiting verification</span>')+'<br>' +
+      return '<div class="card"><b>'+esc(w.name)+'</b> '+(w.verified ? '<span class="badge feat"><span class="fstar">★</span> LIVE</span>' : '<span class="badge">Awaiting verification</span>')+'<br>' +
              '<span class="small">'+esc(w.prof)+' &bull; '+esc(w.area)+' &bull; '+esc(formatDisplayPhone(w.phone))+'</span></div>';
     }).join('') : '<p class="small">No featured profiles on the site right now.</p>') +
     backDashBtn();
@@ -1519,7 +1545,7 @@ function renderOwnerDashboard(){
       'Comments: <b>'+(ownerData.comments||[]).length+'</b> | Reports: <b>'+(ownerData.reports||[]).length+'</b> | Blocked: <b>'+(ownerData.blocked||[]).length+'</b><br>' +
       'Your visits (this phone): <b>'+visitors+'</b>' +
     '</div>' +
-    '<button class="btn btn-grey" onclick="viewWorkers()">Total Workers</button>' +
+    '<button class="btn btn-grey" onclick="viewWorkers()">Total Job Seekers</button>' +
     '<button class="btn btn-grey" style="margin-top:8px" onclick="viewDuplicates()">Duplicate Profiles ('+duplicateGroups().length+')</button>' +
     '<button class="btn btn-grey" style="margin-top:8px" onclick="viewNewApps()">Unverified / New Applications</button>' +
     '<button class="btn btn-grey" style="margin-top:8px" onclick="viewComments()">View Comments</button>' +
@@ -1527,7 +1553,7 @@ function renderOwnerDashboard(){
     '<button class="btn btn-grey" style="margin-top:8px" onclick="viewBlocked()">Blocked List</button>' +
     '<button class="btn btn-grey" style="margin-top:8px" onclick="viewMoney()">Money (Today)</button>' +
     '<button class="btn btn-grey" style="margin-top:8px" onclick="viewUnlocked()">&#128275; Unlocked People (Today)</button>' +
-    '<button class="btn btn-grey" style="margin-top:8px" onclick="viewFeaturedUploads()">&#11088; Featured Uploads</button>' +
+    '<button class="btn btn-grey" style="margin-top:8px" onclick="viewFeaturedUploads()"><span class="fstar">★</span> Featured Uploads</button>' +
     '<button class="btn btn-grey" style="margin-top:8px" onclick="viewNewToday()">&#127381; New Profiles Today</button>' +
     '<button class="btn btn-grey" style="margin-top:8px" onclick="viewSettings()">Site Settings</button>' +
     '<button class="btn btn-grey" style="margin-top:8px" onclick="clearReports()">Clear All Reports</button>' +
@@ -1575,7 +1601,7 @@ function viewNewApps(){
     (n.length ? n.map(w =>
       '<div class="card">'+ownerThumb(w)+'<b>'+esc(w.name)+'</b> &bull; '+esc(w.prof)+' &bull; '+esc(w.area)+'<br>' +
       '<span class="small">Phone: '+esc(formatDisplayPhone(w.phone))+'</span>' +
-      (featRequested(w) ? '<br><span class="badge feat">⭐ FEATURED REQUEST &bull; KSh '+FEATURED_FEE+' &bull; M-Pesa receipt: '+esc(featCode(w))+'</span>' : '') +
+      (featRequested(w) ? '<br><span class="badge feat"><span class="fstar">★</span> FEATURED REQUEST &bull; KSh '+FEATURED_FEE+' &bull; M-Pesa receipt: '+esc(featCode(w))+'</span>' : '') +
       '<div class="row-2" style="margin-top:8px">' +
         '<button class="btn btn-green" onclick="approveWorker(\''+w.id+'\')">✅ Verify</button>' +
         '<button class="btn btn-red" onclick="blockWorker(\''+w.id+'\')">Block</button>' +
@@ -1588,9 +1614,23 @@ function viewWorkers(){
   let ow = ownerData.workers || [];
   document.getElementById('dashContent').innerHTML =
     topBackBtn() +
-    '<h3>Total Workers ('+ow.length+')</h3>' +
+    '<h3>Total Job Seekers ('+ow.length+')</h3>' +
+    '<input type="search" aria-label="Search job seekers" placeholder="Search name, phone, career or area..." oninput="ownerSearch(this.value)">' +
+    '<p class="small" id="owNone" style="display:none">No job seekers match your search.</p>' +
     (ow.length ? '<div class="ow-grid">' + ow.map(ownerCell).join('') + '</div>' : '<p class="small">No workers listed.</p>') +
     backDashBtn();
+}
+function ownerSearch(q){
+  q = q.trim().toLowerCase();
+  let digits = /^[\d\s+]+$/.test(q) ? q.replace(/\D/g, '').replace(/^(254|0)/, '') : '';
+  let shown = 0;
+  document.querySelectorAll('#dashContent .ow-cell').forEach(function(c){
+    let t = c.querySelector('.card') ? c.querySelector('.card').textContent.toLowerCase() : '';
+    let hit = !q || t.indexOf(q) >= 0 || (digits && t.replace(/\s/g, '').indexOf(digits) >= 0);
+    c.style.display = hit ? '' : 'none';
+    if(hit) shown++;
+  });
+  document.getElementById('owNone').style.display = q && !shown ? 'block' : 'none';
 }
 function ownerCell(w){
   let live = workers.find(x => x.id === w.id);
@@ -1621,7 +1661,7 @@ function viewDuplicates(){
 function ownerButtons(id, featured){
   let btn = function(act, cls, label, off){ return '<button type="button" class="btn '+cls+'" data-act="'+act+'"'+(off ? ' disabled' : '')+' onclick="ownerClick(this)">'+label+'</button>'; };
   return btn('call','btn-green','Call') + btn('delete','btn-grey','Delete profile') +
-    btn('block','btn-red','Delete &amp; block') + btn('feature','btn-feat', featured ? 'Featured ✓' : 'Mark featured', featured);
+    btn('block','btn-red','Delete &amp; block') + btn('feature','btn-feat', featured ? '<span class="fstar">★</span> Featured ✓' : '<span class="fstar">★</span> Mark featured', featured);
 }
 function ownerClick(el){
   let cell = el.closest('.ow-cell'), box = cell.querySelector('.ow-acts');
@@ -1642,7 +1682,7 @@ function ownerClick(el){
       location.href = 'tel:' + String(w.phone || '').replace(/[^\d+]/g, '');
       return;
     }
-    let done = {delete:'Profile deleted', block:'Deleted and blocked', feature:'Marked featured'}[act];
+    let done = {delete:'Profile deleted', block:'Deleted and blocked', feature:'<span class="fstar">★</span> Marked featured'}[act];
     restore();
     let kept = document.createElement('div');
     while(box.firstChild) kept.appendChild(box.firstChild);
@@ -2168,7 +2208,8 @@ async function submitApp(){
   saveAll();
   let msg = existing ? '✅ Profile updated! Your changes are now live.' : '✅ Application received! Your profile is now live on Hustlepoint.';
   if(featCodeNow) paidFeaturedRef = '';
-  if(!existing && featCodeNow){ msg = '✅ Application received! Your profile is live. It will show as ⭐ Featured once your KSh ' + FEATURED_FEE + ' payment is confirmed.'; }
+  if(!existing && featCodeNow){ msg = '✅ Application received! Your profile is live. Your KSh ' + FEATURED_FEE + ' payment adds the ★ Featured star automatically.'; }
+  if(!existing && featCodeNow) await loadRemote();
   cancelEdit();
   renderList();
   renderUnlocked();
