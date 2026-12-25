@@ -775,7 +775,7 @@ function cleanWorker(item){
 
 var lazyPhotos = false, listPage = 1, listKey = '', photosAsked = {};
 const PAGE_SIZE = 8, MOBILE_PICS = 16;
-function isDesk(){ return window.matchMedia('(min-width:900px)').matches; }
+function isDesk(){ return window.matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)').matches; }
 function hydratePhotos(ids){
   if(!lazyPhotos) return Promise.resolve();
   let need = ids.filter(id => { let w = getWorkerById(id); return w && !photosAsked[id]; });
@@ -1294,7 +1294,7 @@ function openTerms(){
   let sec = (cls,emoji,title,inner) => '<div class="terms-sec '+cls+'"><h3>'+emoji+' '+title+'</h3>'+inner+'</div>';
   let html =
     '<div class="terms-hero"><h2>📜 Terms &amp; Conditions</h2><p>Hustlepoint Kenya &mdash; Fair, Safe &amp; Honest for Everyone</p>' +
-    '<div class="terms-chips"><span>✅ Browse FREE</span><span>🛡️ Safety First</span><span>🚫 No Upfront Payment</span><span>📜 50 Rules</span></div></div>' +
+    '<div class="terms-chips"><span>✅ Browse FREE</span><span>🛡️ Safety First</span><span>🚫 No Upfront Payment</span><span>📜 49 Rules</span></div></div>' +
     '<div class="terms-nav">' +
       '<button type="button" onclick="scrollTermSec(\'t-sec1\')">1 &bull; About</button>' +
       '<button type="button" onclick="scrollTermSec(\'t-sec2\')">2 &bull; Safety</button>' +
@@ -1310,7 +1310,7 @@ function openTerms(){
     '<div id="t-sec4">'+sec('sec-d','🏡','4 — For Employers',s('20','👀','Confirm Before You Pay','Meet the worker, see the work, confirm it is done — then pay what you agreed.')+s('21','🤝','Treat Workers With Respect','Be polite, clear about the job, and pay fairly and on time.')+s('22','📝','Leave Honest Feedback','Leave honest comments and ratings. No insults or false claims.')+s('23','🚫','No Exploitation','Do not ask workers to do unsafe, illegal or unpaid work.')+s('24','📋','Explain The Job Clearly','Explain what you want, where, and when so the worker can quote fairly.')+s('25','💧','Provide What Was Agreed','Provide water, electricity, access, or materials as agreed.')+s('26','⏳','Be Ready On Time','Be available at the agreed time or inform the worker early if cancelling.'))+'</div>' +
     '<div id="t-sec5">'+sec('sec-e','💰','5 — Money, Unlocks & Support',s('27','🔓','Unlock a Contact — Only KSh '+UNLOCK_FEE+'','To view a worker\'s phone number, there is a small contribution of <b>KSh '+UNLOCK_FEE+' per contact</b>.')+s('28','💛','Why KSh '+UNLOCK_FEE+'','Your contribution helps keep the platform running and supports moderation.')+s('29','🧾','Keep Your Payment Proof','Keep your payment confirmation message until the job is finished.')+s('30','🚫','No Other Upfront Charges','Apart from the KSh '+UNLOCK_FEE+' unlock contribution, do not send any other money before the worker arrives.')+s('31','💵','Pay The Worker Directly','After the work is done, pay the worker directly as agreed.'))+'</div>' +
     '<div id="t-sec6">'+sec('sec-f','🔒','6 — Privacy, Photos & Listings',s('32','🔐','Your Contact Is Protected','Your phone number is hidden until unlocked.')+s('33','📸','Photos Belong To You','Only upload photos you have permission to share.')+s('34','✏️','Keep Your Profile Updated','Use your 4-digit Profile PIN to keep your name, profession, area and rate up to date.')+s('35','🔄','One Honest Profile Per Person','Keep only one profile per person. Duplicate profiles may be removed.')+s('36','👁️','What Everyone Can See','Your name, profession, area, experience, rate and photos are visible to browsers.'))+'</div>' +
-    '<div id="t-sec7">'+sec('sec-a','⚖️','7 — Behaviour, Reports & Leaving Hustlepoint',s('37','🚩','Reports Are Taken Seriously','Reported / fake workers can be blocked. False reports are also not allowed.')+s('38','🗣️','No Abuse Or Threats','No insults, threats, harassment, or hateful language.')+s('39','🚫','No Illegal Work','Do not use Hustlepoint for illegal, dangerous, or harmful work.')+s('40','🤝','Resolve Kindly First','Talk calmly first if there is a misunderstanding, or report serious issues.')+s('41','🗑️','Mission Achieved? Delete Your Profile','Go to <b>Looking for Job &rarr; Edit or Delete My Profile</b>, verify with your PIN, tick "I have achieved my mission", and delete it.')+s('42','📴','Deleting Is Permanent','Once deleted, your listing and photos are removed. You can apply again anytime.')+s('43','📜','Updates To Terms','Hustlepoint may update these Terms from time to time.')+s('44','⚖️','Breaking The Rules','Breaking these terms can lead to blocking, removal, and reporting to authorities.')+s('45','🔞','Adults Only','You must be 18 years or older to create a profile, unlock a contact or hire through Hustlepoint.')+s('46','💵','Fees Are Non-Refundable','The KSh '+UNLOCK_FEE+' contact unlock fee and the KSh '+FEATURED_FEE+' Featured profile fee are non-refundable.')+s('47','⏳','Unlocked Profiles Are Removed','After your contact is unlocked, your profile is deleted automatically after 2 hours. You may upload your details again.')+s('48','🔒','Your Personal Data','Users submit their data here to introduce themselves to employers and to connect with them by phone. Users bear the risk of sharing their data.')+s('49','⚠️','Limits Of Our Responsibility','Users deal at their own risk. As far as the law allows, we are not liable for loss, theft, injury, damage or disputes.')+s('50','🇰🇪','Complaints And Law','Report any user who misuses this platform. Kenyan law applies.'))+'</div>' +
+    '<div id="t-sec7">'+sec('sec-a','⚖️','7 — Behaviour, Reports & Leaving Hustlepoint',s('37','🚩','Reports Are Taken Seriously','Reported / fake workers can be blocked. False reports are also not allowed.')+s('38','🗣️','No Abuse Or Threats','No insults, threats, harassment, or hateful language.')+s('39','🚫','No Illegal Work','Do not use Hustlepoint for illegal, dangerous, or harmful work.')+s('40','🤝','Resolve Kindly First','Talk calmly first if there is a misunderstanding, or report serious issues.')+s('41','⏳','Unlocked Profiles Are Removed','After your contact is unlocked, your profile is deleted automatically after 2 hours. You may upload your details again.')+s('42','📴','Deleting Is Permanent','Once deleted, your listing and photos are removed. You can apply again anytime.')+s('43','📜','Updates To Terms','Hustlepoint may update these Terms from time to time.')+s('44','⚖️','Breaking The Rules','Breaking these terms can lead to blocking, removal, and reporting to authorities.')+s('45','🔞','Adults Only','You must be 18 years or older to create a profile, unlock a contact or hire through Hustlepoint.')+s('46','💵','Fees Are Non-Refundable','The KSh '+UNLOCK_FEE+' contact unlock fee and the KSh '+FEATURED_FEE+' Featured profile fee are non-refundable.')+s('47','🔒','Your Personal Data','Users submit their data here to introduce themselves to employers and to connect with them by phone. Users bear the risk of sharing their data.')+s('48','⚠️','Limits Of Our Responsibility','Users deal at their own risk. As far as the law allows, we are not liable for loss, theft, injury, damage or disputes.')+s('49','🇰🇪','Complaints And Law','Report any user who misuses this platform. Kenyan law applies.'))+'</div>' +
     '<div class="terms-note">💡 <b>In short:</b> Be honest &bull; Meet safely &bull; Never pay before arrival &bull; Never pay for a job &bull; Report fraud at once.</div>';
 
   document.getElementById('termsBody').innerHTML = html;
@@ -2513,7 +2513,7 @@ body .myfab .mi{filter:brightness(0) invert(1)}
 </style>
 <style>
 /* computer screens only; phones keep their layout */
-@media (min-width:900px){
+@media (min-width:900px) and (hover:hover) and (pointer:fine){
   .wrap{max-width:1500px!important;padding-left:24px!important;padding-right:24px!important}
   .float-bar{max-width:1275px!important}
   .float-bar .search{max-width:760px}
@@ -2523,7 +2523,7 @@ body .myfab .mi{filter:brightness(0) invert(1)}
   .hp-low{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch;margin-top:18px}
   .hp-low>*{margin:0!important}
 }
-@media (min-width:1200px){#list{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+@media (min-width:1200px) and (hover:hover) and (pointer:fine){#list{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
 </style>
 <style>
 /* compact, organised individual profile */
@@ -2551,7 +2551,7 @@ body:has(#profileModal.open) .fab,body:has(#profileModal.open) .myfab,body:has(#
 #profileModal .keep{margin:8px 0 0;padding:10px 12px}
 #profileModal .keep h3{margin:0 0 4px;font-size:14px}
 #profileModal .keep p{margin:0;font-size:12.5px}
-@media (min-width:900px){
+@media (min-width:900px) and (hover:hover) and (pointer:fine){
   #profileModal .sheet{max-width:560px!important;margin:16px auto!important;border-radius:22px!important}
 }
 </style>
@@ -2594,7 +2594,7 @@ body:has(#profileModal.open) .fab,body:has(#profileModal.open) .myfab,body:has(#
 #list .worker-left.hp-green .big-initial{text-transform:uppercase;color:#fff!important;background:transparent!important;font-size:84px;font-weight:900}
 .hp-pager{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:16px;padding:8px}
 .hp-pager .btn{width:auto;margin:0}
-@media (min-width:900px){#list{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media (min-width:900px) and (hover:hover) and (pointer:fine){#list{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 </style>
 </body>
 </html>
