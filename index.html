@@ -376,6 +376,12 @@ body:has(#termsModal.open) .termsfab{display:none}
 .wbadges{top:6px;bottom:6px;pointer-events:none}
 .wbadges .wbadge{align-self:flex-start}
 .wbadges .wbadge.feat{align-self:center;top:18px}
+#list .worker-card .worker-right{align-items:flex-start;justify-content:space-between;padding-top:2px}
+#termsBody .terms-hero h2{font-size:28.8px}
+#termsBody .terms-hero p,#termsBody .terms-num,#termsBody .terms-item span,#termsBody .terms-note{font-size:16.8px}
+#termsBody .terms-chips span,#termsBody .terms-nav button{font-size:15.6px}
+#termsBody .terms-sec h3{font-size:21.6px}
+#termsBody .terms-item b{font-size:18px}
 </style>
 </head>
 <body>
@@ -504,7 +510,7 @@ body:has(#termsModal.open) .termsfab{display:none}
     <input id="cName" placeholder="Your name (optional)">
     <textarea id="cText" placeholder="Tell us what you think, or how we can make Hustlepoint better..."></textarea>
     <button class="btn btn-pink" onclick="sendComment()">Send Feedback</button>
-    <div id="commentList"></div>
+    <p class="small">Your message is private. Only the Hustlepoint owner can read it.</p>
   </div>
 
   <div class="keep">
@@ -573,7 +579,7 @@ body:has(#termsModal.open) .termsfab{display:none}
 <div id="termsModal" class="modal" style="z-index:200" onclick="backdropClose(event,'termsModal')">
   <div class="sheet">
     <button class="xclose" onclick="closeModalUI('termsModal')">✕ Close</button>
-    <p class="small" style="margin:0 0 10px">📜 HUSTLEPOINT KENYA &bull; PLEASE READ &bull; 44 RULES IN 7 SECTIONS</p>
+    <p class="small" style="margin:0 0 10px">📜 HUSTLEPOINT KENYA &bull; PLEASE READ &bull; 20 RULES IN 4 SECTIONS</p>
     <div id="termsBody"></div>
     <label style="display:flex;gap:8px;align-items:center;margin:12px 0">
       <input type="checkbox" id="agreeChk" style="width:20px;height:20px;margin:0">
@@ -834,8 +840,6 @@ async function loadRemote(){
       let ids = (f || []).map(r => r.id);
       workers.forEach(x => { x.featured = ids.indexOf(x.id) >= 0; });
     }catch(_){}
-    let c = await sbFetch('comments?select=id,data,created_at&order=created_at.desc&limit=200');
-    comments = (c || []).map(r => ({id:r.id, name:(r.data||{}).name||'Guest', text:(r.data||{}).text||'', time:(r.data||{}).time||''}));
   }catch(e){
     alert('Could not load data from the server. Check your internet and refresh.');
   }
@@ -1017,14 +1021,7 @@ function renderList(){
   if(pager) document.getElementById('list').insertAdjacentHTML('beforeend', pager);
 }
 
-function renderComments(){
-  let html = comments.filter(c => !/FEATURED REQUEST/i.test(c.name || '')).map(c =>
-    '<div style="background:#FFF1E0;border-left:4px solid #FF6B00;border-radius:12px;padding:10px;margin-top:8px">' +
-      '<b>'+esc(c.name)+'</b><br>'+esc(c.text)+'<br><span class="small">'+esc(c.time)+'</span>' +
-    '</div>'
-  ).join('');
-  document.getElementById('commentList').innerHTML = html;
-}
+function renderComments(){} // comments are shown only in the owner's dashboard
 
 async function sendComment(){
   let n = document.getElementById('cName').value.trim() || 'Guest';
@@ -1033,7 +1030,6 @@ async function sendComment(){
   let rec = {name:n, text:t, time:new Date().toLocaleString()};
   try{ await sbFetch('comments', {method:'POST', prefer:'return=minimal', body: JSON.stringify({data: rec})}); }
   catch(e){ alert(friendlyErr(e)); return; }
-  comments.unshift(rec);
   document.getElementById('cText').value = '';
   renderComments();
   alert('Thank you! Your feedback has been sent.');
@@ -1353,23 +1349,17 @@ function openTerms(){
   let sec = (cls,emoji,title,inner) => '<div class="terms-sec '+cls+'"><h3>'+emoji+' '+title+'</h3>'+inner+'</div>';
   let html =
     '<div class="terms-hero"><h2>📜 Terms &amp; Conditions</h2><p>Hustlepoint Kenya &mdash; Fair, Safe &amp; Honest for Everyone</p>' +
-    '<div class="terms-chips"><span>✅ Browse FREE</span><span>🛡️ Safety First</span><span>🚫 No Upfront Payment</span><span>📜 49 Rules</span></div></div>' +
+    '<div class="terms-chips"><span>✅ Browse FREE</span><span>🛡️ Safety First</span><span>🚫 No Upfront Payment</span><span>📜 20 Rules</span></div></div>' +
     '<div class="terms-nav">' +
       '<button type="button" onclick="scrollTermSec(\'t-sec1\')">1 &bull; About</button>' +
       '<button type="button" onclick="scrollTermSec(\'t-sec2\')">2 &bull; Safety</button>' +
-      '<button type="button" onclick="scrollTermSec(\'t-sec3\')">3 &bull; Workers</button>' +
-      '<button type="button" onclick="scrollTermSec(\'t-sec4\')">4 &bull; Employers</button>' +
-      '<button type="button" onclick="scrollTermSec(\'t-sec5\')">5 &bull; Money</button>' +
-      '<button type="button" onclick="scrollTermSec(\'t-sec6\')">6 &bull; Privacy</button>' +
-      '<button type="button" onclick="scrollTermSec(\'t-sec7\')">7 &bull; Behaviour</button>' +
+      '<button type="button" onclick="scrollTermSec(\'t-sec3\')">3 &bull; Work</button>' +
+      '<button type="button" onclick="scrollTermSec(\'t-sec4\')">4 &bull; Money &amp; Privacy</button>' +
     '</div>' +
-    '<div id="t-sec1">'+sec('sec-a','🏠','1 — What Hustlepoint Is',s('01','📌','A Notice Board, Not an Employer','Hustlepoint is a directory / notice board only. We connect employers and workers. We do not employ any worker and we do not guarantee any worker or job.')+s('02','🤝','We Connect People','Employers find help. Workers find work. Both sides must deal honestly, respectfully and directly with each other.')+s('03','🆓','Browsing Is Completely Free','Browsing workers is completely free. There is no booking fee to browse. To view a worker\'s contact, please see Section 5.')+s('04','✅','Honest Profiles Only','Use your real name, real skills and real photos. Fake profiles, fake photos or false claims are not allowed.')+s('05','🌍','For Everyone in Kenya','Hustlepoint welcomes all honest workers and employers across Kenya, in every estate, town and profession.')+s('06','📱','Use It Fairly','Please use Hustlepoint only for genuine work and hiring. Do not use it for spam or misleading people.'))+'</div>' +
-    '<div id="t-sec2">'+sec('sec-b','🛡️','2 — Safety: Read This First',s('07','🚫','NEVER Pay Before Arrival','Do NOT send money before the worker arrives and you have seen the work / met the worker.')+s('08','🚫','No Job Fees — Ever','Do NOT pay for employment favours, registration fees, or to "secure" a job.')+s('09','📍','Meet Safely','Always meet in a safe / public place and tell someone where you are going.')+s('10','🚨','Report Fraud At Once','Anyone asking for money before arrival or offering a job for a fee must be reported immediately.')+s('11','👀','Trust Your Instincts','If something feels wrong, stop, do not pay, and report it.')+s('12','🧒','Protect Children & Vulnerable People','Never leave children, elderly people, or vulnerable people alone with a stranger until you are fully comfortable and have checked references.'))+'</div>' +
-    '<div id="t-sec3">'+sec('sec-c','🧑‍🔧','3 — For Workers',s('13','⏰','Be On Time, Do Good Work','Be honest, be on time, and do the work you promised.')+s('14','💬','Agree Before You Start','Agree on the job, price and time with the employer before starting.')+s('15','🚫','Never Ask For Money Upfront','Do not ask for transport, registration or booking money before arrival.')+s('16','📸','Your Photos Matter','Your first photo is your profile picture. Use clear, recent photos of yourself / your work.')+s('17','🧹','Leave The Place Clean','Clean up after your work and leave the workplace tidy.')+s('18','🔧','Bring Your Own Tools','Unless agreed otherwise, bring the tools needed for the job.')+s('19','💛','Be Kind & Professional','Speak politely, dress neatly, and treat every employer with respect.'))+'</div>' +
-    '<div id="t-sec4">'+sec('sec-d','🏡','4 — For Employers',s('20','👀','Confirm Before You Pay','Meet the worker, see the work, confirm it is done — then pay what you agreed.')+s('21','🤝','Treat Workers With Respect','Be polite, clear about the job, and pay fairly and on time.')+s('22','📝','Leave Honest Feedback','Leave honest comments and ratings. No insults or false claims.')+s('23','🚫','No Exploitation','Do not ask workers to do unsafe, illegal or unpaid work.')+s('24','📋','Explain The Job Clearly','Explain what you want, where, and when so the worker can quote fairly.')+s('25','💧','Provide What Was Agreed','Provide water, electricity, access, or materials as agreed.')+s('26','⏳','Be Ready On Time','Be available at the agreed time or inform the worker early if cancelling.'))+'</div>' +
-    '<div id="t-sec5">'+sec('sec-e','💰','5 — Money, Unlocks & Support',s('27','🔓','Unlock a Contact — Only KSh '+UNLOCK_FEE+'','To view a worker\'s phone number, there is a small contribution of <b>KSh '+UNLOCK_FEE+' per contact</b>.')+s('28','💛','Why KSh '+UNLOCK_FEE+'','Your contribution helps keep the platform running and supports moderation.')+s('29','🧾','Keep Your Payment Proof','Keep your payment confirmation message until the job is finished.')+s('30','🚫','No Other Upfront Charges','Apart from the KSh '+UNLOCK_FEE+' unlock contribution, do not send any other money before the worker arrives.')+s('31','💵','Pay The Worker Directly','After the work is done, pay the worker directly as agreed.'))+'</div>' +
-    '<div id="t-sec6">'+sec('sec-f','🔒','6 — Privacy, Photos & Listings',s('32','🔐','Your Contact Is Protected','Your phone number is hidden until unlocked.')+s('33','📸','Photos Belong To You','Only upload photos you have permission to share.')+s('34','✏️','Keep Your Profile Updated','Use your 4-digit Profile PIN to keep your name, profession, area and rate up to date.')+s('35','🔄','One Honest Profile Per Person','Keep only one profile per person. Duplicate profiles may be removed.')+s('36','👁️','What Everyone Can See','Your name, profession, area, experience, rate and photos are visible to browsers.'))+'</div>' +
-    '<div id="t-sec7">'+sec('sec-a','⚖️','7 — Behaviour, Reports & Leaving Hustlepoint',s('37','🚩','Reports Are Taken Seriously','Reported / fake workers can be blocked. False reports are also not allowed.')+s('38','🗣️','No Abuse Or Threats','No insults, threats, harassment, or hateful language.')+s('39','🚫','No Illegal Work','Do not use Hustlepoint for illegal, dangerous, or harmful work.')+s('40','🤝','Resolve Kindly First','Talk calmly first if there is a misunderstanding, or report serious issues.')+s('41','⏳','Unlocked Profiles Are Removed','After your contact is unlocked, your profile is deleted automatically after 2 hours. You may upload your details again.')+s('42','📴','Deleting Is Permanent','Once deleted, your listing and photos are removed. You can apply again anytime.')+s('43','📜','Updates To Terms','Hustlepoint may update these Terms from time to time.')+s('44','⚖️','Breaking The Rules','Breaking these terms can lead to blocking, removal, and reporting to authorities.')+s('45','🔞','Adults Only','You must be 18 years or older to create a profile, unlock a contact or hire through Hustlepoint.')+s('46','💵','Fees Are Non-Refundable','The KSh '+UNLOCK_FEE+' contact unlock fee and the KSh '+FEATURED_FEE+' Featured profile fee are non-refundable.')+s('47','🔒','Your Personal Data','Users submit their data here to introduce themselves to employers and to connect with them by phone. Users bear the risk of sharing their data.')+s('48','⚠️','Limits Of Our Responsibility','Users deal at their own risk. As far as the law allows, we are not liable for loss, theft, injury, damage or disputes.')+s('49','🇰🇪','Complaints And Law','Report any user who misuses this platform. Kenyan law applies.'))+'</div>' +
+    '<div id="t-sec1">'+sec('sec-a','🏠','1 — About Hustlepoint',s('01','✔️','A Directory, Not An Employer','Hustlepoint is a notice board that connects employers and job seekers. We do not employ, recommend or supervise anyone, and we do not guarantee any job, worker or result. Every work agreement is between the two of you.')+s('02','✔️','Adults Only','You must be 18 or older to create a profile, unlock a contact or hire through Hustlepoint. Profiles of anyone under 18 will be removed.')+s('03','✔️','True Profiles Only','Use your real name, phone number, skills, experience and location. Upload only clear, recent photos that you own or may share. Fake, edited-to-mislead or borrowed identities are not allowed.')+s('04','✔️','One Profile Per Person','Do not upload the same profile twice. Duplicates, matched by phone number, location and career, may be rejected or removed. Use your 4-digit PIN to update your details, and keep that PIN private.')+s('05','✔️','Lawful Use Only','Use Hustlepoint only for genuine work and hiring. Illegal, dangerous or exploitative work, spam, scams and collecting contacts for other purposes are strictly forbidden.'))+'</div>' +
+    '<div id="t-sec2">'+sec('sec-b','🛡️','2 — Safety',s('06','✔️','Never Pay Before Arrival','Do not send transport, booking or deposit money to anyone before you have met. Job seekers must not ask for it, and employers should refuse any such request.')+s('07','✔️','No Fees To Get A Job','Nobody may charge a job seeker a registration fee, interview fee or any payment to secure work. Report anyone who does, even if they claim to represent Hustlepoint.')+s('08','✔️','Meet Safely','Meet first in a safe, public place where possible. Tell someone you trust where you are going and who you are meeting. Leave at once if you feel unsafe.')+s('09','✔️','Check Before You Trust','Employers should check identity and references before letting anyone into a home or business, especially around children, the elderly or vulnerable people. Job seekers should confirm who is hiring and where.'))+'</div>' +
+    '<div id="t-sec3">'+sec('sec-c','🤝','3 — Work And Conduct',s('10','✔️','Agree Before Starting','Agree clearly on the job, price, hours, materials, transport and payment date before work begins. A short written message from both sides helps prevent disputes.')+s('11','✔️','Do The Work As Promised','Job seekers must arrive on time, work honestly and carefully, and tell the employer early if they cannot come.')+s('12','✔️','Pay Fairly And Directly','Employers must pay the agreed amount, on time and directly to the worker. They must provide what was promised and never demand unpaid or unsafe work.')+s('13','✔️','Respect Everyone','Insults, threats, violence, discrimination and sexual harassment are not tolerated. Report serious incidents to the police as well as to us.'))+'</div>' +
+    '<div id="t-sec4">'+sec('sec-e','💰','4 — Payments, Privacy And Enforcement',s('14','✔️','Contact Unlock Fee','Browsing is free. Seeing a job seeker’s phone number costs KSh '+UNLOCK_FEE+' per contact. It pays for access to the number only, not for hiring or a guarantee. Keep your M-Pesa confirmation message.')+s('15','✔️','Featured Profiles','Uploading a Featured profile costs KSh '+FEATURED_FEE+'. It adds the Featured star for better visibility. It does not guarantee calls or work.')+s('16','✔️','Refunds','Unlock and Featured fees are non-refundable once the service is delivered. If you were charged but did not get the service, or were charged twice, contact us with your receipt through our site comment box with your full profile names.')+s('17','✔️','Profile Removal After Unlock','An unlocked profile is deleted automatically after 2 hours. This protects the job seeker from further calls and keeps the list showing people who are still available. If no agreement was reached, the job seeker may upload again. Deleted listings and photos cannot be restored.')+s('18','✔️','Your Personal Data','Your name, career, area, experience, rate and photos go public. Your phone number is shown to people who unlock it. You automatically agree to this use when you upload, and you may delete your profile.')+s('19','✔️','Reports And Blocking','We may remove or block any profile that breaks these terms or is reported for good reason, and may share information with authorities where the law requires. False reports are also a breach.')+s('20','✔️','Responsibility, Changes And Law','Hustlepoint does not guarantee anything about the characters of an individual, so you deal with other users at your own risk. As far as the law allows, we are not liable for loss, theft, injury, damage or disputes between users. We may update these terms. Kenyan law applies.'))+'</div>' +
     '<div class="terms-note">💡 <b>In short:</b> Be honest &bull; Meet safely &bull; Never pay before arrival &bull; Never pay for a job &bull; Report fraud at once.</div>';
 
   document.getElementById('termsBody').innerHTML = html;
