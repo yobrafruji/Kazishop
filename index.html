@@ -804,6 +804,7 @@ function cleanWorker(item){
 var lazyPhotos = false, listPage = 1, listKey = '', photosAsked = {};
 const PAGE_SIZE = 8, MOBILE_PICS = 16;
 function isDesk(){ return window.matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)').matches; }
+function hpLoaded(img){ let x = img.parentNode.querySelector('.hp-loading'); if(x) x.remove(); }
 function hydratePhotos(ids){
   if(!lazyPhotos) return Promise.resolve();
   let need = ids.filter(id => { let w = getWorkerById(id); return w && !photosAsked[id]; });
@@ -812,7 +813,7 @@ function hydratePhotos(ids){
     let p = sbFetch('workers?select=id,photo,photos&id=in.(' + need.map(encodeURIComponent).join(',') + ')').then(rows => {
       (rows || []).forEach(r => {
         let w = getWorkerById(r.id);
-        if(w){ w.photo = r.photo || ''; w.photos = Array.isArray(r.photos) && r.photos.length ? r.photos : (r.photo ? [r.photo] : []); }
+        if(w){ w.photoDone = true; w.photo = r.photo || ''; w.photos = Array.isArray(r.photos) && r.photos.length ? r.photos : (r.photo ? [r.photo] : []); }
       });
     }).catch(() => { need.forEach(id => delete photosAsked[id]); });
     need.forEach(id => photosAsked[id] = p);
@@ -1011,7 +1012,8 @@ function renderList(){
     let badges = (isFeatured(w) ? '<span class="wbadge feat"><span class="fstar">★</span> FEATURED</span>' : '') + (w.verified ? '<span class="wbadge vbadge">✅</span>' : '') + (w.unlockedAt && !unlocked.includes(w.id) ? '<span class="wbadge">🔒</span>' : '');
     return '<div class="card worker-card'+(isFeatured(w) ? ' is-feat' : '')+'" tabindex="0" onclick="openProfile(\''+w.id+'\')" onkeydown="if(event.key===\'Enter\')openProfile(\''+w.id+'\')">' +
       '<div class="worker-left'+(noPic(i) ? ' hp-green' : '')+'">' +
-        (ph[0] ? '<img src="'+ph[0]+'" alt="'+esc(w.name)+'">' : '<span class="big-initial">'+esc((w.name || '?')[0])+'</span>') +
+        (!noPic(i) && (ph[0] || (lazyPhotos && !w.photoDone)) ? '<span class="hp-loading" aria-label="Loading photo"></span>' : '') +
+        (ph[0] ? '<img src="'+ph[0]+'" alt="'+esc(w.name)+'" onload="hpLoaded(this)" onerror="hpLoaded(this)">' : '<span class="big-initial">'+esc((w.name || '?')[0])+'</span>') +
         (badges ? '<div class="wbadges">'+badges+'</div>' : '') +
         '<span class="wdetails" role="button">View Details</span>' +
       '</div>' +
@@ -2751,6 +2753,16 @@ body .float-bar .search button{padding-top:3px!important;padding-bottom:3px!impo
 body .float-bar .tabs button{min-height:30px!important;padding-top:2px!important;padding-bottom:2px!important;line-height:1.1!important}
 /* search box 10% bigger (was zoom .85) */
 body .float-bar .search{zoom:.935}
+.hp-loading{position:absolute;top:8px;left:8px;width:31px;height:31px;border:4px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;z-index:6;filter:drop-shadow(0 0 2px rgba(0,0,0,.6));animation:ks-spin .8s linear infinite!important}
+/* desktop: Terms fill the whole screen */
+@media (min-width:900px) and (hover:hover) and (pointer:fine){
+  #termsModal{padding:0!important}
+  #termsModal .sheet{max-width:none!important;width:100%!important;margin:0!important;border-radius:0!important;box-sizing:border-box;padding-left:32px!important;padding-right:32px!important}
+  #termsBody{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;box-sizing:border-box;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+  #termsBody>.terms-hero,#termsBody>.terms-nav,#termsBody>.terms-note{grid-column:1/-1;margin:0}
+  #termsBody>.terms-nav{justify-content:center}
+  #termsBody .terms-sec{margin:0}
+}
 </style>
 <script>
 // Floating buttons work from any page: close the open page first.
