@@ -331,7 +331,7 @@ body.hp-bar .myfab{bottom:154px}
 .termsfab .tl{font-size:9px;font-weight:800;letter-spacing:0;line-height:1.15;text-align:center;display:block}
 .termsfab:active{transform:scale(.96)}
 body.hp-bar .termsfab{bottom:84px}
-body:has(#termsModal.open) .termsfab{display:none}
+
 /* === FLOATING BUTTONS: one row, on every page, hide while scrolling down === */
 body .fab{width:62px;height:62px;right:162px;bottom:20px;font-size:34px;box-shadow:0 6px 14px rgba(0,0,0,.3)}
 body .myfab{width:66px;height:66px;right:88px;bottom:18px;border-width:2px;background:linear-gradient(135deg,#FDBA74 0%,#FB923C 45%,#EA580C 100%);color:#431407;border-color:#C2410C;box-shadow:0 6px 14px rgba(0,0,0,.3)}
@@ -346,7 +346,7 @@ body .myfab{transition-delay:0s,.05s,.05s}
 body .fab{transition-delay:0s,.1s,.1s}
 body .fab:active,body .myfab:active,body .termsfab:active{transition:transform .12s ease;transition-delay:0s}
 body.fabs-hide .fab,body.fabs-hide .myfab,body.fabs-hide .termsfab{transform:translateY(90px);opacity:0;pointer-events:none}
-body:has(#termsModal.open) .termsfab{display:none}
+
 /* pinned list heading: stays under the search bar while the list scrolls */
 #listHeading{position:sticky;top:var(--pinTop,120px);z-index:50;background:#FFF7ED;margin:0 -14px 10px!important;padding:8px 14px 6px;box-shadow:0 6px 10px -8px rgba(0,0,0,.35)}
 /* owner dashboard: Back button stays visible at the top of every page */
@@ -367,21 +367,27 @@ body:has(#termsModal.open) .termsfab{display:none}
 .ow-ok{background:#ECFDF5;border:2px solid #059669;color:#065F46;border-radius:14px;padding:10px;font-weight:800;text-align:center;display:flex;flex-direction:column;gap:8px}
 .fstar{color:#AD1457}
 .btn-feat .fstar,.btn-loading .fstar,.feat-head .fstar,.btn-grey .fstar{display:inline-block;background:#fff;border-radius:50%;width:1.3em;height:1.3em;line-height:1.3em;text-align:center}
-#featBtn{position:relative;overflow:visible;margin-top:52px!important;margin-bottom:48px;padding-left:136px}
-#featBtn .fstar{position:absolute;left:-6px;top:50%;transform:translateY(-50%);width:136px;height:136px;line-height:126px;font-size:100px;border:3px solid #AD1457;box-sizing:border-box;box-shadow:0 4px 12px rgba(0,0,0,.25);margin:0}
+#featBtn{position:relative;overflow:visible;margin-top:12px!important;padding-left:52px}
+#featBtn .fstar{position:absolute;left:-6px;top:50%;transform:translateY(-50%);width:45px;height:45px;line-height:39px;font-size:33px;border:3px solid #AD1457;box-sizing:border-box;box-shadow:0 4px 12px rgba(0,0,0,.25);margin:0}
 .wbadge.feat{position:relative;margin-left:22px;padding-left:14px;font-size:11px;align-self:center}
 .wbadge.feat .fstar{position:absolute;left:-22px;top:50%;transform:translateY(-50%);width:32px;height:32px;line-height:28px;font-size:22px;background:#fff;border:2px solid #AD1457;border-radius:50%;box-sizing:border-box;text-align:center}
 .wbadges{left:6px;right:6px;justify-content:flex-end;align-items:center}
 .wbadges .wbadge.feat{margin-right:auto}
 .wbadges{top:6px;bottom:6px;pointer-events:none}
 .wbadges .wbadge{align-self:flex-start}
-.wbadges .wbadge.feat{align-self:center;top:18px}
+.wbadges .wbadge.feat{align-self:flex-end;top:0;margin-bottom:34px;transform:scale(.84);transform-origin:-22px center}
 #list .worker-card .worker-right{align-items:flex-start;justify-content:space-between;padding-top:2px}
 #termsBody .terms-hero h2{font-size:28.8px}
 #termsBody .terms-hero p,#termsBody .terms-num,#termsBody .terms-item span,#termsBody .terms-note{font-size:16.8px}
 #termsBody .terms-chips span,#termsBody .terms-nav button{font-size:15.6px}
 #termsBody .terms-sec h3{font-size:21.6px}
 #termsBody .terms-item b{font-size:18px}
+.od-menu{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.od-tile{border:0;border-radius:20px;padding:16px 10px;min-height:96px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-family:inherit;box-shadow:0 8px 18px rgba(0,0,0,.18)}
+.od-tile span{font-size:30px}.od-tile b{font-size:15px}.od-tile small{font-size:12px;font-weight:700}
+.od-tile:active{transform:scale(.97)}
+.od1{background:linear-gradient(135deg,#4F46E5,#0EA5E9)}.od2{background:linear-gradient(135deg,#047857,#10B981)}.od3{background:linear-gradient(135deg,#C2410C,#F59E0B)}.od4{background:linear-gradient(135deg,#BE185D,#F43F5E)}.od5{background:linear-gradient(135deg,#6D28D9,#C026D3)}
+.od-menu .od5:last-child{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -579,7 +585,7 @@ body:has(#termsModal.open) .termsfab{display:none}
 <div id="termsModal" class="modal" style="z-index:200" onclick="backdropClose(event,'termsModal')">
   <div class="sheet">
     <button class="xclose" onclick="closeModalUI('termsModal')">✕ Close</button>
-    <p class="small" style="margin:0 0 10px">📜 HUSTLEPOINT KENYA &bull; PLEASE READ &bull; 20 RULES IN 4 SECTIONS</p>
+    <p class="small" style="margin:0 0 10px">📜 HUSTLEPOINT KENYA &bull; PLEASE READ &bull; 21 RULES IN 4 SECTIONS</p>
     <div id="termsBody"></div>
     <label style="display:flex;gap:8px;align-items:center;margin:12px 0">
       <input type="checkbox" id="agreeChk" style="width:20px;height:20px;margin:0">
@@ -851,11 +857,11 @@ async function loadRemote(){
   renderUnlocked();
 }
 
-// DEMO RULE: counting starts from DEMO_START. The first 20 profiles uploaded
-// after that moment are demo (no unlock). From the 21st upload onward profiles
+// DEMO RULE: counting starts from DEMO_START. The first 12 profiles uploaded
+// after that moment are demo (no unlock). From the 13th upload onward profiles
 // are normal and the unlock payment works. Older profiles are normal too.
 const DEMO_START = '2026-12-12T21:10:00+03:00';
-const DEMO_LIMIT = 20;
+const DEMO_LIMIT = 12;
 function isDemo(w){
   if(!w) return false;
   let start = new Date(DEMO_START).getTime();
@@ -982,14 +988,15 @@ function renderList(){
   document.getElementById('listHeading').textContent =
     (currentCat === 'All' ? 'Available Job Seekers' : currentCat) + ' (' + list.length + ')';
 
-  // computer screens show 8 per page; pictures only on page 1
+  // computer screens show 8 per page
   let desk = isDesk(), pages = desk ? Math.max(1, Math.ceil(list.length / PAGE_SIZE)) : 1;
   let key = currentCat + '|' + q;
   if(key !== listKey){ listKey = key; listPage = 1; }
   listPage = Math.min(listPage, pages);
   let shown = desk ? list.slice((listPage - 1) * PAGE_SIZE, listPage * PAGE_SIZE) : list;
-  // phones: real photos for the first 16 only; computers: page 1 only
-  let noPic = i => desk ? listPage > 1 : i >= MOBILE_PICS;
+    let searching = !!q || currentCat !== 'All';
+  // Top 10 show photos (featured are listed first). In search, every featured profile does too.
+  let noPic = i => (desk ? (listPage - 1) * PAGE_SIZE : 0) + i >= 10 && !(searching && isFeatured(shown[i]));
   if(lazyPhotos){
     let ids = shown.filter((w, i) => !noPic(i)).map(w => w.id), todo = ids.filter(id => !photosAsked[id]);
     if(todo.length) hydratePhotos(ids).then(renderList);
@@ -1002,12 +1009,12 @@ function renderList(){
 
   document.getElementById('list').innerHTML = shown.map((w, i) => {
     let ph = noPic(i) ? [] : workerPhotos(w);
-    let badges = (isFeatured(w) ? '<span class="wbadge feat"><span class="fstar">★</span> FEATURED</span>' : '') + (w.verified ? '<span class="wbadge">✅</span>' : '') + (w.unlockedAt && !unlocked.includes(w.id) ? '<span class="wbadge">🔒</span>' : '');
+    let badges = (isFeatured(w) ? '<span class="wbadge feat"><span class="fstar">★</span> FEATURED</span>' : '') + (w.verified ? '<span class="wbadge vbadge">✅</span>' : '') + (w.unlockedAt && !unlocked.includes(w.id) ? '<span class="wbadge">🔒</span>' : '');
     return '<div class="card worker-card'+(isFeatured(w) ? ' is-feat' : '')+'" tabindex="0" onclick="openProfile(\''+w.id+'\')" onkeydown="if(event.key===\'Enter\')openProfile(\''+w.id+'\')">' +
       '<div class="worker-left'+(noPic(i) ? ' hp-green' : '')+'">' +
         (ph[0] ? '<img src="'+ph[0]+'" alt="'+esc(w.name)+'">' : '<span class="big-initial">'+esc((w.name || '?')[0])+'</span>') +
         (badges ? '<div class="wbadges">'+badges+'</div>' : '') +
-        '<span class="wdetails" role="button">Details</span>' +
+        '<span class="wdetails" role="button">View Details</span>' +
       '</div>' +
       '<div class="worker-right">' +
         '<div class="winfo">' +
@@ -1140,6 +1147,7 @@ function openProfile(id){
         '<b>🔓 Unlock Contact &mdash; Only KSh '+UNLOCK_FEE+'</b><br>' +
         '<p style="margin:6px 0 10px">Thank you for trusting Hustlepoint. Unlock to reveal '+esc(w.name)+'\'s phone number.</p>' +
         '<button class="btn btn-pink" onclick="payWorker()">Unlock Contact &mdash; KSh '+UNLOCK_FEE+'</button>' +
+        '<p class="small" style="text-align:center;margin:8px 0">By tapping, you agree to our <a href="#" style="text-decoration:underline;font-weight:800" onclick="openTerms();return false">Terms and Conditions</a>.</p>' +
       '</div>');
 
   if(demo && !isU){
@@ -1349,7 +1357,7 @@ function openTerms(){
   let sec = (cls,emoji,title,inner) => '<div class="terms-sec '+cls+'"><h3>'+emoji+' '+title+'</h3>'+inner+'</div>';
   let html =
     '<div class="terms-hero"><h2>📜 Terms &amp; Conditions</h2><p>Hustlepoint Kenya &mdash; Fair, Safe &amp; Honest for Everyone</p>' +
-    '<div class="terms-chips"><span>✅ Browse FREE</span><span>🛡️ Safety First</span><span>🚫 No Upfront Payment</span><span>📜 20 Rules</span></div></div>' +
+    '<div class="terms-chips"><span>✅ Browse FREE</span><span>🛡️ Safety First</span><span>🚫 No Upfront Payment</span><span>📜 21 Rules</span></div></div>' +
     '<div class="terms-nav">' +
       '<button type="button" onclick="scrollTermSec(\'t-sec1\')">1 &bull; About</button>' +
       '<button type="button" onclick="scrollTermSec(\'t-sec2\')">2 &bull; Safety</button>' +
@@ -1359,7 +1367,7 @@ function openTerms(){
     '<div id="t-sec1">'+sec('sec-a','🏠','1 — About Hustlepoint',s('01','✔️','A Directory, Not An Employer','Hustlepoint is a notice board that connects employers and job seekers. We do not employ, recommend or supervise anyone, and we do not guarantee any job, worker or result. Every work agreement is between the two of you.')+s('02','✔️','Adults Only','You must be 18 or older to create a profile, unlock a contact or hire through Hustlepoint. Profiles of anyone under 18 will be removed.')+s('03','✔️','True Profiles Only','Use your real name, phone number, skills, experience and location. Upload only clear, recent photos that you own or may share. Fake, edited-to-mislead or borrowed identities are not allowed.')+s('04','✔️','One Profile Per Person','Do not upload the same profile twice. Duplicates, matched by phone number, location and career, may be rejected or removed. Use your 4-digit PIN to update your details, and keep that PIN private.')+s('05','✔️','Lawful Use Only','Use Hustlepoint only for genuine work and hiring. Illegal, dangerous or exploitative work, spam, scams and collecting contacts for other purposes are strictly forbidden.'))+'</div>' +
     '<div id="t-sec2">'+sec('sec-b','🛡️','2 — Safety',s('06','✔️','Never Pay Before Arrival','Do not send transport, booking or deposit money to anyone before you have met. Job seekers must not ask for it, and employers should refuse any such request.')+s('07','✔️','No Fees To Get A Job','Nobody may charge a job seeker a registration fee, interview fee or any payment to secure work. Report anyone who does, even if they claim to represent Hustlepoint.')+s('08','✔️','Meet Safely','Meet first in a safe, public place where possible. Tell someone you trust where you are going and who you are meeting. Leave at once if you feel unsafe.')+s('09','✔️','Check Before You Trust','Employers should check identity and references before letting anyone into a home or business, especially around children, the elderly or vulnerable people. Job seekers should confirm who is hiring and where.'))+'</div>' +
     '<div id="t-sec3">'+sec('sec-c','🤝','3 — Work And Conduct',s('10','✔️','Agree Before Starting','Agree clearly on the job, price, hours, materials, transport and payment date before work begins. A short written message from both sides helps prevent disputes.')+s('11','✔️','Do The Work As Promised','Job seekers must arrive on time, work honestly and carefully, and tell the employer early if they cannot come.')+s('12','✔️','Pay Fairly And Directly','Employers must pay the agreed amount, on time and directly to the worker. They must provide what was promised and never demand unpaid or unsafe work.')+s('13','✔️','Respect Everyone','Insults, threats, violence, discrimination and sexual harassment are not tolerated. Report serious incidents to the police as well as to us.'))+'</div>' +
-    '<div id="t-sec4">'+sec('sec-e','💰','4 — Payments, Privacy And Enforcement',s('14','✔️','Contact Unlock Fee','Browsing is free. Seeing a job seeker’s phone number costs KSh '+UNLOCK_FEE+' per contact. It pays for access to the number only, not for hiring or a guarantee. Keep your M-Pesa confirmation message.')+s('15','✔️','Featured Profiles','Uploading a Featured profile costs KSh '+FEATURED_FEE+'. It adds the Featured star for better visibility. It does not guarantee calls or work.')+s('16','✔️','Refunds','Unlock and Featured fees are non-refundable once the service is delivered. If you were charged but did not get the service, or were charged twice, contact us with your receipt through our site comment box with your full profile names.')+s('17','✔️','Profile Removal After Unlock','An unlocked profile is deleted automatically after 2 hours. This protects the job seeker from further calls and keeps the list showing people who are still available. If no agreement was reached, the job seeker may upload again. Deleted listings and photos cannot be restored.')+s('18','✔️','Your Personal Data','Your name, career, area, experience, rate and photos go public. Your phone number is shown to people who unlock it. You automatically agree to this use when you upload, and you may delete your profile.')+s('19','✔️','Reports And Blocking','We may remove or block any profile that breaks these terms or is reported for good reason, and may share information with authorities where the law requires. False reports are also a breach.')+s('20','✔️','Responsibility, Changes And Law','Hustlepoint does not guarantee anything about the characters of an individual, so you deal with other users at your own risk. As far as the law allows, we are not liable for loss, theft, injury, damage or disputes between users. We may update these terms. Kenyan law applies.'))+'</div>' +
+    '<div id="t-sec4">'+sec('sec-e','💰','4 — Payments, Privacy And Enforcement',s('14','✔️','Contact Unlock Fee','Browsing is free. Seeing a job seeker’s phone number costs KSh '+UNLOCK_FEE+' per contact. It pays for access to the number only, not for hiring or a guarantee. Keep your M-Pesa confirmation message.')+s('15','✔️','Featured Profiles','Uploading a Featured profile costs KSh '+FEATURED_FEE+'. It adds the Featured star for better visibility. It does not guarantee calls or work.')+s('16','✔️','Refunds','Unlock and Featured fees are non-refundable once the service is delivered. If you were charged but did not get the service, contact us with your receipt through our inbox with your full profile names.')+s('17','✔️','Profile Removal After Unlock','An unlocked profile is deleted automatically after 2 hours. This protects the job seeker from further calls and keeps the list showing people who are still available. If no agreement was reached, the job seeker may upload again. Deleted listings and photos cannot be restored.')+s('18','✔️','Your Personal Data','Your name, career, area, experience, rate and photos go public. Your phone number is shown to people who unlock it. You automatically agree to this use when you upload, and you may delete your profile.')+s('19','✔️','Reports And Blocking','We may remove or block any profile that breaks these terms or is reported for good reason, and may share information with authorities where the law requires. False reports are also a breach.')+s('20','✔️','Responsibility, Changes And Law','Hustlepoint does not guarantee anything about the character of any individual. Therefore, as far as the law allows, we are not responsible for any person’s negative actions or for conflicts between users. We can only block users who are reported for misuse. We may update these terms. Kenyan law applies.')+s('21','✔️','Automatic Agreement','By tapping the Unlock Contact button or using any other function of this site, you automatically agree to these Terms and Conditions.'))+'</div>' +
     '<div class="terms-note">💡 <b>In short:</b> Be honest &bull; Meet safely &bull; Never pay before arrival &bull; Never pay for a job &bull; Report fraud at once.</div>';
 
   document.getElementById('termsBody').innerHTML = html;
@@ -1521,6 +1529,16 @@ function viewNewToday(){
     backDashBtn();
 }
 
+function viewHub(n){
+  let h = [
+    ['Money &amp; Activity', [['viewMoney()','💵 Money Today'],['viewUnlocked()','🔓 Unlocked People'],['viewFeaturedUploads()','★ Featured Uploads'],['viewNewToday()','🆕 New Profiles Today']]],
+    ['Inbox &amp; Safety', [['viewComments()','💬 Comments'],['viewReports()','🚩 Reported / Fake'],['viewBlocked()','⛔ Blocked List'],['clearReports()','🧹 Clear All Reports']]],
+    ['Settings', [['viewSettings()','⚙️ Site Settings'],['exportWorkers()','📄 Export Workers CSV']]]
+  ][n];
+  document.getElementById('dashContent').innerHTML = topBackBtn() + '<h3>'+h[0]+'</h3><div class="od-menu">' +
+    h[1].map((x,i) => '<button type="button" class="od-tile od'+(i+1)+'" onclick="'+x[0]+'"><b>'+x[1]+'</b></button>').join('') + '</div>';
+}
+
 function renderOwnerDashboard(){
   setTimeout(refreshActiveNow, 50);
   let ow = ownerData.workers || [];
@@ -1535,19 +1553,13 @@ function renderOwnerDashboard(){
       'Comments: <b>'+(ownerData.comments||[]).length+'</b> | Reports: <b>'+(ownerData.reports||[]).length+'</b> | Blocked: <b>'+(ownerData.blocked||[]).length+'</b><br>' +
       'Your visits (this phone): <b>'+visitors+'</b>' +
     '</div>' +
-    '<button class="btn btn-grey" onclick="viewWorkers()">Total Job Seekers</button>' +
-    '<button class="btn btn-grey" style="margin-top:8px" onclick="viewDuplicates()">Duplicate Profiles ('+duplicateGroups().length+')</button>' +
-    '<button class="btn btn-grey" style="margin-top:8px" onclick="viewNewApps()">Unverified / New Applications</button>' +
-    '<button class="btn btn-grey" style="margin-top:8px" onclick="viewComments()">View Comments</button>' +
-    '<button class="btn btn-grey" style="margin-top:8px" onclick="viewReports()">Reported / Fake</button>' +
-    '<button class="btn btn-grey" style="margin-top:8px" onclick="viewBlocked()">Blocked List</button>' +
-    '<button class="btn btn-grey" style="margin-top:8px" onclick="viewMoney()">Money (Today)</button>' +
-    '<button class="btn btn-grey" style="margin-top:8px" onclick="viewUnlocked()">&#128275; Unlocked People (Today)</button>' +
-    '<button class="btn btn-grey" style="margin-top:8px" onclick="viewFeaturedUploads()"><span class="fstar">★</span> Featured Uploads</button>' +
-    '<button class="btn btn-grey" style="margin-top:8px" onclick="viewNewToday()">&#127381; New Profiles Today</button>' +
-    '<button class="btn btn-grey" style="margin-top:8px" onclick="viewSettings()">Site Settings</button>' +
-    '<button class="btn btn-grey" style="margin-top:8px" onclick="clearReports()">Clear All Reports</button>' +
-    '<button class="btn btn-grey" style="margin-top:8px" onclick="exportWorkers()">Export Workers CSV</button>';
+    '<div class="od-menu">' +
+      '<button type="button" class="od-tile od1" onclick="viewWorkers()"><span>👥</span><b>Job Seekers</b><small>'+ow.length+' profiles</small></button>' +
+      '<button type="button" class="od-tile od2" onclick="viewNewApps()"><span>🆕</span><b>New Applications</b><small>Check and verify</small></button>' +
+      '<button type="button" class="od-tile od3" onclick="viewHub(0)"><span>💰</span><b>Money &amp; Activity</b><small>Today</small></button>' +
+      '<button type="button" class="od-tile od4" onclick="viewHub(1)"><span>💬</span><b>Inbox &amp; Safety</b><small>'+(ownerData.comments||[]).length+' messages</small></button>' +
+      '<button type="button" class="od-tile od5" onclick="viewHub(2)"><span>⚙️</span><b>Settings</b><small>Site and export</small></button>' +
+    '</div>';
 }
 
 function ownerThumb(w){
@@ -1558,9 +1570,7 @@ function ownerThumb(w){
 function topBackBtn(){
   return '<div class="dash-top"><button type="button" class="btn btn-pink" onclick="renderOwnerDashboard()">&#11013; Back to Dashboard</button></div>';
 }
-function backDashBtn(){
-  return '<button class="btn btn-pink" style="margin-top:12px" onclick="renderOwnerDashboard()">⬅ Back to Dashboard</button>';
-}
+function backDashBtn(){ return ''; } // only the top Back button is shown
 
 async function approveWorker(id){
   let ow = (ownerData.workers || []).find(x => x.id === id);
@@ -1628,25 +1638,6 @@ function ownerCell(w){
     '<span class="small">'+esc(w.prof)+'<br>'+esc(w.area)+'<br>'+esc(formatDisplayPhone(w.phone))+'</span>' +
     (featRequested(w) ? '<br><span class="small">M-Pesa receipt: '+esc(featCode(w))+'</span>' : '') + '</div>' +
     '<div class="ow-acts">' + ownerButtons(w.id, live && isFeatured(live)) + '</div></div>';
-}
-// Same phone number, location and career.
-function duplicateGroups(){
-  let g = {};
-  (ownerData.workers || []).forEach(function(w){
-    if(!w.phone) return;
-    let k = dupKey(w.phone, w.area, w.prof);
-    (g[k] = g[k] || []).push(w);
-  });
-  return Object.values(g).filter(a => a.length > 1);
-}
-function viewDuplicates(){
-  let g = duplicateGroups();
-  document.getElementById('dashContent').innerHTML =
-    topBackBtn() +
-    '<h3>Duplicate Profiles ('+g.length+' sets)</h3>' +
-    (g.length ? g.map(a => '<h4>'+esc(a[0].name)+' &bull; '+a.length+' copies</h4><div class="ow-grid">'+a.map(ownerCell).join('')+'</div>').join('')
-              : '<p class="small">No duplicate profiles found.</p>') +
-    backDashBtn();
 }
 function ownerButtons(id, featured){
   let btn = function(act, cls, label, off){ return '<button type="button" class="btn '+cls+'" data-act="'+act+'"'+(off ? ' disabled' : '')+' onclick="ownerClick(this)">'+label+'</button>'; };
@@ -1912,7 +1903,8 @@ function checkPhotoRules(dataUrl){
     return loadFaceModels().then(function(){
       return faceapi.detectAllFaces(img, new faceapi.TinyFaceDetectorOptions({inputSize:416, scoreThreshold:0.5}));
     }).then(function(faces){
-      return faces.length ? {ok:true} : {ok:false, msg:'Human face needed.\n\nPlease use a photo that shows your face.'};
+      if(!faces.length) return {ok:false, msg:'Human face needed.\n\nPlease use a photo that shows your face.'};
+      return {ok:true};
     });
   });
 }
@@ -2669,7 +2661,7 @@ body .myfab .mi{filter:brightness(0) invert(1)}
 </style>
 <style>
 /* compact, organised individual profile */
-body:has(#profileModal.open) .fab,body:has(#profileModal.open) .myfab,body:has(#profileModal.open) .termsfab{display:none!important}
+
 @media (max-width:899px){#profileModal{background:#fff}}
 #profileModal .sheet{min-height:0!important;padding-bottom:24px!important}
 #profileModal .pf-pin{position:sticky;top:0;z-index:4;margin-bottom:0}
@@ -2737,6 +2729,31 @@ body:has(#profileModal.open) .fab,body:has(#profileModal.open) .myfab,body:has(#
 .hp-pager{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:16px;padding:8px}
 .hp-pager .btn{width:auto;margin:0}
 @media (min-width:900px) and (hover:hover) and (pointer:fine){#list{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+#list .worker-left .big-initial{position:relative;top:-32px}
+#list .wdetails{font-size:10.8px;padding:5.4px 9px;white-space:nowrap;left:8px;right:auto}
+body .termsfab{width:79px;height:79px}
+body .termsfab .tl{font-size:10.6px}
+body .termsfab>span:not(.tl){zoom:1.2}
+body .myfab{right:101px}
+body .fab{right:175px}
+.ow-grid{grid-template-columns:1fr;gap:8px}
+.ow-cell{gap:4px;background:#FFF7ED;border:2px solid #FDBA74;border-radius:16px;padding:8px}
+.ow-cell .card{display:flow-root;background:transparent;border:0;box-shadow:none;padding:0;line-height:1.3}
+.ow-cell .card img,.ow-cell .card>div:first-child{float:left;width:52px!important;height:52px!important;font-size:22px!important;margin:0 10px 0 0!important}
+.ow-acts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ow-acts .btn{margin:0;padding:7px 4px;font-size:12px}
+.ow-ok{grid-column:1/-1;padding:6px}
+body .fab,body .myfab,body .termsfab{z-index:9000}
+.modal>*{margin-bottom:96px}
+#list .wbadges .vbadge{position:relative;top:10px}
+#list .wbadges .wbadge.feat{padding-top:8px;padding-bottom:8px;font-weight:900;-webkit-text-stroke:.4px currentColor;border:3px solid #AD1457}
+#list .wbadges .wbadge.feat .fstar{-webkit-text-stroke:0}
 </style>
+<script>
+// Floating buttons work from any page: close the open page first.
+document.addEventListener('click', function(e){
+  if(e.target.closest('.fab,.myfab,.termsfab')) document.querySelectorAll('.modal.open').forEach(function(m){ m.classList.remove('open'); });
+}, true);
+</script>
 </body>
 </html>
