@@ -218,7 +218,6 @@ header h1{
 header h1 i{font-style:normal!important;margin-left:0!important;color:#FDE68A}
 
 /* === ORGANISED PROFILE PANEL === */
-.badge.demo{background:#111827;color:#fff;min-width:28px;text-align:center;letter-spacing:.04em}
 .pf-hero{display:flex;align-items:center;gap:14px;padding:4px 2px 14px;border-bottom:1px solid #F3E8E0;text-align:left}
 .pf-avatar{width:78px;height:78px;border-radius:24px;object-fit:cover;object-position:center top;flex-shrink:0;background:#F3F4F6;box-shadow:0 8px 18px -6px rgba(74,14,14,.45)}
 .pf-initial{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#BE185D,#F59E0B);color:#fff;font-size:34px;font-weight:900}
@@ -857,17 +856,17 @@ async function loadRemote(){
   renderUnlocked();
 }
 
-// DEMO RULE: counting starts from DEMO_START. The first 12 profiles uploaded
-// after that moment are demo (no unlock). From the 13th upload onward profiles
-// are normal and the unlock payment works. Older profiles are normal too.
-const DEMO_START = '2026-12-12T21:10:00+03:00';
-const DEMO_LIMIT = 12;
-function isDemo(w){
+// CLOSED PROFILES: the first 12 uploaded between these two moments cannot be unlocked.
+// Every profile uploaded after CLOSED_END (and before CLOSED_START) can be unlocked.
+const CLOSED_START = '2026-12-12T21:10:00+03:00';
+const CLOSED_END = '2026-12-26T09:40:00+03:00';
+const CLOSED_LIMIT = 12;
+function isClosed(w){
   if(!w) return false;
-  let start = new Date(DEMO_START).getTime();
-  let first = workers.filter(x => x.createdAt && new Date(x.createdAt).getTime() >= start).slice()
+  let start = new Date(CLOSED_START).getTime(), end = new Date(CLOSED_END).getTime();
+  let first = workers.filter(x => x.createdAt && new Date(x.createdAt).getTime() >= start && new Date(x.createdAt).getTime() < end)
     .sort((a,b) => new Date(a.createdAt) - new Date(b.createdAt))
-    .slice(0, DEMO_LIMIT);
+    .slice(0, CLOSED_LIMIT);
   return first.some(x => x.id === w.id);
 }
 
@@ -1117,7 +1116,7 @@ function openProfile(id){
   if(!w) return;
   currentProfileId = id;
   let isU = unlocked.includes(w.id);
-  let demo = isDemo(w);
+  let closed = isClosed(w);
   let ph = workerPhotos(w);
 
   let gallery = '<div class="pf-sec pf-pin">' + (ph.length
@@ -1150,10 +1149,10 @@ function openProfile(id){
         '<p class="small" style="text-align:center;margin:8px 0">By tapping, you agree to our <a href="#" style="text-decoration:underline;font-weight:800" onclick="openTerms();return false">Terms and Conditions</a>.</p>' +
       '</div>');
 
-  if(demo && !isU){
+  if(closed && !isU){
     contactHTML = '<div class="card" style="background:#F3F4F6;border:2px dashed #9CA3AF;margin-top:14px">' +
-      '<b>🧪 Demo profile</b>' +
-      '<p class="small" style="margin:6px 0 10px">This is a sample profile shown for demonstration. Contact unlock is not available.</p>' +
+      '<b>🔒 Contact not available</b>' +
+      '<p class="small" style="margin:6px 0 10px">This profile is not open for unlocking.</p>' +
       '<button class="btn btn-grey" disabled style="opacity:.6;cursor:not-allowed">🔒 Unlock Contact &mdash; Not available</button>' +
     '</div>';
   }
@@ -1177,7 +1176,6 @@ function openProfile(id){
       '<div class="pf-id">' +
         '<h2 class="pf-name">'+esc(w.name)+'</h2>' +
         '<div class="pf-badges"><span class="badge green">'+esc(w.prof)+'</span>' +
-        (demo ? '<span class="badge demo" title="Demo profile">D</span>' : '') +
         (isFeatured(w) ? '<span class="badge feat"><span class="fstar">★</span> Featured</span>' : '') +
         (featRequested(w) && !w.verified && myId && myId === w.id ? '<span class="badge yellow"><span class="fstar">★</span> Featured &mdash; pending payment check</span>' : '') +
         (w.verified ? '<span class="badge blue">✅ Verified</span>' : '') +
@@ -1229,7 +1227,7 @@ async function requestPayment(kind, amount, ctx){
 async function payWorker(){
   let w = getWorkerById(currentProfileId);
   if(!w) return;
-  if(isDemo(w)){ alert('This is a demo profile. Unlock is not available.'); return; }
+  if(isClosed(w)){ alert('This contact is not available for unlock.'); return; }
   let pay = null;
   try{ pay = await requestPayment('unlock', UNLOCK_FEE, {workerId: w.id}); }
   catch(e){ alert('Payment failed. Please try again.'); return; }
@@ -2748,6 +2746,11 @@ body .fab,body .myfab,body .termsfab{z-index:9000}
 #list .wbadges .vbadge{position:relative;top:10px}
 #list .wbadges .wbadge.feat{padding-top:8px;padding-bottom:8px;font-weight:900;-webkit-text-stroke:.4px currentColor;border:3px solid #AD1457}
 #list .wbadges .wbadge.feat .fstar{-webkit-text-stroke:0}
+body .float-bar .search input{padding-top:3px!important;padding-bottom:3px!important}
+body .float-bar .search button{padding-top:3px!important;padding-bottom:3px!important}
+body .float-bar .tabs button{min-height:30px!important;padding-top:2px!important;padding-bottom:2px!important;line-height:1.1!important}
+/* search box 10% bigger (was zoom .85) */
+body .float-bar .search{zoom:.935}
 </style>
 <script>
 // Floating buttons work from any page: close the open page first.
