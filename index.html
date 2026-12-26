@@ -1584,12 +1584,14 @@ function viewHub(n){
 
 function renderOwnerDashboard(){
   setTimeout(refreshActiveNow, 50);
+  setTimeout(refreshVisitorsToday, 50);
   let ow = ownerData.workers || [];
   document.getElementById('ownerLoginBox').style.display = 'none';
   document.getElementById('dashContent').innerHTML =
     '<div class="card" style="background:#FFF7ED">' +
     '<div style="display:flex;align-items:center;gap:10px;background:#ECFDF5;border:2px solid #059669;border-radius:14px;padding:10px 12px;margin-bottom:10px"><span class="pulse"></span><span style="font-size:26px">👥</span><div><div style="font-size:12px;font-weight:800;color:#065F46;letter-spacing:.06em">ACTIVE NOW</div><div id="activeNow" style="font-size:28px;font-weight:900;color:#064E3B;line-height:1">…</div></div></div>' +
     '<div id="activeNowHint" class="small" style="display:none;margin-bottom:8px">Active count needs the one-time "presence" table in Supabase.</div>' +
+    '<div style="display:flex;align-items:center;gap:10px;background:#EFF6FF;border:2px solid #2563EB;border-radius:14px;padding:10px 12px;margin-bottom:10px"><span style="font-size:26px">👀</span><div><div style="font-size:12px;font-weight:800;color:#1E40AF">Visitors today</div><div id="visitorsToday" style="font-size:28px;font-weight:900;color:#1E3A8A;line-height:1">…</div></div></div>' +
       todayCardHtml() +
       '<b>Owner Summary</b><br>' +
       'Workers: <b>'+ow.length+'</b> | Verified: <b>'+ow.filter(w=>w.verified).length+'</b><br>' +
@@ -2499,6 +2501,19 @@ async function ksHeartbeat(){
   if(document.hidden) return;
   try{ await sbFetch('presence?on_conflict=client_id', {method:'POST', prefer:'resolution=merge-duplicates,return=minimal', body: JSON.stringify({client_id: ksClientId(), last_seen: new Date().toISOString()})}); }catch(_){}
 }
+// Visitors today: devices seen since midnight, Kenya time (one presence row per device).
+async function refreshVisitorsToday(){
+  let el = document.getElementById('visitorsToday');
+  if(!el) return;
+  try{
+    const DAY = 86400000, EAT = 3 * 3600000;
+    const since = new Date(Math.floor((Date.now() + EAT) / DAY) * DAY - EAT).toISOString();
+    const res = await fetch(SB_URL + '/rest/v1/presence?select=client_id&limit=1&last_seen=gte.' + encodeURIComponent(since), {headers: {apikey: SB_KEY, Prefer: 'count=exact'}});
+    const total = (res.headers.get('content-range') || '').split('/')[1];
+    if(!res.ok || !/^\d+$/.test(total || '')) throw new Error('no count');
+    el.textContent = total;
+  }catch(_){ el.textContent = '—'; }
+}
 async function refreshActiveNow(){
   let el = document.getElementById('activeNow');
   if(!el) return;
@@ -2511,7 +2526,7 @@ async function refreshActiveNow(){
     let h = document.getElementById('activeNowHint'); if(h) h.style.display = 'block';
   }
 }
-setInterval(function(){ ksHeartbeat(); refreshActiveNow(); }, 30000);
+setInterval(function(){ ksHeartbeat(); refreshActiveNow(); refreshVisitorsToday(); }, 30000);
 document.addEventListener('visibilitychange', function(){ if(!document.hidden) ksHeartbeat(); });
 ksHeartbeat();
 
