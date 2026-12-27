@@ -582,7 +582,6 @@ body.fabs-hide .fab,body.fabs-hide .myfab,body.fabs-hide .termsfab{transform:tra
 <!-- OWNER DASHBOARD MODAL -->
 <div id="ownerModal" class="modal" onclick="backdropClose(event,'ownerModal')">
   <div class="sheet">
-    <button class="xclose" onclick="closeModalUI('ownerModal')">✕ Close</button>
     <h2>Owner Dashboard</h2>
     <div id="ownerLoginBox">
       <input id="pinInput" type="password" placeholder="Enter Owner PIN">
@@ -599,7 +598,6 @@ body.fabs-hide .fab,body.fabs-hide .myfab,body.fabs-hide .termsfab{transform:tra
 <!-- TERMS MODAL -->
 <div id="termsModal" class="modal" style="z-index:200" onclick="backdropClose(event,'termsModal')">
   <div class="sheet">
-    <button class="xclose" onclick="closeModalUI('termsModal')">✕ Close</button>
     <p class="small" style="margin:0 0 10px">📜 HUSTLEPOINT KENYA &bull; PLEASE READ &bull; 21 RULES IN 4 SECTIONS</p>
     <div id="termsBody"></div>
     <label style="display:flex;gap:8px;align-items:center;margin:12px 0">
@@ -702,10 +700,29 @@ function workerRatingText(w){
 // 50 professions + All
 let profs = [
   ['All','🌍 All'],
+  ['Plumber','🔧 Plumber'],
+  ['Electrician','⚡ Electrician'],
+  ['Fridge Repair','🧊 Fridge Repair'],
+  ['Cleaner','✨ Cleaner'],
+  ['Mover','🚚 Mover'],
+  ['Mama Fua','🧹 Mama Fua'],
+  ['Handyman','🔨 Handyman'],
+  ['Painter','🎨 Painter'],
+  ['Carpenter','🪚 Carpenter'],
+  ['Mason','🧱 Mason'],
+  ['Welder','🔥 Welder'],
+  ['AC Technician','❄️ AC Technician'],
+  ['Mechanic','🛠️ Mechanic'],
+  ['Tiler','🧱 Tiler'],
+  ['Roofer','🏠 Roofer'],
+  ['Glazier','🪟 Glazier'],
+  ['Laundry','👕 Laundry'],
+  ['Gardener','🌿 Gardener'],
+  ['Pest Control','🪲 Pest Control'],
   ['Salonist','💇‍♀️ Salonist'],
-  ['Barber','💈 Barber'],
   ['House Help','🏠 House Help'],
   ['Driver','🚗 Driver'],
+  ['Barber','💈 Barber'],
   ['Shamba Boy','🌱 Shamba Boy'],
   ['Watchman','👀 Watchman'],
   ['Nurse','🩺 Nurse'],
@@ -714,18 +731,9 @@ let profs = [
   ['Shopkeeper','🏪 Shopkeeper'],
   ['Teacher','👩‍🏫 Teacher'],
   ['Doctor','👨‍⚕️ Doctor'],
-  ['Mama Fua','🧹 Mama Fua'],
-  ['Plumber','🔧 Plumber'],
-  ['Electrician','⚡ Electrician'],
   ['Nanny','👶 Nanny'],
   ['Trainer','💪 Trainer'],
-  ['Painter','🎨 Painter'],
-  ['Gardener','🌿 Gardener'],
   ['Cook','👩‍🍳 Cook'],
-  ['Mechanic','🛠️ Mechanic'],
-  ['Carpenter','🪚 Carpenter'],
-  ['Mason','🧱 Mason'],
-  ['Welder','🔥 Welder'],
   ['Tailor','✂️ Tailor'],
   ['Photographer','📷 Photographer'],
   ['Videographer','🎥 Videographer'],
@@ -735,19 +743,10 @@ let profs = [
   ['Babysitter','🍼 Babysitter'],
   ['Elder Care','👵 Elder Care'],
   ['Pet Sitter','🐶 Pet Sitter'],
-  ['Cleaner','✨ Cleaner'],
-  ['Laundry','👕 Laundry'],
   ['Housekeeper','🧽 Housekeeper'],
   ['Security Guard','🛡️ Security Guard'],
   ['Messenger','📦 Messenger'],
   ['Delivery Rider','🛵 Delivery Rider'],
-  ['Mover','🚚 Mover'],
-  ['Handyman','🔨 Handyman'],
-  ['Roofer','🏠 Roofer'],
-  ['Tiler','🧱 Tiler'],
-  ['Glazier','🪟 Glazier'],
-  ['AC Technician','❄️ AC Technician'],
-  ['Fridge Repair','🧊 Fridge Repair'],
   ['Phone Repair','📱 Phone Repair'],
   ['Computer Repair','💻 Computer Repair'],
   ['Graphic Designer','🎨 Graphic Designer'],
@@ -756,8 +755,7 @@ let profs = [
   ['Makeup Artist','💄 Makeup Artist'],
   ['Nail Technician','💅 Nail Technician'],
   ['Masseuse','💆 Masseuse'],
-  ['Event Planner','🎉 Event Planner'],
-  ['Pest Control','🪲 Pest Control']
+  ['Event Planner','🎉 Event Planner']
 ];
 
 
@@ -1353,10 +1351,36 @@ function closeModalUI(id){
 function routeFromHash(){
   var h = curHash(), openId = null;
   for(var k in MODAL_HASH){ if(MODAL_HASH[k] === h) openId = k; }
+  // Phone back on the logged-in owner dashboard: keep it open and ask first.
+  if(openId !== 'ownerModal' && document.getElementById('ownerModal').classList.contains('open') && document.getElementById('ownerLoginBox').style.display === 'none'){
+    askExitDashboard();
+    return;
+  }
   document.querySelectorAll('.modal.open').forEach(function(m){ if(m.id !== openId) m.classList.remove('open'); });
   if(openId){ if(!document.getElementById(openId).classList.contains('open')){ try{ location.replace('#'+viewHash()); }catch(_){} } return; }
   var v = (h === 'apply' || h === 'unlocked') ? h : 'find';
   if(v !== currentViewName()) showView(v);
+}
+function askExitDashboard(){
+  if(document.getElementById('exitAsk')) return;
+  const box = document.createElement('div');
+  box.id = 'exitAsk';
+  box.setAttribute('role', 'dialog');
+  box.style.cssText = 'position:fixed;inset:0;z-index:100001;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:24px';
+  box.innerHTML = '<div style="background:#fff;color:#111827;border-radius:18px;padding:20px;width:100%;max-width:320px;text-align:center">' +
+    '<p style="margin:0 0 16px;font-size:18px;font-weight:800">Exit the dashboard?</p>' +
+    '<div style="display:flex;gap:10px">' +
+      '<button type="button" data-x="exit" style="flex:1;border:0;border-radius:999px;padding:12px;background:#15803D;color:#fff;font-weight:800;font-size:16px">Exit</button>' +
+      '<button type="button" data-x="cancel" style="flex:1;border:0;border-radius:999px;padding:12px;background:#1D4ED8;color:#fff;font-weight:800;font-size:16px">Cancel</button>' +
+    '</div></div>';
+  box.onclick = function(e){
+    const x = e.target.getAttribute('data-x');
+    if(!x) return;
+    box.remove();
+    if(x === 'exit') closeModal('ownerModal');
+    else pushNav(MODAL_HASH.ownerModal);
+  };
+  document.body.appendChild(box);
 }
 window.addEventListener('hashchange', routeFromHash);
 window.addEventListener('load', routeFromHash);
@@ -1408,9 +1432,9 @@ function openTerms(){
       '<button type="button" onclick="scrollTermSec(\'t-sec4\')">4 &bull; Money &amp; Privacy</button>' +
     '</div>' +
     '<div id="t-sec1">'+sec('sec-a','🏠','1 — About Hustlepoint',s('01','✔️','A Directory, Not An Employer','Hustlepoint is a notice board that connects employers and job seekers. We do not employ, recommend or supervise anyone, and we do not guarantee any job, worker or result. Every work agreement is between the two of you.')+s('02','✔️','Adults Only','You must be 18 or older to create a profile, unlock a contact or hire through Hustlepoint. Profiles of anyone under 18 will be removed.')+s('03','✔️','True Profiles Only','Use your real name, phone number, skills, experience and location. Upload only clear, recent photos that you own or may share. Fake, edited-to-mislead or borrowed identities are not allowed.')+s('04','✔️','One Profile Per Person','Do not upload the same profile twice. Duplicates, matched by phone number, location and career, may be rejected or removed. Use your 4-digit PIN to update your details, and keep that PIN private.')+s('05','✔️','Lawful Use Only','Use Hustlepoint only for genuine work and hiring. Illegal, dangerous or exploitative work, spam, scams and collecting contacts for other purposes are strictly forbidden.'))+'</div>' +
-    '<div id="t-sec2">'+sec('sec-b','🛡️','2 — Safety',s('06','✔️','Never Pay Before Arrival','Do not send transport, booking or deposit money to anyone before you have met. Job seekers must not ask for it, and employers should refuse any such request.')+s('07','✔️','No Fees To Get A Job','Nobody may charge a job seeker a registration fee, interview fee or any payment to secure work. Report anyone who does, even if they claim to represent Hustlepoint.')+s('08','✔️','Meet Safely','Meet first in a safe, public place where possible. Tell someone you trust where you are going and who you are meeting. Leave at once if you feel unsafe.')+s('09','✔️','Check Before You Trust','Employers should check identity and references before letting anyone into a home or business, especially around children, the elderly or vulnerable people. Job seekers should confirm who is hiring and where.'))+'</div>' +
+    '<div id="t-sec2">'+sec('sec-b','🛡️','2 — Safety',s('06','✔️','Never Pay Before Arrival','Do not send transport, booking or deposit money to anyone before you have met. Job seekers must not ask for it, and employers should refuse any such request.')+s('07','✔️','No Fees To Get A Job','Nobody may charge a job seeker a registration fee, interview fee or any payment to secure work. Report anyone who does, even if they claim to represent Hustlepoint.')+s('08','✔️','Meet Safely','Meet first in a safe, public place where possible. Tell someone you trust where you are going and who you are meeting. Leave at once if you feel unsafe.')+s('09','✔️','Check Before You Trust','Employers should check identity and references before letting anyone into a home or business, especially around children, the elderly, vulnerable people and property. Job seekers should confirm who is hiring and where.'))+'</div>' +
     '<div id="t-sec3">'+sec('sec-c','🤝','3 — Work And Conduct',s('10','✔️','Agree Before Starting','Agree clearly on the job, price, hours, materials, transport and payment date before work begins. A short written message from both sides helps prevent disputes.')+s('11','✔️','Do The Work As Promised','Job seekers must arrive on time, work honestly and carefully, and tell the employer early if they cannot come.')+s('12','✔️','Pay Fairly And Directly','Employers must pay the agreed amount, on time and directly to the worker. They must provide what was promised and never demand unpaid or unsafe work.')+s('13','✔️','Respect Everyone','Insults, threats, violence, discrimination and sexual harassment are not tolerated. Report serious incidents to the police as well as to us.'))+'</div>' +
-    '<div id="t-sec4">'+sec('sec-e','💰','4 — Payments, Privacy And Enforcement',s('14','✔️','Contact Unlock Fee','Browsing is free. Seeing a job seeker’s phone number costs KSh '+UNLOCK_FEE+' per contact. It pays for access to the number only, not for hiring or a guarantee. Keep your M-Pesa confirmation message.')+s('15','✔️','Featured Profiles','Uploading a Featured profile costs KSh '+FEATURED_FEE+'. It adds the Featured star for better visibility. It does not guarantee calls or work.')+s('16','✔️','Refunds','Unlock and Featured fees are non-refundable once the service is delivered. If you were charged but did not get the service, contact us with your receipt through our inbox with your full profile names.')+s('17','✔️','Profile Removal After Unlock','An unlocked profile is deleted automatically after 2 hours. This protects the job seeker from further calls and keeps the list showing people who are still available. If no agreement was reached, the job seeker may upload again. Deleted listings and photos cannot be restored.')+s('18','✔️','Your Personal Data','Your name, career, area, experience, rate and photos go public. Your phone number is shown to people who unlock it. You automatically agree to this use when you upload, and you may delete your profile.')+s('19','✔️','Reports And Blocking','We may remove or block any profile that breaks these terms or is reported for good reason, and may share information with authorities where the law requires. False reports are also a breach.')+s('20','✔️','Responsibility, Changes And Law','Hustlepoint does not guarantee anything about the character of any individual. Therefore, as far as the law allows, we are not responsible for any person’s negative actions or for conflicts between users. We can only block users who are reported for misuse. We may update these terms. Kenyan law applies.')+s('21','✔️','Automatic Agreement','By tapping the Unlock Contact button or using any other function of this site, you automatically agree to these Terms and Conditions.'))+'</div>' +
+    '<div id="t-sec4">'+sec('sec-e','💰','4 — Payments, Privacy And Enforcement',s('14','✔️','Contact Unlock Fee','Browsing is free. Seeing a job seeker’s phone number costs KSh '+UNLOCK_FEE+' per contact. It pays for access to the number only, not for hiring or a guarantee. Keep your M-Pesa confirmation message.')+s('15','✔️','Featured Profiles','Uploading a Featured profile costs KSh '+FEATURED_FEE+'. It adds the Featured star for better visibility. It does not guarantee calls or work.')+s('16','✔️','Refunds','Unlock and Featured fees are non-refundable once the service is delivered. If you were charged but did not get the service, contact us with your receipt through our inbox with your full profile names.')+s('17','✔️','Profile Removal After Unlock','An unlocked profile is deleted automatically after 2 hours. This protects the job seeker from further calls and keeps the list showing people who are still available. If no agreement was reached, the job seeker may upload again. Deleted listings and photos cannot be restored.')+s('18','✔️','Your Personal Data','Your name, career, area, experience, rate and photos go public. Your phone number is shown to people who unlock it. You automatically agree to this use when you upload, and you may delete your profile.')+s('19','✔️','Reports And Blocking','We may remove or block any profile that breaks these terms or is reported for good reason, and may share information with authorities where the law requires. False reports are also a breach.')+s('20','✔️','Responsibility, Changes And Law','Hustlepoint cannot guarantee any user’s character and, as far as the law allows, is not responsible for users’ actions or disputes. Please report anyone who breaks the law to the relevant authorities. We may block users reported for misuse and update these terms. Kenyan law applies.')+s('21','✔️','Automatic Agreement','By tapping the Unlock Contact button or using any other function of this site, you automatically agree to these Terms and Conditions.'))+'</div>' +
     '<div class="terms-note">💡 <b>In short:</b> Be honest &bull; Meet safely &bull; Never pay before arrival &bull; Never pay for a job &bull; Report fraud at once.</div>';
 
   document.getElementById('termsBody').innerHTML = html;
@@ -1527,10 +1551,46 @@ function logPhone(r){
   return p ? formatDisplayPhone(p) : '';
 }
 function logCard(r){
-  let ph = logPhone(r);
-  return '<div class="card"><b>'+esc(r.name || 'Worker')+'</b>' + (r.featured ? ' <span class="badge feat"><span class="fstar">★</span> FEATURED</span>' : '') + '<br>' +
-    '<span class="small">'+esc(r.prof || '')+' &bull; '+esc(r.area || '') + (ph ? ' &bull; '+esc(ph) : '') + '</span><br>' +
-    '<span class="small">'+timeOf(r.created_at) + (r.amount ? ' &bull; KSh '+r.amount : '') + '</span></div>';
+  return personRow(r.worker_id, r, '<br><span class="small">'+timeOf(r.created_at) + (r.amount ? ' &bull; KSh '+r.amount : '') + '</span>');
+}
+// One row for any person in the dashboard: picture in a ring, Remove, Make featured, Details.
+function personRow(id, info, extra, top){
+  const w = (ownerData.workers || []).find(x => x.id === id);
+  const p = w || info || {};
+  const live = workers.find(x => x.id === id);
+  const phone = p.phone || (info && info.phone) || '';
+  const name = p.name || 'Worker';
+  const sub = [p.prof, p.area].filter(Boolean).map(esc).join(' &bull; ');
+  setTimeout(fillRings, 0);
+  return '<div class="ow-cell" data-id="'+esc(id || '')+'"><div class="card">' +
+    '<span class="own-ring" data-ring="'+esc(id || '')+'">'+esc(name[0])+'</span><b>'+esc(name)+'</b>' +
+    (live && isFeatured(live) ? ' <span class="badge feat"><span class="fstar">★</span> FEATURED</span>' : '') +
+    '<br><span class="small">'+sub+'</span>' + (extra || '') + '</div>' + (top || '') +
+    '<div class="ow-acts">' + (w ? ownerButtons(id, live && isFeatured(live)) : detailsBtn()) + '</div>' +
+    '<div class="ow-more hidden small">' +
+      (phone ? 'Phone: '+esc(formatDisplayPhone(phone))+'<br>' : '') +
+      (p.exp ? 'Experience: '+esc(p.exp)+'<br>' : '') +
+      (p.price ? 'Rate: '+esc(p.price)+'<br>' : '') +
+      (p.about ? 'About: '+esc(p.about)+'<br>' : '') +
+      (w && featRequested(w) ? 'M-Pesa receipt: '+esc(featCode(w))+'<br>' : '') +
+      (w ? '<div class="row-2" style="margin-top:6px"><button type="button" class="btn btn-green" data-act="call" onclick="ownerClick(this)">Call</button><button type="button" class="btn btn-red" data-act="block" onclick="ownerClick(this)">Delete &amp; block</button></div>' : 'This profile is no longer on the site.') +
+    '</div></div>';
+}
+function detailsBtn(){
+  return '<button type="button" class="btn btn-yellow" onclick="this.closest(\'.ow-cell\').querySelector(\'.ow-more\').classList.toggle(\'hidden\')">Details</button>';
+}
+function fillRings(){
+  const rings = Array.from(document.querySelectorAll('#dashContent .own-ring'));
+  if(!rings.length) return;
+  hydratePhotos(rings.map(r => r.dataset.ring)).then(function(){
+    rings.forEach(function(r){
+      const id = r.dataset.ring;
+      const own = (ownerData.workers || []).find(x => x.id === id);
+      const live = getWorkerById(id);
+      const src = (own && own.photo) || (live && workerPhotos(live)[0]);
+      if(src && !r.querySelector('img')) r.innerHTML = '<img src="'+esc(src)+'" alt="">';
+    });
+  });
 }
 function todayNote(){
   let t = ownerToday || emptyToday();
@@ -1557,8 +1617,7 @@ function viewFeaturedUploads(){
     (t.featured.length ? t.featured.map(logCard).join('') : '<p class="small">No featured uploads yet today.</p>') +
     '<h3 style="margin-top:16px">All featured profiles on the site ('+live.length+')</h3>' +
     (live.length ? live.map(function(w){
-      return '<div class="card"><b>'+esc(w.name)+'</b> '+(w.verified ? '<span class="badge feat"><span class="fstar">★</span> LIVE</span>' : '<span class="badge">Awaiting verification</span>')+'<br>' +
-             '<span class="small">'+esc(w.prof)+' &bull; '+esc(w.area)+' &bull; '+esc(formatDisplayPhone(w.phone))+'</span></div>';
+      return personRow(w.id, w, '<br><span class="small">'+(isFeatured(w) ? 'Live' : 'Not live yet')+'</span>');
     }).join('') : '<p class="small">No featured profiles on the site right now.</p>') +
     backDashBtn();
 }
@@ -1600,7 +1659,7 @@ function renderOwnerDashboard(){
     '</div>' +
     '<div class="od-menu">' +
       '<button type="button" class="od-tile od1" onclick="viewWorkers()"><span>👥</span><b>Job Seekers</b><small>'+ow.length+' profiles</small></button>' +
-      '<button type="button" class="od-tile od2" onclick="viewNewApps()"><span>🆕</span><b>New Applications</b><small>Check and verify</small></button>' +
+      '<button type="button" class="od-tile od2" onclick="viewNewApps()"><span>🆕</span><b>New Applications</b><small>Review profiles</small></button>' +
       '<button type="button" class="od-tile od3" onclick="viewHub(0)"><span>💰</span><b>Money &amp; Activity</b><small>Today</small></button>' +
       '<button type="button" class="od-tile od4" onclick="viewHub(1)"><span>💬</span><b>Inbox &amp; Safety</b><small>'+(ownerData.comments||[]).length+' messages</small></button>' +
       '<button type="button" class="od-tile od5" onclick="viewHub(2)"><span>⚙️</span><b>Settings</b><small>Site and export</small></button>' +
@@ -1643,15 +1702,9 @@ function viewNewApps(){
   document.getElementById('dashContent').innerHTML =
     topBackBtn() +
     '<h3>Unverified / New Applications ('+n.length+')</h3>' +
-    (n.length ? n.map(w =>
-      '<div class="card">'+ownerThumb(w)+'<b>'+esc(w.name)+'</b> &bull; '+esc(w.prof)+' &bull; '+esc(w.area)+'<br>' +
-      '<span class="small">Phone: '+esc(formatDisplayPhone(w.phone))+'</span>' +
-      (featRequested(w) ? '<br><span class="badge feat"><span class="fstar">★</span> FEATURED REQUEST &bull; KSh '+FEATURED_FEE+' &bull; M-Pesa receipt: '+esc(featCode(w))+'</span>' : '') +
-      '<div class="row-2" style="margin-top:8px">' +
-        '<button class="btn btn-green" onclick="approveWorker(\''+w.id+'\')">✅ Verify</button>' +
-        '<button class="btn btn-red" onclick="blockWorker(\''+w.id+'\')">Block</button>' +
-      '</div></div>'
-    ).join('') : '<p class="small">All workers are verified.</p>') +
+    (n.length ? n.map(w => personRow(w.id, w,
+      featRequested(w) ? '<br><span class="badge feat">FEATURED REQUEST &bull; KSh '+FEATURED_FEE+'</span>' : ''
+    )).join('') : '<p class="small">All workers are verified.</p>') +
     backDashBtn();
 }
 
@@ -1678,22 +1731,18 @@ function ownerSearch(q){
   document.getElementById('owNone').style.display = q && !shown ? 'block' : 'none';
 }
 function ownerCell(w){
-  let live = workers.find(x => x.id === w.id);
-  return '<div class="ow-cell" data-id="'+esc(w.id)+'"><div class="card">'+ownerThumb(w)+'<b>'+esc(w.name)+'</b><br>' +
-    '<span class="small">'+esc(w.prof)+'<br>'+esc(w.area)+'<br>'+esc(formatDisplayPhone(w.phone))+'</span>' +
-    (featRequested(w) ? '<br><span class="small">M-Pesa receipt: '+esc(featCode(w))+'</span>' : '') + '</div>' +
-    '<div class="ow-acts">' + ownerButtons(w.id, live && isFeatured(live)) + '</div></div>';
+  return personRow(w.id, w, '');
 }
 function ownerButtons(id, featured){
   let btn = function(act, cls, label, off){ return '<button type="button" class="btn '+cls+'" data-act="'+act+'"'+(off ? ' disabled' : '')+' onclick="ownerClick(this)">'+label+'</button>'; };
-  return btn('call','btn-green','Call') + btn('delete','btn-grey','Delete profile') +
-    btn('block','btn-red','Delete &amp; block') + btn('feature','btn-feat', featured ? '<span class="fstar">★</span> Featured ✓' : '<span class="fstar">★</span> Mark featured', featured);
+  return btn('delete','btn-red','Remove') +
+    btn('feature','btn-feat', featured ? '<span class="fstar">★</span> Featured ✓' : '<span class="fstar">★</span> Make featured', featured) + detailsBtn();
 }
 function ownerClick(el){
   let cell = el.closest('.ow-cell'), box = cell.querySelector('.ow-acts');
   let id = cell.dataset.id, act = el.dataset.act;
   let w = (ownerData.workers || []).find(x => x.id === id);
-  if(!w) return;
+  if(!w || box.querySelector('.ow-ok')) return;
   let old = el.innerHTML;
   box.querySelectorAll('button').forEach(b => { b.dataset.was = b.disabled ? '1' : ''; b.disabled = true; });
   el.classList.add('btn-loading');
@@ -1708,7 +1757,7 @@ function ownerClick(el){
       location.href = 'tel:' + String(w.phone || '').replace(/[^\d+]/g, '');
       return;
     }
-    let done = {delete:'Profile deleted', block:'Deleted and blocked', feature:'<span class="fstar">★</span> Marked featured'}[act];
+    let done = {delete:'Removed', block:'Deleted and blocked', feature:'<span class="fstar">★</span> Marked featured'}[act];
     restore();
     let kept = document.createElement('div');
     while(box.firstChild) kept.appendChild(box.firstChild);
@@ -1764,11 +1813,9 @@ function viewReports(){
   document.getElementById('dashContent').innerHTML =
     topBackBtn() +
     '<h3>Reported / Fake ('+rp.length+')</h3>' +
-    (rp.length ? rp.map(x =>
-      '<div class="card" style="background:#FEF2F2"><b>'+esc(x.name)+'</b><br>'+esc(x.reason)+'<br><span class="small">'+esc(new Date(x.time).toLocaleString())+'</span>' +
-      (x.worker_id && (ownerData.workers || []).some(w => w.id === x.worker_id) ? '<button class="btn btn-red" style="margin-top:8px" onclick="blockWorker(\''+x.worker_id+'\')">Block '+esc(x.name)+'</button>' : '') +
-      '</div>'
-    ).join('') : '<p class="small">No reports yet.</p>') +
+    (rp.length ? rp.map(x => personRow(x.worker_id, {name:x.name},
+      '<br>'+esc(x.reason)+'<br><span class="small">'+esc(new Date(x.time).toLocaleString())+'</span>'
+    )).join('') : '<p class="small">No reports yet.</p>') +
     backDashBtn();
 }
 
@@ -1778,7 +1825,7 @@ function viewBlocked(){
     topBackBtn() +
     '<h3>Blocked Workers ('+bl.length+')</h3>' +
     (bl.length ? bl.map(b =>
-      '<div class="card"><b>'+esc(b.name)+'</b><br><span class="small">Phone: '+esc(b.phone)+' &bull; '+esc(new Date(b.time).toLocaleString())+'</span></div>'
+      '<div class="card"><span class="own-ring">'+esc((b.name || '?')[0])+'</span><b>'+esc(b.name)+'</b><br><span class="small">Phone: '+esc(b.phone)+' &bull; '+esc(new Date(b.time).toLocaleString())+'</span></div>'
     ).join('') : '<p class="small">No blocked workers yet.</p>') +
     backDashBtn();
 }
@@ -2687,6 +2734,7 @@ window.addEventListener('appinstalled', function(){ hpBox.style.display = 'none'
 header>*{zoom:1.1}
 header{padding:11px 13px 13px!important}
 header .brand,header .brand span,header h1,header h1 i{font-weight:900!important;-webkit-text-stroke:.5px currentColor}
+header h1,header h1 i{font-weight:500!important;-webkit-text-stroke:0!important}
 </style>
 <style>
 /* bolder text across the site */
@@ -2832,6 +2880,29 @@ document.addEventListener('click', function(e){
 .hp-contact{display:flex;flex-direction:column;align-items:center;gap:4px;margin:14px 0 20px;font-size:15px}
 .hp-contact a{display:inline-flex;align-items:center;gap:8px;min-height:40px;color:#1D4ED8;text-decoration:underline;overflow-wrap:anywhere}
 .hp-contact svg{width:24px;height:24px;flex:none}
+</style>
+<script>
+// Open the app at the top of the homepage, not where the visitor last scrolled.
+(function(){
+  if('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  function top(){ window.scrollTo({top:0, left:0, behavior:'instant'}); }
+  window.addEventListener('load', top);
+  window.addEventListener('pageshow', top);
+  var leftAt = 0;
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden){ leftAt = Date.now(); return; }
+    // Back after more than a minute, on the homepage with no window open.
+    if(leftAt && Date.now() - leftAt > 60000 && !document.body.classList.contains('not-home') && !document.querySelector('.modal.open')) top();
+  });
+})();
+</script>
+<style>
+#dashContent .own-ring{float:left;width:48px;height:48px;border-radius:50%;border:2px solid #BE185D;padding:2px;box-sizing:border-box;margin:0 10px 4px 0;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#FCE7F3;color:#BE185D;font-weight:900;font-size:20px}
+#dashContent .own-ring img{float:none!important;width:100%!important;height:100%!important;margin:0!important;border:0!important;border-radius:50%;object-fit:cover;display:block}
+#dashContent .card{display:flow-root}
+#dashContent .ow-cell{margin-bottom:8px}
+#dashContent .ow-acts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#dashContent .ow-more.hidden{display:none}
 </style>
 </body>
 </html>
