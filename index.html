@@ -2960,43 +2960,5 @@ document.addEventListener('click', function(e){
 #dashContent .ow-acts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 #dashContent .ow-more.hidden{display:none}
 </style>
-<script>
-// Ask "Leave the site?" only when the phone's back button would leave from the homepage.
-(function(){
-  function guard(){
-    var st = history.state;
-    if(st && (st.hpGuard || st.hpBase)) return;
-    history.replaceState({hpBase:true}, '');
-    history.pushState({hpGuard:true}, '');
-  }
-  // Added on the first tap: browsers skip back-button entries made without one.
-  document.addEventListener('click', guard, true);
-  document.addEventListener('touchend', guard, true);
-  window.addEventListener('popstate', function(e){
-    if(!(e.state && e.state.hpBase) || document.getElementById('leaveAsk')) return;
-    var box = document.createElement('div');
-    box.id = 'leaveAsk';
-    box.setAttribute('role', 'dialog');
-    box.style.cssText = 'position:fixed;inset:0;z-index:100002;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:24px';
-    box.innerHTML = '<div style="background:#fff;color:#111827;border-radius:18px;padding:20px;width:100%;max-width:320px;text-align:center">' +
-      '<p style="margin:0 0 16px;font-size:18px;font-weight:800">Leave the site?</p>' +
-      '<div style="display:flex;gap:10px">' +
-        '<button type="button" data-x="leave" style="flex:1;border:0;border-radius:999px;padding:12px;background:#15803D;color:#fff;font-weight:800;font-size:16px">Leave</button>' +
-        '<button type="button" data-x="stay" style="flex:1;border:0;border-radius:999px;padding:12px;background:#1D4ED8;color:#fff;font-weight:800;font-size:16px">Cancel</button>' +
-      '</div></div>';
-    // Keep these taps from re-adding the guard before we act on them.
-    box.addEventListener('touchend', function(ev){ ev.stopPropagation(); });
-    box.onclick = function(ev){
-      var x = ev.target.getAttribute('data-x');
-      if(!x) return;
-      box.remove();
-      if(x === 'stay'){ guard(); if(history.state && history.state.hpBase) history.pushState({hpGuard:true}, ''); return; }
-      history.back();
-      setTimeout(function(){ alert('Press back once more to close.'); }, 600);
-    };
-    document.body.appendChild(box);
-  });
-})();
-</script>
 </body>
 </html>
