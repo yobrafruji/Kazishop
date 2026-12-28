@@ -615,8 +615,8 @@ body.fabs-hide .fab,body.fabs-hide .myfab,body.fabs-hide .termsfab{transform:tra
 
 <script>
 // === CONFIGURATION ===
-const UNLOCK_FEE = 100; // KSh per contact unlock
-const FEATURED_FEE = 250; // KSh to upload a profile as Featured
+let UNLOCK_FEE = 100; // KSh per contact unlock
+let FEATURED_FEE = 250; // KSh to upload a profile as Featured
 let pendingFeatured = '';
 let paidFeaturedRef = '';
 const SB_URL = 'https://xngqkzksesrubreamrej.supabase.co';
@@ -1844,11 +1844,67 @@ function viewMoney(){
 }
 
 function viewSettings(){
+  const field = (id, label, type, value, hint) =>
+    '<label style="display:block;margin-top:10px;font-weight:800">'+label+
+    '<input id="'+id+'" type="'+type+'" value="'+esc(String(value))+'" placeholder="'+esc(hint || '')+'"></label>';
   document.getElementById('dashContent').innerHTML =
     topBackBtn() +
-    '<h3>Site Settings</h3>' +
-    '<div class="card"><b>Hustlepoint Kenya</b><br>Unlock Fee: KSh '+UNLOCK_FEE+' per contact<br>Browsing: Free<br>Profile picture compressed automatically</div>' +
+    '<h3>Site Settings</h3><div class="card">' +
+    field('setUnlock', '1. Contact unlock fee (KSh)', 'number', UNLOCK_FEE) +
+    field('setFeatured', '2. Featured upload fee (KSh)', 'number', FEATURED_FEE) +
+    field('setEmail', '3. Contact email', 'email', siteSettings.email) +
+    field('setFacebook', '4. Facebook page link', 'url', siteSettings.facebook, 'https://www.facebook.com/yourpage') +
+    field('setNotice', '5. Homepage announcement (empty = hidden)', 'text', siteSettings.notice, 'e.g. Plumbers needed this week') +
+    '<button type="button" id="setSave" class="btn btn-green" style="margin-top:12px" onclick="saveSettings()">Save settings</button></div>' +
     backDashBtn();
+}
+
+// === SITE SETTINGS (saved in Supabase so every visitor sees them) ===
+var siteSettings = {email:'hustlepointke@gmail.com', facebook:'https://www.facebook.com/search/top?q=hustlepoint%20kenya', notice:''};
+function applySettings(d){
+  if(!d) return;
+  if(d.unlockFee > 0) UNLOCK_FEE = Number(d.unlockFee);
+  if(d.featuredFee > 0) FEATURED_FEE = Number(d.featuredFee);
+  if(d.email) siteSettings.email = d.email;
+  if(/^https:\/\//.test(d.facebook || '')) siteSettings.facebook = d.facebook;
+  siteSettings.notice = d.notice || '';
+  document.querySelectorAll('.featFeeTxt').forEach(function(e){ e.textContent = FEATURED_FEE; });
+  document.querySelectorAll('.hp-contact a[href^="mailto:"]').forEach(function(a){
+    a.href = 'mailto:' + siteSettings.email;
+    a.lastChild.textContent = siteSettings.email;
+  });
+  document.querySelectorAll('.hp-contact a[target="_blank"]').forEach(function(a){ a.href = siteSettings.facebook; });
+  let n = document.getElementById('siteNotice');
+  if(!n){
+    n = document.createElement('div');
+    n.id = 'siteNotice';
+    n.style.cssText = 'background:#FFF7ED;border:2px solid #EA580C;border-radius:14px;padding:10px 12px;margin:8px 0;font-weight:700;text-align:center';
+    document.getElementById('view-find').prepend(n);
+  }
+  n.textContent = siteSettings.notice;
+  n.style.display = siteSettings.notice ? '' : 'none';
+}
+async function loadSettings(){
+  try{
+    const rows = await sbFetch('site_settings?select=data&id=eq.1');
+    if(rows && rows[0]) applySettings(rows[0].data);
+  }catch(_){} // setup not run yet: the built-in values stay
+}
+window.addEventListener('load', loadSettings);
+async function saveSettings(){
+  const val = id => document.getElementById(id).value.trim();
+  const d = {unlockFee: Number(val('setUnlock')), featuredFee: Number(val('setFeatured')), email: val('setEmail'), facebook: val('setFacebook'), notice: val('setNotice')};
+  if(!(Number.isInteger(d.unlockFee) && d.unlockFee > 0 && Number.isInteger(d.featuredFee) && d.featuredFee > 0)){ alert('Enter both fees as whole numbers above 0.'); return; }
+  if(!/^\S+@\S+\.\S+$/.test(d.email)){ alert('Enter a valid email address.'); return; }
+  if(!/^https:\/\//.test(d.facebook)){ alert('The Facebook link must start with https://'); return; }
+  const b = document.getElementById('setSave');
+  b.disabled = true; b.classList.add('btn-loading'); b.innerHTML = '<span class="ks-spin"></span>Saving';
+  let ok = false;
+  try{ await rpc('save_site_settings', {p_pin: ownerPin, p_data: d}); ok = true; }catch(_){}
+  b.disabled = false; b.classList.remove('btn-loading');
+  b.textContent = ok ? '✅ Saved' : 'Save settings';
+  if(ok) applySettings(d);
+  else alert('Not saved. Check your internet and that settings-setup.sql has been run in Supabase.');
 }
 
 async function clearReports(){
@@ -2904,5 +2960,43 @@ document.addEventListener('click', function(e){
 #dashContent .ow-acts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 #dashContent .ow-more.hidden{display:none}
 </style>
+<script>
+// Ask "Leave the site?" only when the phone's back button would leave from the homepage.
+(function(){
+  function guard(){
+    var st = history.state;
+    if(st && (st.hpGuard || st.hpBase)) return;
+    history.replaceState({hpBase:true}, '');
+    history.pushState({hpGuard:true}, '');
+  }
+  // Added on the first tap: browsers skip back-button entries made without one.
+  document.addEventListener('click', guard, true);
+  document.addEventListener('touchend', guard, true);
+  window.addEventListener('popstate', function(e){
+    if(!(e.state && e.state.hpBase) || document.getElementById('leaveAsk')) return;
+    var box = document.createElement('div');
+    box.id = 'leaveAsk';
+    box.setAttribute('role', 'dialog');
+    box.style.cssText = 'position:fixed;inset:0;z-index:100002;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:24px';
+    box.innerHTML = '<div style="background:#fff;color:#111827;border-radius:18px;padding:20px;width:100%;max-width:320px;text-align:center">' +
+      '<p style="margin:0 0 16px;font-size:18px;font-weight:800">Leave the site?</p>' +
+      '<div style="display:flex;gap:10px">' +
+        '<button type="button" data-x="leave" style="flex:1;border:0;border-radius:999px;padding:12px;background:#15803D;color:#fff;font-weight:800;font-size:16px">Leave</button>' +
+        '<button type="button" data-x="stay" style="flex:1;border:0;border-radius:999px;padding:12px;background:#1D4ED8;color:#fff;font-weight:800;font-size:16px">Cancel</button>' +
+      '</div></div>';
+    // Keep these taps from re-adding the guard before we act on them.
+    box.addEventListener('touchend', function(ev){ ev.stopPropagation(); });
+    box.onclick = function(ev){
+      var x = ev.target.getAttribute('data-x');
+      if(!x) return;
+      box.remove();
+      if(x === 'stay'){ guard(); if(history.state && history.state.hpBase) history.pushState({hpGuard:true}, ''); return; }
+      history.back();
+      setTimeout(function(){ alert('Press back once more to close.'); }, 600);
+    };
+    document.body.appendChild(box);
+  });
+})();
+</script>
 </body>
 </html>
