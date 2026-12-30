@@ -512,7 +512,7 @@ body.fabs-hide .fab,body.fabs-hide .myfab,body.fabs-hide .termsfab{transform:tra
   <div class="hp-low">
   <div class="comment-box">
     <h3>💬 Share Your Feedback</h3>
-    <input id="cName" placeholder="Your name (optional)">
+    <input id="cName" name="hp-feedback-name" type="text" autocomplete="off" placeholder="Your name....">
     <textarea id="cText" placeholder="Tell us what you think, or how we can make Hustlepoint better..."></textarea>
     <button class="btn btn-pink" onclick="sendComment()">Send Feedback</button>
     <p class="small">Your message is private. Only the Hustlepoint owner can read it.</p>
@@ -2854,6 +2854,9 @@ body .myfab .mi{filter:brightness(0) invert(1)}
 <style>
 /* white and pink rings on job buttons, dark blue underline on the list heading */
 #profRow .prof-chip,#profRow .prof-chip.active,#profRow .prof-chip:active{border:3px solid #fff!important;box-shadow:0 0 0 2px #BE185D!important}
+#profRow .prof-chip{width:80.5px!important;height:80.5px!important;min-width:80.5px!important;min-height:80.5px!important}
+#profRow .prof-chip .ic{font-size:23.1px!important}
+#profRow .prof-chip .lb{font-size:10.5px!important;max-width:69px!important}
 #listHeading::after{width:100%!important;height:6px!important;background:#172554!important}
 </style>
 <style>
